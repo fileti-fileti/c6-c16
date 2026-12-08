@@ -14,4 +14,28 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: link to the doc section. Jobs: IDs. Cost: from the ledger
 ```
 
-(Template repo: no claims.)
+### A-1. Mixing with C6 changes the intermolecular energy of the C16 chain ends more than that of the chain centre (pending)
+- Rule, fixed before the result: `docs/md-abc.md`, A: d = Δu_1 − Δu_8 per mixture and
+  temperature, yes if d > 2σ_c; per temperature yes if all four mixtures yes, no if any no.
+- Numbers: none yet. Reading: none yet.
+- Limits: one trajectory per system; real-space energies only; L-OPLS-AA.
+- Evidence: `results/abc-a/` (to come).
+- Method: `docs/md-abc.md` (A). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
+  3695. Cost: no new jobs.
+
+### B-1. In pure C16, the orientational correlation between neighbouring molecules is weaker at 370 K than at 298 K (pending)
+- Rule, fixed before the result: `docs/md-abc.md`, B: d = S(298 K) − S(370 K), S over
+  pairs with r_COM < 1.0 nm; yes if d > 2σ_c, no if d < −2σ_c, else inconclusive.
+- Numbers: none yet. Reading: none yet.
+- Limits: one trajectory per temperature; end-to-end vector only.
+- Evidence: `results/abc-b/` (to come).
+- Method: `docs/md-abc.md` (B). Jobs: legacy 3265, 3695. Cost: no new jobs.
+
+### C-1. Mixing with C6 lowers the trans fraction of the C16 backbone (pending)
+- Rule, fixed before the result: `docs/md-abc.md`, C: d = f_trans(mixture) − f_trans(pure),
+  yes if d < −2σ_c; per temperature yes if all four mixtures yes, no if any no.
+- Numbers: none yet. Reading: none yet.
+- Limits: one trajectory per system; trans/gauche cut at |φ| = 120°.
+- Evidence: `results/abc-c/` (to come).
+- Method: `docs/md-abc.md` (C). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
+  3695. Cost: no new jobs.
