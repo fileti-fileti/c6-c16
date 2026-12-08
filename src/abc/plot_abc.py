@@ -221,7 +221,7 @@ def main():
                         lw=1.5, capsize=0, label=r"$x_{C16}$ = %s" % X_OF[x])
         ax.set_title(temp_label[t], fontsize=9)
         ax.set_xticks(range(1, 8))
-        ax.set_xlabel("dihedral class m (1 = chain ends, 7 = centre)")
+        ax.set_xlabel("dihedral class m (1 = ends, 7 = centre)")
     axes[0].set_ylabel(r"$f_\mathrm{trans}(m)$")
     axes[1].legend(frameon=False, fontsize=8)
     save(fig, out, "fig_c")
