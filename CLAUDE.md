@@ -1,16 +1,26 @@
-# CLAUDE.md — lab-template
+# CLAUDE.md — c6-c16
 
 Instructions for the agent working in this repo. Personal preferences (tone, name, execution
 habits) live in `~/.claude/CLAUDE.md` on each machine, not here. This file holds project
 rules and conventions only. Keep it under ~160 lines; history goes to `docs/journal.md`.
 
 ## Project
-- `lab-template` is the template for MLFF research repos (MACE/DeePMD, CP2K, LAMMPS, GROMACS)
-  across two machines: **neumann** (UNIFESP, own cluster) and **sdumont** (LNCC).
-- Projects are created from it by `docs/new-project.md`; each project replaces this
-  section with its research question and data locations.
-- Experiment parts (`docs/<experiment>.md`, `docs/claims.md`) exist here as skeletons only
-  (ADR-0001).
+- `c6-c16`: the MD part of the manuscript "Athermal only in appearance" (n-hexane +
+  n-hexadecane; coauthors at UFRGS and Aveiro; draft v14 in `data/manuscript/`). The owner
+  is the MD author.
+- Question: do the existing L-OPLS-AA trajectories give molecular-level evidence for the
+  orientational-order (CMO) mechanism of H^E? Answered by three post-processing analyses
+  the coauthors asked for (v14, comment JC1); no new MD:
+  - A: per-segment interaction energy Δu(k) along the C16 chain, mixture vs pure C16;
+  - B: orientational correlation P₂(r) of C16 end-to-end vectors, pure C16, 298 vs 370 K;
+  - C: trans/gauche dihedral populations along C16, pure vs mixture, 298 and 370 K.
+- Out of scope (owner, 2026-12-08): recomputing H^E/V^E; the v14 MD text issues listed in
+  the journal (2026-12-08).
+- Data (neumann, read-only, ADR-0008): `~/aveiro/murilo/{298K,370K}/c_XX/<jobid>/`
+  (`topol.tpr`, `traj_comp.xtc`, `ener.edr`), XX = 100·x_C16 ∈ {00,20,40,60,80,100};
+  GROMACS 2024.1, L-OPLS-AA, dt 2 fs, 10^7 production steps in each mdp. 472 K not used.
+- Machines and confidentiality (ADR-0101): neumann only (+ the owner's laptop); the
+  manuscript and the coauthors' data stay in `data/`.
 
 ## Hard rules
 - **Never fabricate** numbers, paths, versions, hyperparameters, job IDs, hashes or
@@ -124,18 +134,17 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-11-18 — neumann
-- State: template skeleton on neumann (layout, hook, scripts with tests, machine YAMLs,
-  repo settings, skills, docs, ADRs 0001-0012 and 0017, all accepted). Not set up on SDumont.
+- Updated: 2026-12-08 — neumann
+- State: project started from lab-template (`24e4016`); no runs, results or claims.
+  Legacy trajectories located (12 jobs, 298 and 370 K), not yet checked.
 - Now:
-  - Check the session loop: `/end-session` → new session → `/start-session` (guide step 5).
+  - Inventory (read-only) of the trajectories A/B/C use, c_20–c_100 at 298 and 370 K:
+    length, frames, density time series; 298 K c_60 first (journal 2026-12-08).
+  - Experiment doc for A/B/C from `docs/experiment-template.md`: method, reading rule and
+    pending claims, before any output is analysed (ADR-0017).
 - Later:
-  - SDumont: setup F3/F4, first project from the bootstrap kit (ADR-0012), ledger merge check.
-  - lab-template on GitHub, so every machine has a `template` remote (ADR-0012).
-  - Toy job on neumann to exercise `cost_ledger.py add` on a real job (needs the owner's ok).
-  - Bring template changes into `~/sandbox` through its `template` remote (ADR-0002 path).
-  - Env records for the Mac and SDumont (ADR-0007).
-- Waiting on owner: SDumont facts for ADR-0004/0005 (TODO(owner)).
-- Last sync — neumann: 2026-11-18, pushed to origin on top of `24a7f02`
-- Last sync — sdumont: never (not cloned)
+  - Record the `analysis` conda env used for A/B/C in `envs/neumann.environment.yml` (ADR-0007).
+- Waiting on owner: none.
+- Last sync — neumann: 2026-12-08, first push to origin on top of `24e4016`
+- Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->
