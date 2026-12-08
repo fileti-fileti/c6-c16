@@ -1,0 +1,43 @@
+GROMACS version:     2024.1
+Precision:           mixed
+SIMD instructions:   AVX_512
+Job started on n12 at Tue Dec  8 19:05:45 -03 2026
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+298K_c_20 mdrun nt8: 25 s
+298K_c_20 mdrun nt16: 14 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+298K_c_40 mdrun nt8: 26 s
+298K_c_40 mdrun nt16: 16 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+298K_c_60 mdrun nt8: 28 s
+298K_c_60 mdrun nt16: 17 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+298K_c_80 mdrun nt8: 28 s
+298K_c_80 mdrun nt16: 17 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+298K_c_100 mdrun nt8: 31 s
+298K_c_100 mdrun nt16: 17 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+370K_c_20 mdrun nt8: 23 s
+370K_c_20 mdrun nt16: 14 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+370K_c_40 mdrun nt8: 26 s
+370K_c_40 mdrun nt16: 15 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+370K_c_60 mdrun nt8: 28 s
+370K_c_60 mdrun nt16: 16 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+Excluding 7 bonded neighbours molecule type 'HEX'
+370K_c_80 mdrun nt8: 20 s
+370K_c_80 mdrun nt16: 17 s
+Excluding 17 bonded neighbours molecule type 'HDX'
+370K_c_100 mdrun nt8: 30 s
+370K_c_100 mdrun nt16: 17 s
+Job ended on Tue Dec  8 19:13:39 -03 2026

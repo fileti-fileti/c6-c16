@@ -14,18 +14,30 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: link to the doc section. Jobs: IDs. Cost: from the ledger
 ```
 
-### A-1. Mixing with C6 changes the intermolecular LJ energy of the C16 chain ends more than that of the chain centre (pending)
+### A-1. Mixing with C6 changes the intermolecular LJ energy of the C16 chain ends more than that of the chain centre (final)
 - Rule, fixed before the result: `docs/md-abc.md`, A: d = Δu_1 − Δu_8 per mixture and
   temperature, Δu_s from LJ-SR only; yes if d > 2σ_c + δ, no if d < −(2σ_c + δ), else
   inconclusive, with δ the precision margin from reruns at 8 and 16 OpenMP threads (both
   amendments before any output of A, owner's ok 2026-12-08); per temperature yes if all
   four mixtures yes, no if any no.
-- Numbers: none yet. Reading: none yet.
+- Numbers (`results/abc-a/report_a.txt`, 16-thread reruns, kJ/mol per unit), d and
+  2σ_c + δ for x_C16 = 0.2 / 0.4 / 0.6 / 0.8:
+  - 298 K (D(1.0) = u_1 − u_8 = −4.08643 ± 0.00477): 0.31004 (0.01659) yes; 0.19921
+    (0.01709) yes; 0.10295 (0.01578) yes; 0.04039 (0.01037) yes.
+  - 370 K (D(1.0) = −3.62800 ± 0.00369): 0.44959 (0.01711) yes; 0.27171 (0.01661) yes;
+    0.14688 (0.01064) yes; 0.06297 (0.00823) yes.
+  - δ prints as 0.00000 (below 5·10⁻⁶ kJ/mol): the 8-thread d agree with the 16-thread d
+    to every printed digit.
+- Reading: yes at 298 K and at 370 K. Descriptive (same report): Δu_s > 0 for every s and
+  every mixture, largest at s = 1 in every mixture.
 - Limits: one trajectory per system; LJ-SR only (Coulomb and dispersion correction left
   out); mixed-precision energy groups (δ covers the thread-count spread only); L-OPLS-AA.
-- Evidence: `results/abc-a/` (to come).
+- Evidence: `results/abc-a/` (per-system `a_us_nt{8,16}.json`, `report_a.txt`,
+  `slurm-4580.out`); table printed by `python src/abc/report_a.py runs/abc/A` (env
+  `analysis`, commit `d3b17ec`; systems prepared at `353f33c`).
 - Method: `docs/md-abc.md` (A). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
-  3695. Cost: no new jobs.
+  3695; reruns on n12: 4578 (failed test), 4579 (test), 4580 (production). Cost: 2.1556
+  core-hours over the three (`results/cost_ledger_neumann.csv`).
 
 ### B-1. In pure C16, the orientational correlation between neighbouring molecules is weaker at 370 K than at 298 K (final)
 - Rule, fixed before the result: `docs/md-abc.md`, B: d = S(298 K) − S(370 K), S over
@@ -38,6 +50,16 @@ result and never changed afterwards; a changed rule makes a new claim.
   `python src/abc/report_bc.py runs/abc` (env `analysis`, commit `31b3466`).
 - Method: `docs/md-abc.md` (B). Jobs: legacy 3265, 3695. Cost: interactive on the
   headnode, no new jobs.
+
+### B-2. P2(r) of the C16 end-to-end vectors in pure C16, 298 K and 370 K (pending)
+- Rule, fixed before the curves were looked at: descriptive, no comparison
+  (`docs/md-abc.md`, Figures and descriptive tables; owner's ok 2026-12-08). The tested
+  comparison is B-1.
+- Numbers: none yet. Reading: descriptive only.
+- Limits: as B-1; bins of 0.05 nm, σ per bin from five blocks.
+- Evidence: `results/abc-figs/` (to come).
+- Method: `docs/md-abc.md` (B; Figures and descriptive tables). Jobs: legacy 3265, 3695.
+  Cost: interactive on the headnode, no new jobs.
 
 ### C-1. Mixing with C6 lowers the trans fraction of the C16 backbone (final)
 - Rule, fixed before the result: `docs/md-abc.md`, C: d = f_trans(mixture) − f_trans(pure),
@@ -54,3 +76,13 @@ result and never changed afterwards; a changed rule makes a new claim.
   printed by `python src/abc/report_bc.py runs/abc` (env `analysis`, commit `31b3466`).
 - Method: `docs/md-abc.md` (C). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
   3695. Cost: interactive on the headnode, no new jobs.
+
+### C-2. Trans fraction per backbone dihedral class of C16, pure and mixtures, 298 K and 370 K (pending)
+- Rule, fixed before the profiles were looked at: descriptive, no comparison
+  (`docs/md-abc.md`, Figures and descriptive tables; owner's ok 2026-12-08). The tested
+  comparison is C-1.
+- Numbers: none yet. Reading: descriptive only.
+- Limits: as C-1; classes m = min(j, 14 − j) fold the two halves of the chain.
+- Evidence: `results/abc-figs/` (to come).
+- Method: `docs/md-abc.md` (C; Figures and descriptive tables). Jobs: legacy 3260, 3270,
+  3274, 3275, 3265, 3677–3680, 3695. Cost: interactive on the headnode, no new jobs.

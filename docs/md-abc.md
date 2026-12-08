@@ -114,6 +114,18 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
   d = f_trans(x, T) − f_trans(x = 1.0, T) per mixture and temperature; hypothesised
   direction d < 0.
 
+### Figures and descriptive tables (B-2, C-2; owner's ok, 2026-12-08)
+- Fixed before any curve or profile was looked at. Nothing is compared on them; the tested
+  comparisons stay A-1, B-1 and C-1.
+- B: P2(r) per bin, C: f_trans(m) per class, A: Δu_s for s = 1..8 (16-thread reruns).
+  Value = sum over the five blocks / count over the five blocks; σ by block averaging as
+  in the common section (A: σ_c of the difference, as in `report_a.py`). B: a bin with no
+  pair in some block is left out.
+- Inputs: the registered results only (`results/abc-{a,b,c}/`); code
+  `src/abc/plot_abc.py`; tables and figures registered in `results/abc-figs/`.
+- Checks: S from the curve bins below 1.0 nm equals S of B-1; f_trans from the class sums
+  equals f_trans of C-1; Δu_1 − Δu_8 equals d of A-1.
+
 ## How to run
 - Code in `src/abc/`. Python in the conda env `analysis` on neumann (MDAnalysis 2.10.0,
   numpy 2.4.6), activated explicitly.
@@ -125,8 +137,9 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
   (compute nodes have no git); energies and report on the headnode.
 
 ## Results
-- Registered in `results/abc-b/`, `results/abc-c/` (A: `results/abc-a/`, to come); the B
-  and C table is `report_bc.txt` in both, printed by `python src/abc/report_bc.py runs/abc`
-  (env `analysis`, commit `31b3466`).
-- Jobs: B and C none (interactive on the headnode). A technical test: 4578, 4579 (n12);
-  cost in `results/cost_ledger_neumann.csv`.
+- Registered in `results/abc-a/`, `results/abc-b/`, `results/abc-c/`; the B and C table is
+  `report_bc.txt` in both, printed by `python src/abc/report_bc.py runs/abc` (env
+  `analysis`, commit `31b3466`); the A table is `report_a.txt`, printed by
+  `python src/abc/report_a.py runs/abc/A` (env `analysis`, commit `d3b17ec`).
+- Jobs: B and C none (interactive on the headnode). A: technical tests 4578, 4579 and
+  production 4580 (n12); cost in `results/cost_ledger_neumann.csv`.

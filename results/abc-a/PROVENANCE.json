@@ -1,0 +1,170 @@
+{
+  "name": "abc-a",
+  "registered_at": "2026-12-08T22:15:27+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "d3b17ec02ed8751488ff476e92d5d90de284c48c",
+  "source_dir": "/home/eudes/c6-c16-store/runs/abc",
+  "patterns": [
+    "A/*_c_*/a_us_nt8.json",
+    "A/*_c_*/a_us_nt16.json",
+    "report_a.txt",
+    "A/slurm-4580.out"
+  ],
+  "files": [
+    {
+      "path": "A/298K_c_100/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_100/a_us_nt16.json",
+      "sha256": "1b4d56d197c538695c73f7804f327b789979f07d63cbbab548855ac07a69b8aa",
+      "bytes": 159012,
+      "source_mtime": "2026-12-08T22:14:39+00:00"
+    },
+    {
+      "path": "A/298K_c_100/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_100/a_us_nt8.json",
+      "sha256": "3cf9630da607eac5612d40096d1eec5e12bdb48e90040687d74e258a9b4a7901",
+      "bytes": 159064,
+      "source_mtime": "2026-12-08T22:14:38+00:00"
+    },
+    {
+      "path": "A/298K_c_20/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_20/a_us_nt16.json",
+      "sha256": "2fdd2b70753c5e0e177ae9eb9e0f335c3f722e01404c10a90c25cc716c27554a",
+      "bytes": 158114,
+      "source_mtime": "2026-12-08T22:14:35+00:00"
+    },
+    {
+      "path": "A/298K_c_20/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_20/a_us_nt8.json",
+      "sha256": "0756a633077420c9eac8d1035281f821f776d673f457ca6c0bbbf0d63568fc40",
+      "bytes": 158072,
+      "source_mtime": "2026-12-08T22:14:35+00:00"
+    },
+    {
+      "path": "A/298K_c_40/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_40/a_us_nt16.json",
+      "sha256": "c8fc534399f955644bc4c4c5f81c96b45d79a3858ce8b5db90b74f93a91831b4",
+      "bytes": 158209,
+      "source_mtime": "2026-12-08T22:14:36+00:00"
+    },
+    {
+      "path": "A/298K_c_40/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_40/a_us_nt8.json",
+      "sha256": "581ed1cb750896d10c588feed30ce96019f578d3fb781b4ef9ae42dcca8895e0",
+      "bytes": 158256,
+      "source_mtime": "2026-12-08T22:14:36+00:00"
+    },
+    {
+      "path": "A/298K_c_60/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_60/a_us_nt16.json",
+      "sha256": "bdcb3dbf1c060479c80b43052d76da1035cd7fdc211e8bd59dfdbde0fa140bdb",
+      "bytes": 158992,
+      "source_mtime": "2026-12-08T22:14:37+00:00"
+    },
+    {
+      "path": "A/298K_c_60/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_60/a_us_nt8.json",
+      "sha256": "81acbf019b7bfd4f4c6817ca276ecbe2e2130424a1d4cd8bc8d5e31563c8c9a6",
+      "bytes": 158946,
+      "source_mtime": "2026-12-08T22:14:37+00:00"
+    },
+    {
+      "path": "A/298K_c_80/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_80/a_us_nt16.json",
+      "sha256": "2376cb954734c12dcc8a5b8f66bb346a013b6710df7bb756c9669f264eb04e7c",
+      "bytes": 159036,
+      "source_mtime": "2026-12-08T22:14:38+00:00"
+    },
+    {
+      "path": "A/298K_c_80/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/298K_c_80/a_us_nt8.json",
+      "sha256": "ac034a54af42db82debfcd82d1955f1d3b4011ab9c17f800b99058cd718fa338",
+      "bytes": 159027,
+      "source_mtime": "2026-12-08T22:14:38+00:00"
+    },
+    {
+      "path": "A/370K_c_100/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_100/a_us_nt16.json",
+      "sha256": "cbd68498bf31b00fe6744e7cc83d26166a67e4cc496a8e399ad92ddf41bb0246",
+      "bytes": 158157,
+      "source_mtime": "2026-12-08T22:14:43+00:00"
+    },
+    {
+      "path": "A/370K_c_100/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_100/a_us_nt8.json",
+      "sha256": "ca25ab21c4c2a2255cd468a8bb0e7d906981983afe61e9a6a9d6740e81c97556",
+      "bytes": 158175,
+      "source_mtime": "2026-12-08T22:14:43+00:00"
+    },
+    {
+      "path": "A/370K_c_20/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_20/a_us_nt16.json",
+      "sha256": "face3377dd1bbfaa17945725dcb318460c52a7ddde34f58f1845afe11d329139",
+      "bytes": 159329,
+      "source_mtime": "2026-12-08T22:14:39+00:00"
+    },
+    {
+      "path": "A/370K_c_20/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_20/a_us_nt8.json",
+      "sha256": "7ca57f4b9fa2a36ed29879711945d15393167d7405b6fd7fe0cb708f47bc1521",
+      "bytes": 159381,
+      "source_mtime": "2026-12-08T22:14:39+00:00"
+    },
+    {
+      "path": "A/370K_c_40/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_40/a_us_nt16.json",
+      "sha256": "d688cf784302a0fd2ffae3a73e75e8f65f872dc28dbd43116da309a09d9575b7",
+      "bytes": 159302,
+      "source_mtime": "2026-12-08T22:14:40+00:00"
+    },
+    {
+      "path": "A/370K_c_40/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_40/a_us_nt8.json",
+      "sha256": "bb3d3feadf8e860aed8b464994a6548733e732f3aa8422f8218d9a30bdda4488",
+      "bytes": 159273,
+      "source_mtime": "2026-12-08T22:14:40+00:00"
+    },
+    {
+      "path": "A/370K_c_60/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_60/a_us_nt16.json",
+      "sha256": "6493b1aa7773701fcbed982b2761ba0e3548ca9dc2943d1fb48cf644befc4d24",
+      "bytes": 159030,
+      "source_mtime": "2026-12-08T22:14:41+00:00"
+    },
+    {
+      "path": "A/370K_c_60/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_60/a_us_nt8.json",
+      "sha256": "11a99608a01c6af7e0d6f27fa05334dd8851e9d0d3ba5eaca53bafa9b9c4472b",
+      "bytes": 159072,
+      "source_mtime": "2026-12-08T22:14:41+00:00"
+    },
+    {
+      "path": "A/370K_c_80/a_us_nt16.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_80/a_us_nt16.json",
+      "sha256": "ef7a33830890c6057569e314052f79057acafe8ab053fb85b4cdd7a4bc740a8e",
+      "bytes": 158483,
+      "source_mtime": "2026-12-08T22:14:42+00:00"
+    },
+    {
+      "path": "A/370K_c_80/a_us_nt8.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/370K_c_80/a_us_nt8.json",
+      "sha256": "3c912ea82e4390b7b35c8beb8edef1152b08fd0aea68785da45d2c956aa612d3",
+      "bytes": 158461,
+      "source_mtime": "2026-12-08T22:14:42+00:00"
+    },
+    {
+      "path": "A/slurm-4580.out",
+      "source": "/home/eudes/c6-c16-store/runs/abc/A/slurm-4580.out",
+      "sha256": "91da39800afa3f352bb6de20d33dcb68325113beb05a553bb741c5146e0ebc1c",
+      "bytes": 1621,
+      "source_mtime": "2026-12-08T22:13:39+00:00"
+    },
+    {
+      "path": "report_a.txt",
+      "source": "/home/eudes/c6-c16-store/runs/abc/report_a.txt",
+      "sha256": "f36d40d8906c532c047c3488474f4cb54b8103f9e0a36cac9ba36dbc03727172",
+      "bytes": 2296,
+      "source_mtime": "2026-12-08T22:14:46+00:00"
+    }
+  ]
+}
