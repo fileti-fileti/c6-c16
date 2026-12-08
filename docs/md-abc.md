@@ -60,15 +60,21 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
 - Groups: each C16 carbon with its hydrogens is a unit; units k and 17 − k form segment
   group s = min(k, 17 − k), s = 1..8 (s = 1: the two CH3 ends; s = 8: C8 and C9). C6 is one
   group (whole molecules).
-- Quantity: u_s = intermolecular non-bonded energy (LJ-SR + Coulomb-SR) of one unit of
+- Quantity: u_s = intermolecular Lennard-Jones energy (LJ-SR) of one unit of
   group s with all other molecules, kJ/mol per unit:
   u_s = [2 E(s,s) + Σ_{X≠s} E(s,X)] / (2 N_C16), with E the energy-group pair energies.
   Δu_s(x, T) = u_s(x, T) − u_s(x = 1.0, T).
 - Implementation: `gmx mdrun -rerun` with a tpr built from a copy of the topology whose
   nrexcl excludes every intramolecular non-bonded pair (group energies are then
-  intermolecular only); energygrps as above; other mdp settings as in the production run.
-  PME reciprocal space and the dispersion correction are not split by groups and are left
-  out (limit).
+  intermolecular only); energygrps as above; coulombtype = Cut-off; other mdp settings as
+  in the production run. The dispersion correction is not split by groups and is left out
+  (limit).
+- Amendment before any output of A (owner's ok, 2026-12-08, option 1): the technical test
+  showed that grompp refuses these exclusions with PME (ERROR: excluded atoms up to
+  2.019 nm apart, beyond the 1.7 nm cut-off). A therefore uses LJ-SR only; the rerun's
+  Coulomb term (plain cut-off, needed only for grompp to accept the exclusions) is
+  discarded. Size of what is left out (check, not a claim; ener.edr of job 3274, 298 K,
+  x = 0.4, t ≥ 1 ns): intermolecular C16–C6 LJ-SR −15585 kJ/mol, Coul-SR +91.5 kJ/mol.
 - Technical test before any production rerun (exempt; 10 frames of one mixture): grompp
   and mdrun accept the topology; the C16–C6 energy summed over the 8 groups equals the
   C16–C6 energy of a two-group rerun of the same frames. If mdrun refuses the exclusions

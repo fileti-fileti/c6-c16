@@ -14,11 +14,13 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: link to the doc section. Jobs: IDs. Cost: from the ledger
 ```
 
-### A-1. Mixing with C6 changes the intermolecular energy of the C16 chain ends more than that of the chain centre (pending)
+### A-1. Mixing with C6 changes the intermolecular LJ energy of the C16 chain ends more than that of the chain centre (pending)
 - Rule, fixed before the result: `docs/md-abc.md`, A: d = Δu_1 − Δu_8 per mixture and
-  temperature, yes if d > 2σ_c; per temperature yes if all four mixtures yes, no if any no.
+  temperature, Δu_s from LJ-SR only (amended before any output of A, owner's ok
+  2026-12-08), yes if d > 2σ_c; per temperature yes if all four mixtures yes, no if any no.
 - Numbers: none yet. Reading: none yet.
-- Limits: one trajectory per system; real-space energies only; L-OPLS-AA.
+- Limits: one trajectory per system; LJ-SR only (Coulomb and dispersion correction left
+  out); L-OPLS-AA.
 - Evidence: `results/abc-a/` (to come).
 - Method: `docs/md-abc.md` (A). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
   3695. Cost: no new jobs.

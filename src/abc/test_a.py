@@ -36,6 +36,7 @@ class TestPrepare(unittest.TestCase):
         self.assertTrue(lines[2].startswith("nstcalcenergy") and "= 1 " in lines[2])
         self.assertEqual(lines[3], "; energygrps = X")
         self.assertTrue(any(l.startswith("nstenergy") and "= 1 " in l for l in lines))
+        self.assertTrue(any(l.startswith("coulombtype") and "= Cut-off " in l for l in lines))
 
 
 if __name__ == "__main__":

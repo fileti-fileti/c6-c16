@@ -4,7 +4,7 @@ Usage: python src/abc/a_prepare.py <data_dir> <run_dir>   (conda env `analysis`)
 Writes in run_dir: index.ndx (System, C16, C6, s1..s8); topol.top and *_lopls.itp copies whose
 nrexcl excludes every intramolecular non-bonded pair; a link to the job's oplsaa.ff;
 rerun_seg.mdp (energygrps s1..s8 C6) and rerun_two.mdp (C16 C6): the production mdp with
-energygrps, nstcalcenergy and nstenergy changed only; prepare.json.
+energygrps, nstcalcenergy, nstenergy and coulombtype (Cut-off) changed only; prepare.json.
 """
 import json
 import os
@@ -98,7 +98,8 @@ def copy_itp_with_nrexcl(src, dst, molname, nrexcl):
 
 def rerun_mdp(src, energygrps):
     """Production mdp with energygrps, nstcalcenergy, nstenergy set; every key once."""
-    want = {"energygrps": " ".join(energygrps), "nstcalcenergy": "1", "nstenergy": "1"}
+    want = {"energygrps": " ".join(energygrps), "nstcalcenergy": "1", "nstenergy": "1",
+            "coulombtype": "Cut-off"}   # PME refuses the exclusions; A uses LJ-SR only
     out, seen = [], set()
     for line in open(src).read().split("\n"):
         key = line.split("=")[0].strip().lower().replace("_", "-") if "=" in line else ""
