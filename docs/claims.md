@@ -32,10 +32,13 @@ result and never changed afterwards; a changed rule makes a new claim.
   every mixture, largest at s = 1 in every mixture.
 - Limits: one trajectory per system; LJ-SR only (Coulomb and dispersion correction left
   out); mixed-precision energy groups (δ covers the thread-count spread only); L-OPLS-AA.
+  d compares absolute energies per unit; CH3 units already interact more strongly than CH2
+  units in pure C16 (D(1.0) < 0), so d > 0 does not by itself mean that the ends are
+  perturbed more than the centre in relative terms (owner informed, 2026-12-08).
 - Evidence: `results/abc-a/` (per-system `a_us_nt{8,16}.json`, `report_a.txt`,
   `slurm-4580.out`); table printed by `python src/abc/report_a.py runs/abc/A` (env
   `analysis`, commit `d3b17ec`; systems prepared at `353f33c`). Δu_s ± σ_c table and
-  figure: `results/abc-figs/table_a.csv`, `fig_a.svg` (check: Δu_1 − Δu_8 equals d in all
+  figure: `results/abc-figs/figs/table_a.csv`, `fig_a.svg` (check: Δu_1 − Δu_8 equals d in all
   eight comparisons).
 - Method: `docs/md-abc.md` (A). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
   3695; reruns on n12: 4578 (failed test), 4579 (test), 4580 (production). Cost: 2.1556
@@ -57,7 +60,7 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Rule, fixed before the curves were looked at: descriptive, no comparison
   (`docs/md-abc.md`, Figures and descriptive tables; owner's ok 2026-12-08). The tested
   comparison is B-1.
-- Numbers: `results/abc-figs/table_b.csv` (P2 ± σ and pair count per 0.05 nm bin; bins
+- Numbers: `results/abc-figs/figs/table_b.csv` (P2 ± σ and pair count per 0.05 nm bin; bins
   empty in some block left out); figure `fig_b.svg`. Check: S from the bins below 1.0 nm
   equals S of B-1 at both temperatures (`checks.txt`).
 - Reading: descriptive only; no comparison is read from the curves (B-1 is the test).
@@ -87,7 +90,7 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Rule, fixed before the profiles were looked at: descriptive, no comparison
   (`docs/md-abc.md`, Figures and descriptive tables; owner's ok 2026-12-08). The tested
   comparison is C-1.
-- Numbers: `results/abc-figs/table_c.csv` (f_trans(m) ± σ, m = 1..7, every system);
+- Numbers: `results/abc-figs/figs/table_c.csv` (f_trans(m) ± σ, m = 1..7, every system);
   figure `fig_c.svg`. Check: f_trans from the class sums equals f_trans of C-1 in all ten
   systems (`checks.txt`).
 - Reading: descriptive only; no comparison is read from the profiles (C-1 is the test).
