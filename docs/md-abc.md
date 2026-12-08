@@ -114,6 +114,8 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
   frames) take hours on the headnode: owner's ok before starting.
 
 ## Results
-- Registered in `results/abc-a/`, `results/abc-b/`, `results/abc-c/`; table printed by:
-  TODO(agent): command, once the code exists.
-- Jobs: none new (legacy jobs above). Cost: interactive, not in the ledger.
+- Registered in `results/abc-b/`, `results/abc-c/` (A: `results/abc-a/`, to come); the B
+  and C table is `report_bc.txt` in both, printed by `python src/abc/report_bc.py runs/abc`
+  (env `analysis`, commit `31b3466`).
+- Jobs: B and C none (interactive on the headnode). A technical test: 4578, 4579 (n12);
+  cost in `results/cost_ledger_neumann.csv`.

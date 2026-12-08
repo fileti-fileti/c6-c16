@@ -1,0 +1,91 @@
+{
+  "name": "abc-c",
+  "registered_at": "2026-12-08T21:38:44+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "0698c528011e3208ba5c0d76b0d086cad14f1649",
+  "source_dir": "/home/eudes/c6-c16-store/runs/abc",
+  "patterns": [
+    "C/*/c_dihedrals.json",
+    "report_bc.txt"
+  ],
+  "files": [
+    {
+      "path": "C/298K_c_100/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/298K_c_100/c_dihedrals.json",
+      "sha256": "6f0336a2f9247ea7204d048aa5cff3ce8f51f29cbf6ba62df955c6068a0cd974",
+      "bytes": 1361,
+      "source_mtime": "2026-12-08T21:12:48+00:00"
+    },
+    {
+      "path": "C/298K_c_20/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/298K_c_20/c_dihedrals.json",
+      "sha256": "6704922159fceff61935d13a3f245390a69578c4560af514265950014feb7e6b",
+      "bytes": 1305,
+      "source_mtime": "2026-12-08T21:12:02+00:00"
+    },
+    {
+      "path": "C/298K_c_40/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/298K_c_40/c_dihedrals.json",
+      "sha256": "dd21de5bdfe39144d692129f3286c3937f394574855bea9d89278e859463ad90",
+      "bytes": 1335,
+      "source_mtime": "2026-12-08T21:12:07+00:00"
+    },
+    {
+      "path": "C/298K_c_60/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/298K_c_60/c_dihedrals.json",
+      "sha256": "5384e6ea9ef124d8f079fc520b27f7b875ce6c965f2fe83fb6845676656b356b",
+      "bytes": 1335,
+      "source_mtime": "2026-12-08T21:12:12+00:00"
+    },
+    {
+      "path": "C/298K_c_80/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/298K_c_80/c_dihedrals.json",
+      "sha256": "c7dad10690bd105093b2cfac0f366cf5d4f03fdfa733680965fad39e62eff320",
+      "bytes": 1355,
+      "source_mtime": "2026-12-08T21:12:17+00:00"
+    },
+    {
+      "path": "C/370K_c_100/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/370K_c_100/c_dihedrals.json",
+      "sha256": "2a109237647a5aad3b47d4793c16842087f575634eab066a7d07d073648a7506",
+      "bytes": 1361,
+      "source_mtime": "2026-12-08T21:13:38+00:00"
+    },
+    {
+      "path": "C/370K_c_20/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/370K_c_20/c_dihedrals.json",
+      "sha256": "f90b10a68967b707a42a1c684676b09abca281b00fed86e1e77bd7aae441b4f3",
+      "bytes": 1305,
+      "source_mtime": "2026-12-08T21:12:52+00:00"
+    },
+    {
+      "path": "C/370K_c_40/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/370K_c_40/c_dihedrals.json",
+      "sha256": "e3cd8f0906a295d4bf413b8214c8b50a6a88c8e1bd3a86e53ed980a9abd829db",
+      "bytes": 1335,
+      "source_mtime": "2026-12-08T21:12:57+00:00"
+    },
+    {
+      "path": "C/370K_c_60/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/370K_c_60/c_dihedrals.json",
+      "sha256": "47e06c697f0918acaea8e4ac67026873d56a5eb1fa0e4ed12ca656b4f26f22b0",
+      "bytes": 1335,
+      "source_mtime": "2026-12-08T21:13:02+00:00"
+    },
+    {
+      "path": "C/370K_c_80/c_dihedrals.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/C/370K_c_80/c_dihedrals.json",
+      "sha256": "e9c2eca85451053b14848e130ddce0dcab2a5264e584de3d576d4042d7e091a9",
+      "bytes": 1335,
+      "source_mtime": "2026-12-08T21:13:08+00:00"
+    },
+    {
+      "path": "report_bc.txt",
+      "source": "/home/eudes/c6-c16-store/runs/abc/report_bc.txt",
+      "sha256": "a9998f24396c02369eec1ab76e003fc3aa016609550bf656457b0b283a575e81",
+      "bytes": 3445,
+      "source_mtime": "2026-12-08T21:13:49+00:00"
+    }
+  ]
+}

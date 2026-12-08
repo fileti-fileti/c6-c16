@@ -15,6 +15,50 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-08 — neumann — B and C done; A blocked on energy-group precision
+- Goal: B and C code, tests and runs; A's technical test. Scope (owner): only the analyses
+  the coauthors asked for, no new calculations.
+- Done: reading-rule clarifications before any output (block of the t = 20 ns frame; σ with
+  n − 1) and B/C code with synthetic tests (`31b3466`); B (2 systems) and C (10 systems)
+  run interactively on the headnode (`src/abc/run_bc.sh`, log `logs/run_bc.log`);
+  registered `results/abc-b`, `results/abc-c`; claims B-1, C-1 final. A: preparation,
+  test and check code (`1c7e6c5`, `47c084d`, `1d62cfc`, `6799e01`, `0698c52`); A amended
+  to LJ-SR only before any output (`5e4300b`); test jobs 4578 (FAILED) and 4579
+  (COMPLETED) on n12. Ledger: 2 rows (4578, 4579), 0.0222 + 0.0178 core-hours.
+- Results: B-1 yes: S(298 K) = 0.10779 ± 0.00336, S(370 K) = 0.07062 ± 0.00060,
+  d = 0.03717 > 2σ_c = 0.00683. C-1 yes at 370 K, inconclusive at 298 K (x_C16 = 0.8:
+  d = −0.00111, 2σ_c = 0.00170); largest |d| 0.00959 (298 K, x_C16 = 0.2). A test: FAIL
+  (Problems). Details in `docs/claims.md`.
+- Decisions (owner's ok, 2026-12-08): the t = 20 ns frame joins the last block; σ with
+  n − 1; A uses LJ-SR only, rerun with coulombtype = Cut-off (option 1); A test as a job on
+  n12 with `gromacs/2024.1-epyc-avx512-parallel` (the build of production job 3274);
+  deletion of six cache files the agent wrote in `~/aveiro`.
+- Problems:
+  - MDAnalysis writes `.traj_comp.xtc_offsets.{npz,lock}` next to the xtc it opens: six such
+    files were written in read-only `~/aveiro` (298K/c_100/3265, 370K/c_100/3695,
+    370K/c_20/3677) during inspection; deleted with the owner's ok. The code now opens
+    inputs through symlinks in the run dir; 0 such files left after the runs.
+  - grompp refuses the full intramolecular exclusions with PME: "The largest distance
+    between excluded atoms is 2.019 nm between atom 12452 and 12499, which is larger than
+    the cut-off distance" (ERROR, not a warning) → LJ-SR only. Coul-SR C16–C6 in production
+    run 3274 is +91.5 kJ/mol against LJ-SR −15585 kJ/mol (check, t ≥ 1 ns).
+  - Rerun setup: the index lacked `System` used by tc-grps (`47c084d`); the lalm24n `gmx` is
+    an MPI build without thread-MPI, `-ntmpi` refused (`1d62cfc`).
+  - Energy-group LJ sums are not exact in mixed precision. Headnode (AMD Opteron 6344, no
+    AVX2; only no-SIMD builds run): total LJ (SR) of frame 0 is −32369.41 kJ/mol with 1
+    OpenMP thread, −32736.55 with 8, −32775.12 with 24. n12, AVX-512 build (job 4579), 10
+    frames: max |9 groups − 2 groups| 1.812 kJ/mol, max |16 − 8 threads| 1.344 kJ/mol,
+    tolerance 1e-5 relative (0.3266) → FAIL. No double-precision GROMACS is installed.
+  - Job 4578 failed in 5 s: n12 has no `git` ("FileNotFoundError: [Errno 2] No such file or
+    directory: 'git'") and the job's Python used a spack 3.11.7 standard library. Fix: the
+    job runs GROMACS only; `a_prepare.py` and `a_check.py` run on the headnode (`0698c52`).
+  - `rm -rf` is denied to the agent: failed test dirs `runs/abc/A/test_298K_c_40`,
+    `test2_298K_c_40`, `test3_298K_c_40`, `test5_n12` were kept. `test4_298K_c_40`
+    (headnode) and `test6_n12` (job 4579) hold the precision evidence.
+- Next: the owner chooses A's path: (1) AVX-512 on n12 with a precision margin measured by
+  two thread counts added to the A-1 rule, (2) intermolecular LJ in Python, double
+  precision, (3) drop A. B and C results go to the coauthors (owner).
+
 ## 2026-12-08 — neumann — Trajectory inventory, A/B/C reading rule, context alert
 - Goal: check the legacy trajectories and fix the reading rule of A/B/C before any analysis.
 - Done: first push to origin (`beb9e9d`); read-only inventory of the ten trajectories A/B/C

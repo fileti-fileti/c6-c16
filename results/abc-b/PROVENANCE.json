@@ -1,0 +1,35 @@
+{
+  "name": "abc-b",
+  "registered_at": "2026-12-08T21:38:43+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "0698c528011e3208ba5c0d76b0d086cad14f1649",
+  "source_dir": "/home/eudes/c6-c16-store/runs/abc",
+  "patterns": [
+    "B/*/b_p2.json",
+    "report_bc.txt"
+  ],
+  "files": [
+    {
+      "path": "B/298K_c_100/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B/298K_c_100/b_p2.json",
+      "sha256": "67b8542e8cd0bf7f42819d522154485db6f9ae9927cacc9f209947e3e2d4dc39",
+      "bytes": 9263,
+      "source_mtime": "2026-12-08T21:12:42+00:00"
+    },
+    {
+      "path": "B/370K_c_100/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B/370K_c_100/b_p2.json",
+      "sha256": "b07eea344196b334d32f6e9242bb976303b312a20f5007b96a353bd5ea3158c2",
+      "bytes": 9305,
+      "source_mtime": "2026-12-08T21:13:33+00:00"
+    },
+    {
+      "path": "report_bc.txt",
+      "source": "/home/eudes/c6-c16-store/runs/abc/report_bc.txt",
+      "sha256": "a9998f24396c02369eec1ab76e003fc3aa016609550bf656457b0b283a575e81",
+      "bytes": 3445,
+      "source_mtime": "2026-12-08T21:13:49+00:00"
+    }
+  ]
+}
