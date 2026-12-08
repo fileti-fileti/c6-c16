@@ -75,6 +75,16 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
   Coulomb term (plain cut-off, needed only for grompp to accept the exclusions) is
   discarded. Size of what is left out (check, not a claim; ener.edr of job 3274, 298 K,
   x = 0.4, t ≥ 1 ns): intermolecular C16–C6 LJ-SR −15585 kJ/mol, Coul-SR +91.5 kJ/mol.
+- Amendment 2 before any output of A (owner's ok, 2026-12-08, option 1 of the journal):
+  energy-group sums are not exact in mixed precision (technical test, job 4579: up to
+  1.8 kJ/mol on totals of about 3.3·10^4 kJ/mol). A runs on n12 with module
+  `gromacs/2024.1-epyc-avx512-parallel` (the build of production job 3274); each system is
+  rerun twice, with 8 and with 16 OpenMP threads. Per system, D = u_1 − u_8 per frame;
+  value = mean over the 951 frames; σ by block averaging of D. d = D(x) − D(1.0) and σ_c
+  come from the 16-thread reruns. Precision margin δ = the largest |d(16) − d(8)| over the
+  eight comparisons (four mixtures × two temperatures). Outcome: yes if d > 2σ_c + δ, no if
+  d < −(2σ_c + δ), inconclusive otherwise. Limit: δ is the spread between thread counts,
+  not the absolute accumulation bias.
 - Technical test before any production rerun (exempt; 10 frames of one mixture): grompp
   and mdrun accept the topology; the C16–C6 energy summed over the 8 groups equals the
   C16–C6 energy of a two-group rerun of the same frames. If mdrun refuses the exclusions
@@ -105,13 +115,14 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
   direction d < 0.
 
 ## How to run
-- Code in `src/abc/` (to be written). Python in the conda env `analysis` on neumann
-  (MDAnalysis 2.10.0, numpy 2.4.6), activated explicitly; A with module
-  `gromacs/2024.1-gcc-12.2.0-lalm24n`.
+- Code in `src/abc/`. Python in the conda env `analysis` on neumann (MDAnalysis 2.10.0,
+  numpy 2.4.6), activated explicitly.
 - Run dirs `runs/abc/{A,B,C}/<T>_c_XX/`; each records `git rev-parse HEAD` and refuses a
   dirty tree.
-- Interactive on the headnode with nohup; no Slurm job. A's reruns (10 systems × 951
-  frames) take hours on the headnode: owner's ok before starting.
+- B and C: interactive on the headnode (`src/abc/run_bc.sh`).
+- A (amendment 2): `a_prepare.py` on the headnode; the GROMACS part (trjconv, grompp,
+  two reruns) as one Slurm job on n12 with module `gromacs/2024.1-epyc-avx512-parallel`
+  (compute nodes have no git); energies and report on the headnode.
 
 ## Results
 - Registered in `results/abc-b/`, `results/abc-c/` (A: `results/abc-a/`, to come); the B

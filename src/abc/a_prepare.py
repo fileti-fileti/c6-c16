@@ -9,6 +9,7 @@ energygrps, nstcalcenergy, nstenergy and coulombtype (Cut-off) changed only; pre
 import json
 import os
 import re
+import shutil
 import sys
 from collections import deque
 
@@ -125,7 +126,9 @@ def main():
     check_units(c16.residues[0])
 
     seg = [segment_of_unit(unit_of_local(i % common.C16_NATOMS)) for i in range(c16.n_atoms)]
-    groups = [("System", list(u.atoms.indices)), ("C16", list(c16.indices)), ("C6", list(c6.indices))]
+    has_c6 = c6.n_atoms > 0   # pure C16 has no C6 group
+    groups = [("System", list(u.atoms.indices)), ("C16", list(c16.indices))]
+    groups += [("C6", list(c6.indices))] if has_c6 else []
     groups += [("s%d" % s, [a for a, g in zip(c16.indices, seg) if g == s]) for s in range(1, 9)]
     write_ndx(os.path.join(run_dir, "index.ndx"), groups)
 
@@ -137,7 +140,8 @@ def main():
     nrexcl = {}
     for resname, itp in (("HDX", "HDX_lopls.itp"), (C6_RESNAME, "HEX_lopls.itp")):
         res = u.select_atoms("resname %s" % resname).residues
-        if len(res) == 0:
+        if len(res) == 0:   # included by topol.top but no molecules (pure C16): copy as is
+            shutil.copyfile(os.path.join(data_dir, itp), os.path.join(run_dir, itp))
             continue
         nrexcl[resname] = max_bond_distance(res[0].atoms.n_atoms, local_bonds(res[0]))
         copy_itp_with_nrexcl(os.path.join(data_dir, itp), os.path.join(run_dir, itp),
@@ -146,6 +150,7 @@ def main():
     if not os.path.islink(ff):
         os.symlink(os.path.join(os.path.abspath(data_dir), "oplsaa.ff"), ff)
     for name, grps in (("rerun_seg.mdp", SEG_GROUPS), ("rerun_two.mdp", TWO_GROUPS)):
+        grps = [g for g in grps if has_c6 or g != "C6"]
         with open(os.path.join(run_dir, name), "w") as f:
             f.write(rerun_mdp(os.path.join(data_dir, "grompp.mdp"), grps))
     info = {"commit": commit, "data_dir": os.path.abspath(data_dir), "nrexcl": nrexcl,
