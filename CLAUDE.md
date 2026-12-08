@@ -135,16 +135,17 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-08 — neumann
-- State: project started from lab-template (`24e4016`); no runs, results or claims.
-  Legacy trajectories located (12 jobs, 298 and 370 K), not yet checked.
+- State: the ten trajectories A/B/C use are complete and density-stable (journal
+  2026-12-08); reading rule fixed in `docs/md-abc.md`; claims A-1, B-1, C-1 pending; no
+  analysis code or output yet.
 - Now:
-  - Inventory (read-only) of the trajectories A/B/C use, c_20–c_100 at 298 and 370 K:
-    length, frames, density time series; 298 K c_60 first (journal 2026-12-08).
-  - Experiment doc for A/B/C from `docs/experiment-template.md`: method, reading rule and
-    pending claims, before any output is analysed (ADR-0017).
+  - B and C: code in `src/abc/` (`analysis` env) with technical tests, then run on the
+    frames fixed in `docs/md-abc.md`; outputs under `runs/abc/`.
+  - A: technical test on 10 frames (intramolecular exclusions with PME); production reruns
+    (hours on the headnode) only with the owner's ok.
 - Later:
   - Record the `analysis` conda env used for A/B/C in `envs/neumann.environment.yml` (ADR-0007).
 - Waiting on owner: none.
-- Last sync — neumann: 2026-12-08, first push to origin on top of `24e4016`
+- Last sync — neumann: 2026-12-08, end-of-session commit on top of `1898631`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

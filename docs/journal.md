@@ -15,6 +15,34 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-08 — neumann — Trajectory inventory, A/B/C reading rule, context alert
+- Goal: check the legacy trajectories and fix the reading rule of A/B/C before any analysis.
+- Done: first push to origin (`beb9e9d`); read-only inventory of the ten trajectories A/B/C
+  use (scripts and outputs in the session scratchpad, not kept); experiment doc
+  `docs/md-abc.md` and pending claims A-1, B-1, C-1 (`1898631`); glossary terms (this
+  commit). Outside the repo: user-level Stop hook `~/.claude/hooks/context-alert.sh` in
+  `~/.claude/settings.json` (backup `settings.json.bak-2026-12-08`) that warns once at 150k
+  and once at 300k tokens of context. Ledger: 0 project jobs.
+- Results: inventory check, not a claim: all ten runs finished (`Finished mdrun`); every
+  xtc has 4001 frames, 0–20 ns every 5 ps; every edr 20001 frames; density after 1 ns has
+  block means (4 blocks) within ~1 kg/m³ and drift ≤ 0.06 kg/m³ per ns in every system,
+  298 K c_60 (job 3275) included.
+- Decisions: reading rule of A/B/C, decisions 1–5 of `docs/md-abc.md` incl. the accepted
+  barostat deviation (owner's ok, 2026-12-08); context alert at 150k/300k tokens, user-level
+  (owner's ok, 2026-12-08).
+- Problems (legacy, out of scope, reported to the owner):
+  - Both segment-RDF scripts (`298K/06_rdf_segments.sh`, `370K/06_rdf_segments_370K.sh`)
+    take local atom 46 as "C16_term"; atom 46 is H46 (on C15), C16 is atom 47. Curves
+    labelled C16 are wrong; C1–C15 are right. The context notes say C16=46 too.
+  - `MD_excess_properties.csv` (sent to a coauthor): its `rho_298K` column equals the
+    `rho_exp` column of `298K/excess_properties_final.csv`, not the densities of the current
+    298 K trajectories; its 370 K column matches the trajectories.
+  - The c_60 298 K densities of the older tables do not come from production run 3275.
+  - Tooling: `module load` inside a bash script does not reach `gmx` on the headnode; load
+    the module in the calling shell. `/usr/bin/python3` (3.6) has no `statistics.fmean`.
+- Next: B and C code in `src/abc/` with technical tests, then run them; A's technical
+  test (10 frames); A's production reruns only with the owner's ok.
+
 ## 2026-12-08 — neumann — Project start
 - Goal: start c6-c16 from lab-template (`docs/new-project.md`) and fix its scope.
 - Done: clone, GitHub origin `github-c6-c16`, hook and store symlinks (owner, before the
