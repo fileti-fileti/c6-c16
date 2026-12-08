@@ -17,7 +17,7 @@ for V in two seg; do
   gmx grompp -f rerun_$V.mdp -c "$DATA/confout.gro" -p topol.top -n index.ndx \
     -o rerun_$V.tpr -po mdout_$V.mdp > grompp_$V.log 2>&1
   S=$(date +%s)
-  gmx mdrun -rerun frames10.xtc -s rerun_$V.tpr -deffnm rerun_$V -nb cpu -ntmpi 1 -ntomp "$NT" \
+  gmx mdrun -rerun frames10.xtc -s rerun_$V.tpr -deffnm rerun_$V -nb cpu -ntomp "$NT" \
     > mdrun_$V.out 2>&1
   echo "mdrun $V: $(( $(date +%s) - S )) s for 10 frames, $NT OpenMP threads"
 done
