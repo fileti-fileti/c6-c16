@@ -4,7 +4,7 @@
 Usage: python src/abc/plot_abc.py <results_dir> <out_dir>   (conda env `analysis`, headnode)
 Reads <results_dir>/abc-a/A/<T>_c_XX/a_us_nt16.json, abc-b/B/<T>_c_100/b_p2.json,
 abc-c/C/<T>_c_XX/c_dihedrals.json and the registered reports (for the checks).
-Writes table_{a,b,c}.csv, fig_{a,b,c}.{pdf,png} and checks.txt in <out_dir>.
+Writes table_{a,b,c}.csv, fig_{a,b,c}.{svg,pdf,png} and checks.txt in <out_dir>.
 """
 import math
 import os
@@ -113,9 +113,11 @@ def style(ax):
 
 
 def save(fig, out, name):
-    for ext in ("pdf", "png"):
+    """svg is the registered copy (text); pdf and png are for sending."""
+    meta = {"pdf": {"CreationDate": None}, "svg": {"Date": None}, "png": None}
+    for ext in ("svg", "pdf", "png"):
         fig.savefig(os.path.join(out, "%s.%s" % (name, ext)), dpi=300, bbox_inches="tight",
-                    metadata={"CreationDate": None} if ext == "pdf" else None)
+                    metadata=meta[ext])
 
 
 def main():
