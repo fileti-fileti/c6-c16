@@ -46,6 +46,11 @@ ensemble; A, B and C are ensemble averages, not fluctuation quantities.
 - Error: block averaging over 5 consecutive blocks of equal length (3.8 ns);
   σ = standard deviation of the 5 block means / √5. For a difference d of two independent
   values, σ_c = √(σ_1² + σ_2²).
+- Block of a frame at time t: b = min(floor((t − 1 ns) / 3.8 ns), 4), b = 0..4, so the
+  frame at t = 20 ns joins the last block (190, 190, 190, 190, 191 frames); clarification
+  before any output (owner's ok, 2026-12-08).
+- σ uses the sample standard deviation of the 5 block means (n − 1 in the denominator);
+  clarification before any output (owner's ok, 2026-12-08).
 - Outcome of a directional comparison: yes if d is beyond 2σ_c in the hypothesised
   direction; no if beyond 2σ_c in the opposite direction; inconclusive if |d| ≤ 2σ_c.
 - A claim tested on the four mixtures at one temperature is yes if all four are yes, no if
