@@ -21,6 +21,8 @@ One line per term.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
 - **Mixed precision**: GROMACS build that computes and accumulates in single precision;
   its energy-group sums failed A's 1e-5 test (journal 2026-12-08).
+- **Precision margin δ**: in A-1, the largest |d(16 threads) − d(8 threads)| over the eight
+  comparisons, added to 2σ_c (`docs/md-abc.md`, A, amendment 2).
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.

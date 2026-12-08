@@ -136,15 +136,15 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-08 — neumann
 - State: B and C done and registered (`results/abc-b`, `results/abc-c`); claims B-1 final
-  (yes), C-1 final (yes at 370 K, inconclusive at 298 K). A: amended to LJ-SR only; its
-  technical test fails on energy-group precision in mixed-precision GROMACS (journal
-  2026-12-08); A-1 pending; no A output.
-- Now: none until the owner's A decision.
+  (yes), C-1 final (yes at 370 K, inconclusive at 298 K). A: rule amended twice before any
+  output (LJ-SR only; precision margin δ); production job 4580 on n12 running at end of
+  session; A-1 pending.
+- Now:
+  - A: when job 4580 ends, `a_extract.py` per run dir, `report_a.py runs/abc/A`, register
+    `results/abc-a`, apply the A-1 rule (`docs/md-abc.md`, A); ledger.
 - Later:
   - Record the `analysis` conda env used for A/B/C in `envs/neumann.environment.yml` (ADR-0007).
-- Waiting on owner:
-  - A: (1) AVX-512 on n12 with a measured precision margin in the A-1 rule, (2) LJ in
-    Python, double precision, or (3) drop A (journal 2026-12-08).
-- Last sync — neumann: 2026-12-08, end-of-session commit on top of `0698c52`
+- Waiting on owner: none.
+- Last sync — neumann: 2026-12-08, end-of-session commit on top of `353f33c`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

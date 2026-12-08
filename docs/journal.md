@@ -15,6 +15,27 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-08 — neumann — A: rule amended (precision margin), production job on n12
+- Goal: carry out the owner's choice for A (option 1 of the previous entry).
+- Done: amendment 2 of A in `docs/md-abc.md` and claim A-1, before any A output; A
+  production code: `systems.txt`, `a_prepare_all.sh`, `a_run.sh`, `a_run_n12.sbatch`,
+  `a_extract.py`, `report_a.py`, tests (`353f33c`); `a_prepare.py` handles pure C16 (no C6
+  group; HEX itp copied unchanged). The ten systems prepared on the headnode into
+  `runs/abc/A/<T>_c_XX/` (commit `353f33c`; N_C16 and N_C6 as in the doc's table). Job 4580
+  (abc-A, n12, 16 CPUs) submitted from `runs/abc/A/`; RUNNING at end of session. Ledger:
+  0 rows added.
+- Results: none yet (A output not produced or seen).
+- Decisions (owner's ok, 2026-12-08, option 1): A on n12 with
+  `gromacs/2024.1-epyc-avx512-parallel`; each system rerun with 8 and 16 OpenMP threads;
+  δ = max |d(16) − d(8)| over the eight comparisons; yes if d > 2σ_c + δ, no if
+  d < −(2σ_c + δ); D = u_1 − u_8 per frame, block-averaged, d and σ_c from 16 threads.
+- Problems: none new. Check (technical, test6 edr, 10 frames): Σ 2N·u_s vs
+  2E(C16,C16) + E(C16,C6) of the two-group rerun differs by up to 3.155 kJ/mol of about
+  −40733, the float error already measured.
+- Next: when 4580 ends: `a_extract.py` on each `runs/abc/A/<T>_c_XX`, then
+  `python src/abc/report_a.py runs/abc/A`, register `results/abc-a`, apply the A-1 rule;
+  ledger.
+
 ## 2026-12-08 — neumann — B and C done; A blocked on energy-group precision
 - Goal: B and C code, tests and runs; A's technical test. Scope (owner): only the analyses
   the coauthors asked for, no new calculations.
