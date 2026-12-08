@@ -135,16 +135,17 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-08 — neumann
-- State: B and C done and registered (`results/abc-b`, `results/abc-c`); claims B-1 final
-  (yes), C-1 final (yes at 370 K, inconclusive at 298 K). A: rule amended twice before any
-  output (LJ-SR only; precision margin δ); production job 4580 on n12 running at end of
-  session; A-1 pending.
-- Now:
-  - A: when job 4580 ends, `a_extract.py` per run dir, `report_a.py runs/abc/A`, register
-    `results/abc-a`, apply the A-1 rule (`docs/md-abc.md`, A); ledger.
-- Later:
-  - Record the `analysis` conda env used for A/B/C in `envs/neumann.environment.yml` (ADR-0007).
-- Waiting on owner: none.
-- Last sync — neumann: 2026-12-08, end-of-session commit on top of `353f33c`
+- State: A, B and C done and registered (`results/abc-{a,b,c}`, figures `results/abc-figs`);
+  claims A-1 final (yes at 298 and 370 K), B-1 final (yes), C-1 final (yes at 370 K,
+  inconclusive at 298 K), B-2 and C-2 final (descriptive). Reply to JC1:
+  `data/manuscript/manuscript_v15_draft.docx` (tracked changes and comments, outside git).
+- Now: none.
+- Later: none.
+- Waiting on owner:
+  - Review `data/manuscript/manuscript_v15_draft.docx` in Word (not rendered on neumann) and
+    send it to the coauthors.
+  - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; touches H^E, out of scope).
+  - Decide: P2(r) of C16 in the mixtures (new analysis, out of the A/B/C scope).
+- Last sync — neumann: 2026-12-08, end-of-session commit on top of `15e1fbb`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

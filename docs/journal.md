@@ -15,6 +15,55 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-08 — neumann — A done, figures, v15 draft of the MD section for JC1
+- Goal: finish A (job 4580) and answer the coauthors' comment JC1 (manuscript v14) with
+  figures and text.
+- Done: Later task closed with no file change: the `analysis` block of
+  `envs/neumann.environment.yml` is identical to a fresh `conda env export`. Job 4580
+  COMPLETED (n12, 00:07:56); `a_extract.py` on the ten run dirs, `report_a.py` →
+  `runs/abc/report_a.txt`; `results/abc-a` registered (22 files); ledger row 4580
+  (`160bbe3`). Method of the figures and pending B-2, C-2 fixed before any curve or
+  profile was looked at; `src/abc/plot_abc.py`, `src/abc/test_plot.py` (`160bbe3`,
+  `a8e636b`, `5849b55`); `results/abc-figs` registered (7 files: tables, `checks.txt`, svg;
+  `16ef195`); A-1 limit and path fix (`15e1fbb`). Outside git (ADR-0101):
+  `data/drafts/abc_draft_JC1.md` (superseded) and `data/manuscript/manuscript_v15_draft.docx`
+  (47 revision marks and comments 12–17 by "Claude" on the owner's
+  `manuscript_v14.docx`, which is unchanged). Ledger: 1 row (4580), 2.1156 core-hours.
+- Results: A-1 final, yes at 298 K and 370 K: d from 0.04039 (x_C16 = 0.8) to 0.31004
+  (x_C16 = 0.2) at 298 K and from 0.06297 to 0.44959 at 370 K, 2σ_c + δ ≤ 0.01711
+  (`docs/claims.md`). B-2, C-2 final (descriptive). `plot_abc.py` reproduces the
+  registered reports in 20 of 20 checks. Cost of A: 2.1556 core-hours (4578, 4579, 4580).
+- Decisions (owner's ok, 2026-12-08): A-1 update; figures with descriptive claims B-2 and
+  C-2; English draft for JC1; tracked-change edit of the docx; in the text, the A caveat
+  and the integration into §4.4, Discussion and Conclusions; as comments, the tensions
+  with v14 and the missing comparison of B with experiment; ΔU_mix by pair type and P2 in
+  the mixtures left to the owner.
+- Problems:
+  - `report_a.py` prints δ = 0.00000 (`%.5f`). Check: |mean D(16) − mean D(8)| ≤ 2.44e-06
+    kJ/mol per system; per-frame |u_s(16) − u_s(8)| ≤ 7.15e-06 kJ/mol, while group terms
+    differ by up to 0.883 kJ/mol (298 K c_20), so the spread sits in a term u_s does not
+    use (C6–C6 by elimination, not checked term by term).
+  - `register_result.py` refuses binaries ("figs/fig_a.pdf: binary"): `plot_abc.py` also
+    writes svg, the registered copy; pdf/png stay in `runs/abc/figs`.
+  - Claims pointed to `results/abc-figs/` instead of `results/abc-figs/figs/` (fixed,
+    `15e1fbb`).
+  - A text: the first draft said the chain ends are perturbed more. Relative to the
+    pure-liquid energy of each unit (check, not a claim), (Δu_1/|u_1|)/(Δu_8/|u_8|) =
+    0.920–0.950 at 298 K and 1.008–1.021 at 370 K; text and A-1 limits corrected.
+  - v14 (comments in the docx): Figure 3 is the PC-SAFT activity-coefficient plot, not the
+    segment RDFs the text describes; §4.3 cites C1–C8 only, so the C16 = H46 bug does not
+    reach the v14 text; P2(r) is within 2σ of zero from 2.0 to 2.5 nm, against the
+    system-size explanation of §4.2; d is larger at 370 K than at 298 K, against the
+    "reduction in contrast at 370 K" of §4.3 (not a tested comparison).
+  - neumann has no pandoc, LibreOffice, poppler, node or lxml: the PDF was read and the docx
+    edited with the Python standard library; the docx was checked (XML parses, reject-all
+    view equals v14, accept-all view has the new text once) but not rendered.
+  - Job 4580 stderr: "The following dependent module(s) are not currently loaded:
+    gcc-runtime/13.2.0-gcc-13.2.0-ct4ttdd (required by: python/3.11.7-gcc-13.2.0-yfk3fy7)";
+    harmless, the job runs GROMACS only.
+- Next: owner reviews the docx in Word and sends it to the coauthors; owner decides on
+  ΔU_mix by pair type and on P2 in the mixtures.
+
 ## 2026-12-08 — neumann — A: rule amended (precision margin), production job on n12
 - Goal: carry out the owner's choice for A (option 1 of the previous entry).
 - Done: amendment 2 of A in `docs/md-abc.md` and claim A-1, before any A output; A

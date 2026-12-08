@@ -13,6 +13,10 @@ One line per term.
   long-chain n-alkanes that the manuscript invokes for H^E.
 - **c_XX**: legacy system dir, XX = 100·x_C16 (c_00 pure C6, c_100 pure C16).
 - **Deploy key**: an ssh key with access to one GitHub repo only; one per (repo, machine) (ADR-0012).
+- **Descriptive claim**: a claim with a method fixed in advance and no comparison read
+  from it (B-2, C-2); the tested comparisons stay in other claims.
+- **Dihedral class m**: C16 backbone dihedrals j and 14 − j together, m = min(j, 14 − j);
+  m = 1 the terminal dihedrals, m = 7 the central one.
 - **Energy group**: a GROMACS atom group whose pair energies mdrun reports separately; A
   uses s1..s8 and C6.
 - **H^E, V^E**: excess molar enthalpy and volume of mixing.
