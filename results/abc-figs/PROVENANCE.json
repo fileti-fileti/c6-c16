@@ -1,0 +1,64 @@
+{
+  "name": "abc-figs",
+  "registered_at": "2026-12-08T22:24:36+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "5849b559fb5dff2703c7609f0d8da9606cb08f72",
+  "source_dir": "/home/eudes/c6-c16-store/runs/abc",
+  "patterns": [
+    "figs/table_*.csv",
+    "figs/checks.txt",
+    "figs/fig_*.svg"
+  ],
+  "files": [
+    {
+      "path": "figs/checks.txt",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/checks.txt",
+      "sha256": "7da90ed141c8e4f3b78801bf68e5f70c26f9781c2c49d1cd806d2e779b45f360",
+      "bytes": 1562,
+      "source_mtime": "2026-12-08T22:24:32+00:00"
+    },
+    {
+      "path": "figs/fig_a.svg",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/fig_a.svg",
+      "sha256": "5428d1ce7d2c0067bb5ad219293d80f3c0f84fbb49a0057b5602ba2e5245d2b8",
+      "bytes": 75881,
+      "source_mtime": "2026-12-08T22:24:33+00:00"
+    },
+    {
+      "path": "figs/fig_b.svg",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/fig_b.svg",
+      "sha256": "bab294e4a6c4020f65c781d93ac8e403b9fb73a53ef57df0dbde680bc56ee337",
+      "bytes": 38183,
+      "source_mtime": "2026-12-08T22:24:34+00:00"
+    },
+    {
+      "path": "figs/fig_c.svg",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/fig_c.svg",
+      "sha256": "79fda07091118d1df91a5c54d616ea3bd68fad0f2ffe54feeed948190e099434",
+      "bytes": 75680,
+      "source_mtime": "2026-12-08T22:24:35+00:00"
+    },
+    {
+      "path": "figs/table_a.csv",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/table_a.csv",
+      "sha256": "ea060a86dec225a1bc17948555e2887da58f506be9512eed3fa20faabd4e5444",
+      "bytes": 2014,
+      "source_mtime": "2026-12-08T22:24:32+00:00"
+    },
+    {
+      "path": "figs/table_b.csv",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/table_b.csv",
+      "sha256": "8d68c22bb0795b38b00fea8529c24cd9caea5a5ce7253c49d963e5dadfbbc8fd",
+      "bytes": 4280,
+      "source_mtime": "2026-12-08T22:24:32+00:00"
+    },
+    {
+      "path": "figs/table_c.csv",
+      "source": "/home/eudes/c6-c16-store/runs/abc/figs/table_c.csv",
+      "sha256": "7060c7d3ff84c0b1d144b0cf03f8f4f2b7ab41698ff706bf8b4f51498d93f58c",
+      "bytes": 2180,
+      "source_mtime": "2026-12-08T22:24:32+00:00"
+    }
+  ]
+}

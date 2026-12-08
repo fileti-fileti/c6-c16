@@ -1,0 +1,21 @@
+commit 5849b559fb5dff2703c7609f0d8da9606cb08f72
+B 298K: S from curve bins 0.10779 +- 0.00336, report 0.10779 +- 0.00336 -> True
+B 370K: S from curve bins 0.07062 +- 0.00060, report 0.07062 +- 0.00060 -> True
+C 298K c_20: f_trans from classes 0.63346 +- 0.00160, report 0.63346 +- 0.00160 -> True
+C 298K c_40: f_trans from classes 0.63582 +- 0.00132, report 0.63582 +- 0.00132 -> True
+C 298K c_60: f_trans from classes 0.63917 +- 0.00065, report 0.63917 +- 0.00065 -> True
+C 298K c_80: f_trans from classes 0.64195 +- 0.00076, report 0.64195 +- 0.00076 -> True
+C 298K c_100: f_trans from classes 0.64306 +- 0.00038, report 0.64306 +- 0.00038 -> True
+C 370K c_20: f_trans from classes 0.60411 +- 0.00052, report 0.60411 +- 0.00052 -> True
+C 370K c_40: f_trans from classes 0.60409 +- 0.00039, report 0.60409 +- 0.00039 -> True
+C 370K c_60: f_trans from classes 0.60502 +- 0.00015, report 0.60502 +- 0.00015 -> True
+C 370K c_80: f_trans from classes 0.60579 +- 0.00021, report 0.60579 +- 0.00021 -> True
+C 370K c_100: f_trans from classes 0.60666 +- 0.00031, report 0.60666 +- 0.00031 -> True
+A 298K c_20: du_1 - du_8 0.31004, report d 0.31004 -> True
+A 298K c_40: du_1 - du_8 0.19921, report d 0.19921 -> True
+A 298K c_60: du_1 - du_8 0.10295, report d 0.10295 -> True
+A 298K c_80: du_1 - du_8 0.04039, report d 0.04039 -> True
+A 370K c_20: du_1 - du_8 0.44959, report d 0.44959 -> True
+A 370K c_40: du_1 - du_8 0.27171, report d 0.27171 -> True
+A 370K c_60: du_1 - du_8 0.14688, report d 0.14688 -> True
+A 370K c_80: du_1 - du_8 0.06297, report d 0.06297 -> True

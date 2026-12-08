@@ -34,7 +34,9 @@ result and never changed afterwards; a changed rule makes a new claim.
   out); mixed-precision energy groups (δ covers the thread-count spread only); L-OPLS-AA.
 - Evidence: `results/abc-a/` (per-system `a_us_nt{8,16}.json`, `report_a.txt`,
   `slurm-4580.out`); table printed by `python src/abc/report_a.py runs/abc/A` (env
-  `analysis`, commit `d3b17ec`; systems prepared at `353f33c`).
+  `analysis`, commit `d3b17ec`; systems prepared at `353f33c`). Δu_s ± σ_c table and
+  figure: `results/abc-figs/table_a.csv`, `fig_a.svg` (check: Δu_1 − Δu_8 equals d in all
+  eight comparisons).
 - Method: `docs/md-abc.md` (A). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
   3695; reruns on n12: 4578 (failed test), 4579 (test), 4580 (production). Cost: 2.1556
   core-hours over the three (`results/cost_ledger_neumann.csv`).
@@ -51,13 +53,17 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: `docs/md-abc.md` (B). Jobs: legacy 3265, 3695. Cost: interactive on the
   headnode, no new jobs.
 
-### B-2. P2(r) of the C16 end-to-end vectors in pure C16, 298 K and 370 K (pending)
+### B-2. P2(r) of the C16 end-to-end vectors in pure C16, 298 K and 370 K (final)
 - Rule, fixed before the curves were looked at: descriptive, no comparison
   (`docs/md-abc.md`, Figures and descriptive tables; owner's ok 2026-12-08). The tested
   comparison is B-1.
-- Numbers: none yet. Reading: descriptive only.
+- Numbers: `results/abc-figs/table_b.csv` (P2 ± σ and pair count per 0.05 nm bin; bins
+  empty in some block left out); figure `fig_b.svg`. Check: S from the bins below 1.0 nm
+  equals S of B-1 at both temperatures (`checks.txt`).
+- Reading: descriptive only; no comparison is read from the curves (B-1 is the test).
 - Limits: as B-1; bins of 0.05 nm, σ per bin from five blocks.
-- Evidence: `results/abc-figs/` (to come).
+- Evidence: `results/abc-figs/`, printed by `python src/abc/plot_abc.py results
+  runs/abc/figs` (env `analysis`, commit `5849b55`).
 - Method: `docs/md-abc.md` (B; Figures and descriptive tables). Jobs: legacy 3265, 3695.
   Cost: interactive on the headnode, no new jobs.
 
@@ -77,12 +83,16 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: `docs/md-abc.md` (C). Jobs: legacy 3260, 3270, 3274, 3275, 3265, 3677–3680,
   3695. Cost: interactive on the headnode, no new jobs.
 
-### C-2. Trans fraction per backbone dihedral class of C16, pure and mixtures, 298 K and 370 K (pending)
+### C-2. Trans fraction per backbone dihedral class of C16, pure and mixtures, 298 K and 370 K (final)
 - Rule, fixed before the profiles were looked at: descriptive, no comparison
   (`docs/md-abc.md`, Figures and descriptive tables; owner's ok 2026-12-08). The tested
   comparison is C-1.
-- Numbers: none yet. Reading: descriptive only.
+- Numbers: `results/abc-figs/table_c.csv` (f_trans(m) ± σ, m = 1..7, every system);
+  figure `fig_c.svg`. Check: f_trans from the class sums equals f_trans of C-1 in all ten
+  systems (`checks.txt`).
+- Reading: descriptive only; no comparison is read from the profiles (C-1 is the test).
 - Limits: as C-1; classes m = min(j, 14 − j) fold the two halves of the chain.
-- Evidence: `results/abc-figs/` (to come).
+- Evidence: `results/abc-figs/`, printed by `python src/abc/plot_abc.py results
+  runs/abc/figs` (env `analysis`, commit `5849b55`).
 - Method: `docs/md-abc.md` (C; Figures and descriptive tables). Jobs: legacy 3260, 3270,
   3274, 3275, 3265, 3677–3680, 3695. Cost: interactive on the headnode, no new jobs.
