@@ -1,7 +1,7 @@
 """A: prepare an energy-group rerun (docs/md-abc.md, A).
 
 Usage: python src/abc/a_prepare.py <data_dir> <run_dir>   (conda env `analysis`)
-Writes in run_dir: index.ndx (C16, C6, s1..s8); topol.top and *_lopls.itp copies whose
+Writes in run_dir: index.ndx (System, C16, C6, s1..s8); topol.top and *_lopls.itp copies whose
 nrexcl excludes every intramolecular non-bonded pair; a link to the job's oplsaa.ff;
 rerun_seg.mdp (energygrps s1..s8 C6) and rerun_two.mdp (C16 C6): the production mdp with
 energygrps, nstcalcenergy and nstenergy changed only; prepare.json.
@@ -124,7 +124,7 @@ def main():
     check_units(c16.residues[0])
 
     seg = [segment_of_unit(unit_of_local(i % common.C16_NATOMS)) for i in range(c16.n_atoms)]
-    groups = [("C16", list(c16.indices)), ("C6", list(c6.indices))]
+    groups = [("System", list(u.atoms.indices)), ("C16", list(c16.indices)), ("C6", list(c6.indices))]
     groups += [("s%d" % s, [a for a, g in zip(c16.indices, seg) if g == s]) for s in range(1, 9)]
     write_ndx(os.path.join(run_dir, "index.ndx"), groups)
 
