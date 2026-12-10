@@ -135,33 +135,39 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-10 — neumann
-- State: A, B and C done and registered (`results/abc-{a,b,c}`, figures `results/abc-figs`);
-  claims A-1, B-1, B-2, C-1, C-2 final. H^E/V^E recomputed from the production edr and
-  registered (`results/hv`): HV-1 final, HV-2 and HV-3 provisional (block σ misses
-  per-system offsets at 298 K; volume fluctuations group by barostat), stated as limits in
-  the text. Corrected MD text drafted as tracked changes on v22, not yet reviewed in Word
-  nor sent: `data/manuscript/manuscript_v24_draft.docx` (lean §4, 986 words, −60%; details
-  in an SI appendix) and v23 (−22%); D2 (V^E vs experiment wording) open, both state the
-  sign only. Data package built and verified (`runs/share-2026-12-10/`, record
-  `results/share-2026-12-10`), on the owner's laptop, not yet sent; text and package
-  promised for 2026-12-11 (journal 2026-12-10). Figure 2 redrawn from HV-1 with ±σ, no
-  PC-SAFT line (`results/fig2`; image `runs/fig2/fig2.png`), not yet in v24.
-- Now: check `data/manuscript/manuscript_v24_SI_MD.docx` (in no journal entry; media use).
+- State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; H^E/V^E
+  (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets), stated as
+  limits. MD text drafts on v22 (`data/manuscript/manuscript_v24_draft.docx`, lean §4 + SI
+  appendix; v23), not reviewed nor sent; D2 open. `manuscript_v24_SI_MD.docx` = the v24
+  appendix with 8 orphan figures, no comments 901/902. Separate conventional SI approved
+  (journal 2026-12-10), not built; Table S7 rule drafted (`docs/md-rdf.md`), RDF-1/RDF-2 not
+  added. Segment RDFs are site–site (hexane carbons), not hexane COM as every text states.
+  Package (`runs/share-2026-12-10/`, `results/share-2026-12-10`) on the laptop, not sent;
+  text and package promised for 2026-12-11. Figure 2 redrawn from HV-1 (`results/fig2`,
+  `runs/fig2/fig2.png`), not in the draft.
+- Now:
+  - After the owner's ok to RDF-1/RDF-2: register `legacy-rdf`, write `src/rdf/` with
+    tests, run, register `results/rdf` (Table S7, Figure S1).
+  - Build `manuscript_v25_SI.docx` and `manuscript_v25_draft.docx` (v24 without the
+    appendix, S numbering, RDF wording); Crossref check of the SI references.
 - Later: none.
 - Waiting on owner:
-  - Ok to put the new Figure 2 into v24 (caption without PC-SAFT, δ_P stated; §4.2 drops
-    "and PC-SAFT predictions"; comment 900).
-  - Review v24 (v23 as fallback) in Word; settle D2; comments C11, C14; references (901,
-    Crossref check) and SI numbering (902); PACKMOL sentence: cut or ask Murilo.
+  - Ok to claims RDF-1/RDF-2 (diff: journal 2026-12-10; rule `docs/md-rdf.md`) and to the
+    RDF wording "carbon atoms of hexane" in v25 and the SI.
+  - SI numbering: does the paper have another SI (PC-SAFT, experimental)? If not, S1 etc.
+  - SI S1.3, initial configurations: the v22 PACKMOL sentence contradicts the files;
+    default: keep it with a Word comment.
+  - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it.
+  - Ok to put the new Figure 2 into the draft (caption without PC-SAFT, δ_P stated; §4.2
+    drops "and PC-SAFT predictions"; comment 900).
+  - Review the draft in Word; settle D2; comments C11, C14.
   - Ask Edgar which PC-SAFT curve v22 Figure 2 shows (it matches g^E vs x₁, not h^E).
   - Send the text and the package (Drive link) with the message to the coauthor.
   - Decide: replicate runs with a common barostat to resolve the 298 K offsets (new MD,
     job); until then HV-2/HV-3 stay provisional.
-  - Decide: P2 of C16 in the mixtures (asked by the coauthor): per-pair vs per-molecule
-    metric, segment-resolved or not; reading rule first.
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P, as the drafts
     state it.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `96e3847`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `451b418`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

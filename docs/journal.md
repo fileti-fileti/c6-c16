@@ -15,6 +15,71 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — SI_MD checked; conventional SI planned; RDF reference is hexane carbons
+- Goal: check `data/manuscript/manuscript_v24_SI_MD.docx` (Now task); then, at the owner's
+  request, plan a conventional SI (main text stays lean) that covers the four requests of
+  the coauthor João (pasted by the owner: trajectories; P2 definition; statistics and
+  uncertainties; RDF peak values and per-segment energies).
+- Done: no commit before this one, no job, no file in `data/` changed. New file
+  `docs/md-rdf.md` (draft reading rule for SI Table S7; no g(r) value read). Read-only checks:
+  - `manuscript_v24_SI_MD.docx`: its 55 body elements equal the SI appendix of
+    `manuscript_v24_draft.docx` (elements 203–257) with the revisions accepted, line by line,
+    except the heading (without "(to be moved to the SI file)"); no tracked changes, no
+    comments (901 and 902 dropped); its 8 media parts are byte-identical to v24's Figures 1,
+    2 (old, with the PC-SAFT line), 3, 4a–c, 5, 6, and none is referenced in its body
+    (orphans, 972312 bytes); no reference list (cites Martínez 2009 and Hess 1997, both in
+    v24's list); docProps identical to v22/v24, so built by a script from v24, not saved in
+    Word; no builder in `data/drafts/v23_build/` makes it. Author unknown.
+  - Coverage of João's four requests against v24, the SI appendix and the data package
+    (`results/share-2026-12-10` README): covered except (i) the frame-saving interval
+    (`nstxout-compressed` 2500 × 2 fs = 5 ps, from the package README) is not in the SI;
+    (ii) S uses a fixed 1.0 nm centre-of-mass cutoff, not a first-shell definition; (iii) P2
+    in the mixtures and segment-resolved is not computed; (iv) the RDF peak values printed
+    in v14 and v22 were never checked against the files. Every MD number in v24 §4.2, §4.4
+    and §6 carries σ or 2σ_c; v24 cites no RDF number.
+  - RDF files (`~/aveiro/murilo/{298K,370K}/c_XX/rdf_segs*/`, 72 xvg; 8 ndx): all made by
+    `gmx rdf -ref COM_HEX -sel HDX_<group> -rmax 1.5 -bin 0.005`, `-b 10000` at 298 K and
+    `-b 1000` at 370 K, no `-selrpos`. `COM_HEX` holds the six carbon atoms of every hexane
+    (6 N_C6 atoms in all eight ndx), so g(r) is site–site (hexane carbons – one C16 carbon),
+    not hexane centre of mass as v14, v22, v24 and S-MD4 state. Groups C1, C2, C4, C6, C8,
+    C11, C13, C15 hold the right carbons; `HDX_C16_term` holds H46 (known).
+  - Ledger: 0 rows added; 22 ended jobs outside the project skipped.
+- Results (checks, not claims): above. v22 had already replaced the v14 RDF values (v14:
+  C1 ≈ 1.25–1.30, C8 ≈ 1.15–1.20; v22, x_C16 = 0.60: 298 K C2 1.42, C1 1.32, C4/C6/C8 1.2;
+  370 K 1.33, 1.27, 1.13–1.16); both are tested by the draft RDF-2. Owner's question "does
+  the MD text alone guarantee reproducibility?": answered no in chat — the analyses are
+  reproducible from the package, an independent rerun from the text is limited by the
+  initial-configuration history (PACKMOL sentence vs files) and by the 298 K run-to-run
+  scatter (HV-2/HV-3).
+- Decisions (owner, 2026-12-10):
+  - "nada disso" to the agent's proposals of a data-availability sentence with a public
+    deposit and of rewriting the PACKMOL sentence after asking Murilo.
+  - A basic, conventional SI; the main text stays lean as in v24; details, programs and
+    extra figures go to the SI. Roadmap approved ("tudo ok"), then with the coverage
+    additions ("ok, prossigamos com o roteiro atualizado"): S1 Computational details (S1.1
+    model; S1.2 systems, Table S1; S1.3 protocol incl. 5 ps saving interval, Table S2); S2
+    Property calculations (S2.1 H^E/V^E incl. δ_P and the 298 K scatter note; S2.2 Δu_s;
+    S2.3 P2(r), S, with the 1.0 nm cutoff stated as not a first-shell definition; S2.4
+    dihedrals; S2.5 RDF; S2.6 software), Eq. S1–S10; S3 Tables S3 (box statistics), S4
+    (H^E, V^E, δ_P), S5 (Δu_s, `table_a.csv`), S6 (f_trans, `table_c.csv`), S7 (RDF first
+    peaks, rule first); S4 Figure S1 (RDFs, x_C16 = 0.2, 0.4, 0.8, both T); own reference
+    list after a Crossref check (closes comment 901). Out: time series, densities vs
+    experiment. P2 in the mixtures left to the coauthors' team (João: "queremos aplicar").
+  - Agent's choices (stated, not answered): new files `manuscript_v25_SI.docx` and
+    `manuscript_v25_draft.docx`, v24 and SI_MD untouched; numbering S1/Table S1/Figure S1;
+    equations as numbered text; the v22 PACKMOL sentence kept with a Word comment on the
+    discrepancy. Agent's recommendation: do not send SI_MD.
+- Problems:
+  - RDF reference mislabelled as hexane centre of mass in every version (above). Proposed
+    wording "between the carbon atoms of hexane and individual hexadecane carbons" for v25
+    §4.3, Figure 3 caption and SI; not applied (owner's ok pending).
+  - Draft claims RDF-1/RDF-2 (diff shown in chat, not applied; rule in `docs/md-rdf.md`)
+    await the owner's ok; the session ended before the answer.
+- Next: owner's ok to RDF-1/RDF-2 and the wording; then register `legacy-rdf` (64 xvg + 8
+  ndx), `src/rdf/` with tests, run from a clean tree, register `results/rdf`; build
+  `manuscript_v25_SI.docx` and `manuscript_v25_draft.docx`; Crossref check of the SI
+  references. Text and package promised to the coauthors for 2026-12-11.
+
 ## 2026-12-10 — neumann — Figure 2 redrawn from HV-1; open items before sending audited
 - Goal: say what each open item of the text needs before sending (owner's question, comment
   900 as example); then redraw Figure 2 (owner's "ok").

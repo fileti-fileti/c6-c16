@@ -44,6 +44,11 @@ One line per term.
   analyses; RDFs), kept as an appendix of the docx until they move to the SI file.
 - **Segment group s**: C16 units k and 17 − k together, s = min(k, 17 − k); s = 1 the two
   CH3 ends, s = 8 C8 and C9.
+- **Site–site RDF (segment RDFs)**: the existing `gmx rdf` files of the manuscript; reference
+  group `COM_HEX` = the six carbon atoms of every hexane (atom positions), not the hexane
+  centre of mass (`docs/md-rdf.md`).
 - **Status block**: the part of `CLAUDE.md` between the STATUS markers; current state only.
+- **Symmetric-pair spread δ_sym**: largest |g_peak(C_k) − g_peak(C_17−k)| over k = 2, 4, 6
+  in one system; a noise indicator for RDFs without σ (`docs/md-rdf.md`, draft).
 - **Teach-back**: the owner explains a research decision in their own words before it is
   adopted. Dropped by ADR-0017.
