@@ -144,12 +144,16 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   in an SI appendix) and v23 (−22%); D2 (V^E vs experiment wording) open, both state the
   sign only. Data package built and verified (`runs/share-2026-12-10/`, record
   `results/share-2026-12-10`), on the owner's laptop, not yet sent; text and package
-  promised for 2026-12-11 (journal 2026-12-10).
-- Now: none.
+  promised for 2026-12-11 (journal 2026-12-10). Figure 2 redrawn from HV-1 with ±σ, no
+  PC-SAFT line (`results/fig2`; image `runs/fig2/fig2.png`), not yet in v24.
+- Now: check `data/manuscript/manuscript_v24_SI_MD.docx` (in no journal entry; media use).
 - Later: none.
 - Waiting on owner:
-  - Review v24 (v23 as fallback) in Word; settle D2; who redraws Figure 2 (new MD values
-    ± σ); answer comments C11, C14; references and SI numbering (comments 901, 902).
+  - Ok to put the new Figure 2 into v24 (caption without PC-SAFT, δ_P stated; §4.2 drops
+    "and PC-SAFT predictions"; comment 900).
+  - Review v24 (v23 as fallback) in Word; settle D2; comments C11, C14; references (901,
+    Crossref check) and SI numbering (902); PACKMOL sentence: cut or ask Murilo.
+  - Ask Edgar which PC-SAFT curve v22 Figure 2 shows (it matches g^E vs x₁, not h^E).
   - Send the text and the package (Drive link) with the message to the coauthor.
   - Decide: replicate runs with a common barostat to resolve the 298 K offsets (new MD,
     job); until then HV-2/HV-3 stay provisional.
@@ -158,6 +162,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P, as the drafts
     state it.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `4097ff0`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `96e3847`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

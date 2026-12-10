@@ -1,0 +1,28 @@
+{
+  "name": "fig2",
+  "registered_at": "2026-12-10T17:43:39+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "96e3847734df8cbb8f1e528ddf872ec210238768",
+  "source_dir": "/home/eudes/c6-c16-store/runs/fig2",
+  "patterns": [
+    "table_fig2.csv",
+    "checks.txt"
+  ],
+  "files": [
+    {
+      "path": "checks.txt",
+      "source": "/home/eudes/c6-c16-store/runs/fig2/checks.txt",
+      "sha256": "030c37a112143fa979ddbec93ab4d431a0f5942a1550bcea444ab3c3ddf78215",
+      "bytes": 955,
+      "source_mtime": "2026-12-10T17:43:21+00:00"
+    },
+    {
+      "path": "table_fig2.csv",
+      "source": "/home/eudes/c6-c16-store/runs/fig2/table_fig2.csv",
+      "sha256": "3becb81c21149a9317e61b5dfa66706fcb050016e3ddbba516121dfc561d9719",
+      "bytes": 716,
+      "source_mtime": "2026-12-10T17:43:17+00:00"
+    }
+  ]
+}

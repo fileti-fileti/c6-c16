@@ -15,6 +15,48 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Figure 2 redrawn from HV-1; open items before sending audited
+- Goal: say what each open item of the text needs before sending (owner's question, comment
+  900 as example); then redraw Figure 2 (owner's "ok").
+- Done: `96e3847` `src/hv/plot_fig2.py` (env `analysis`): MD H^E and V^E of HV-1 with ±σ
+  bars, all experimental points of `data/uploads/2026-12-08/HexaneHexadecaneDataProfEudes.csv`
+  (x_C16 = 1 − x₁, grouped by T rounded to 1 K), no PC-SAFT line, legend below both panels.
+  Run from the clean tree at `96e3847`, output `runs/fig2/` (`fig2.{png,pdf,svg}`,
+  `table_fig2.csv`, `checks.txt`, `exp_groups.txt`); registered `results/fig2`
+  (`table_fig2.csv`, `checks.txt`; `--check` OK). Figure and `exp_groups.txt` not
+  registered: they carry the coauthors' data (ADR-0101); figure sha256 in `checks.txt`.
+  Rendered and looked at (no label collisions). v24 docx not changed. No job. Ledger: 0
+  rows; 22 ended jobs outside the project skipped.
+- Results (checks, not claims):
+  - `results/fig2/checks.txt`: 16 MD values parsed, x_C16 = N16/(N16+N6) of the HV-1
+    table, same x for H^E and V^E, CSV headers and units as expected, x₁ + x₂ = 1, groups
+    H^E 298/313/349 K and V^E 293/303/313 K as in v22 Figure 2: all True.
+  - In v22 Figure 2 the experimental points use x_C16 = 1 − x₁ correctly (checked on the 5
+    Holleman 349 K and 14 V^E 313 K points). The dashed "PC-SAFT 472 K / 8 bar" curve,
+    read by eye (min ≈ −0.058 kJ mol⁻¹ near x ≈ 0.38, max ≈ +0.025 near x ≈ 0.9), matches
+    the CSV's PC-SAFT g^E column (−57.9 J mol⁻¹ at x₁ = 0.371, +25.1 J mol⁻¹ at x₁ =
+    0.911) plotted against x₁; the CSV's h^E column at that condition reaches
+    −1341 J mol⁻¹ (x₁ = 0.731). Unconfirmed; for the PC-SAFT coauthor.
+  - PACKMOL sentence: each `~/aveiro/murilo/{298K,370K}/c_XX/pack.inp` packs fewer
+    molecules in a 40 Å box (c_20: 47 C16 + 189 C6) than production (`topol.top` of
+    298K/c_20: 159 + 636); the production `script` starts from `confout.gro`. How the
+    production configurations were built is not in the files checked.
+- Decisions (owner, 2026-12-10, "ok"): Figure 2 redrawn here, by script, without the
+  PC-SAFT line until its source is confirmed, δ_P in the caption only (bars ±σ). Agent's
+  choices: same palette as `src/abc/plot_abc.py` (MD 298/370 K in categorical slots 1–2),
+  experimental points in grey open markers, shape by temperature; MD points joined by lines
+  with the pure components at 0, as in v22.
+- Problems:
+  - Missed at `/start-session`: `data/manuscript/manuscript_v24_SI_MD.docx` (14:31, after
+    the 13:47 end-of-session commit `77494cb`) is in no journal entry; it begins
+    "Supporting Information: MD sections" (295 paragraphs) and holds 8 media files, not
+    checked for use. To check before sending.
+  - The source of the v22 PC-SAFT curve is unknown (above).
+- Next: with the owner's ok, put `runs/fig2/fig2.png` into v24, new caption (no PC-SAFT;
+  δ_P stated), drop "and PC-SAFT predictions" from §4.2, resolve comment 900; owner settles
+  D2, 901 (references, Crossref check), 902 (SI numbering), the PACKMOL sentence (cut or ask
+  Murilo), C11/C14 replies; ask Edgar about the PC-SAFT curve; then send.
+
 ## 2026-12-10 — neumann — Corrected MD text: v23 and lean v24 drafts (tracked against v22)
 - Goal: the corrected v22 MD text promised for 2026-12-11 (§4 trim, uncertainties, K, real
   protocol incl. barostat, τ_T and the 370 K pure-C6 pressure), after the H^E/V^E decision.

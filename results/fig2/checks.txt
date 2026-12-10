@@ -1,0 +1,12 @@
+commit 96e3847734df8cbb8f1e528ddf872ec210238768
+input results/hv/report_hv.txt sha256 0335b2df80436c23be9a08df4f97c0486c1bd7beb14196a7a33812f25309473d
+input data/uploads/2026-12-08/HexaneHexadecaneDataProfEudes.csv sha256 df4b12ebbd51dbf9ffc894daf9d62f5a046e76a863c254d9fd510915dc848f1a
+MD: 16 excess values parsed (H^E, V^E x 2 T x 4 mixtures) -> True
+MD: x_C16 printed = N16/(N16+N6) of the HV-1 table, all 16 -> True
+MD: same x_C16 for H^E and V^E -> True
+exp: column headers as expected (x1 hexane, T, H^E kJ/mol, V^E m3/mol) -> True
+exp: 0 <= x1 <= 1, and x1 + x2 = 1 within 1e-3 for V^E -> True
+exp: groups by T are H^E 298/313/349 K and V^E 293/303/313 K (as in v22 Figure 2) -> True
+output fig2.svg sha256 353a184fac06fef1ecb9eaa4a612ca83fe942c057607240efc86dc03384a7bc9
+output fig2.pdf sha256 1ab1a402f0ae958e997ed2f742239401b37f459076e77f53d3aebfb5dddf23e7
+output fig2.png sha256 ac7aa983cf99823e0de89e0d6ca7bae7535c44f30953393fb0e157cbca9ff5a1
