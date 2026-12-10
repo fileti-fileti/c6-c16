@@ -92,8 +92,27 @@ Parrinello–Rahman and C-rescale sample the NPT ensemble), and the pure-C6 refe
   d = new − v22 (v22 has no σ): agrees if |d| ≤ 2σ + δ_P, differs otherwise.
 
 ### Reference values of HV-3 (v22)
-- TODO(owner): put manuscript v22 in `data/manuscript/`; its MD values of H^E and V^E
-  (with page and table) are transcribed here verbatim before the HV run.
+Transcribed 2026-12-10, before the HV run, from `data/manuscript/manuscript_v22_tracked.docx`
+(put there by the owner), §4.2, paragraphs "At 298 K, the MD simulations reproduce..." (H^E)
+and "At 298 K, MD gives V^E values..." (V^E). No tracked change touches these numbers. They
+are this project's MD numbers (ADR-0101). Machine-readable copy: `src/hv/v22_reference.csv`.
+
+| T | x_C16 | quantity | v22 text | compared with |
+|---|---|---|---|---|
+| 298 K | 0.2 | H^E | "+0.030 ... kJ mol⁻¹ at x_C16 = 0.2" | H^E(0.2) |
+| 298 K | 0.4 | H^E | "+0.089 kJ mol⁻¹ at x_C16 = ... 0.4" | H^E(0.4) |
+| 298 K | 0.6 | H^E | "a maximum of +0.112 kJ mol⁻¹ at x_C16 = 0.6" | H^E(0.6) |
+| 370 K | 0.4–0.6 | H^E | "approximately −0.23 kJ mol⁻¹ near x_C16 = 0.4–0.6" | H^E(0.4) and H^E(0.6) |
+| 298 K | not named | V^E | "approximately −0.35 to −0.57 cm³ mol⁻¹" | −0.57: most negative new V^E of the four mixtures; −0.35: least negative |
+| 370 K | 0.4 | V^E | "reaching approximately −2.4 cm³ mol⁻¹ near x_C16 = 0.4" | V^E(0.4) |
+
+- Not compared: "about five times more negative" (a ratio, not a value of V^E) and the
+  sign statements (tested by HV-2).
+- For an endpoint of the 298 K V^E range, σ and δ_P are those of the mixture where the
+  extreme falls.
+- Limit (the rule has no rounding term and is not changed): v22 prints 2–3 significant
+  digits; the report prints each v22 value as printed, so a "differs" within the printed
+  precision can be seen.
 
 ## How to run
 - Code in `src/hv/`. Python in the conda env `analysis` on neumann (`pyedr` 0.8.0,

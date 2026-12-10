@@ -1,8 +1,9 @@
 """Apply the fixed reading rule of HV-1, HV-2 and HV-3 (docs/md-hv.md) to the run outputs.
 
 Usage: python src/hv/report_hv.py <runs_hv_dir> [<v22_reference.csv>]
-  Reads <runs_hv_dir>/<T>_<x>/hv.json. The optional csv (columns T,x,quantity,value,unit;
-  quantity HE or VE; unit kJ/mol, J/mol or cm3/mol) holds the v22 values for HV-3.
+  Reads <runs_hv_dir>/<T>_<x>/hv.json. The optional csv (columns T,x,quantity,printed,unit;
+  x a mixture or most_negative / least_negative over the four mixtures; quantity HE or VE;
+  unit kJ/mol, J/mol or cm3/mol) holds the v22 values for HV-3 (src/hv/v22_reference.csv).
 Value = mean over all frames of t = 1-20 ns; sigma = sample std (n - 1) of the 5 block means
 / sqrt(5); excess sigma^2 = s_mix^2 + x_C6^2 s_C6^2 + x_C16^2 s_C16^2; margin m = 2 sigma + delta_P.
 """
@@ -68,14 +69,29 @@ def excess_table(S):
 
 
 def read_reference(path):
-    """v22 values for HV-3, converted to kJ/mol (HE) and cm3/mol (VE)."""
+    """v22 rows for HV-3: (T, x, q, printed text, value in kJ/mol (HE) or cm3/mol (VE))."""
     conv = {("HE", "kJ/mol"): 1.0, ("HE", "J/mol"): 1e-3, ("VE", "cm3/mol"): 1.0}
-    ref = {}
+    rows = []
     with open(path) as f:
         for r in csv.DictReader(f):
             q = {"HE": "h", "VE": "v"}[r["quantity"]]
-            ref[r["T"], r["x"], q] = float(r["value"]) * conv[r["quantity"], r["unit"]]
-    return ref
+            assert r["x"] in MIXTURES + ("most_negative", "least_negative"), r
+            rows.append((r["T"], r["x"], q, r["printed"],
+                         float(r["printed"]) * conv[r["quantity"], r["unit"]]))
+    return rows
+
+
+def hv3(res, ref_rows):
+    """HV-3 per v22 row: (T, x resolved, q, printed, v22, new, d, m, outcome)."""
+    out = []
+    for T, x, q, printed, v22 in ref_rows:
+        if x in ("most_negative", "least_negative"):
+            pick = min if x == "most_negative" else max
+            x = pick(MIXTURES, key=lambda k: res[T, k, q][0])
+        val, _, _, m = res[T, x, q]
+        d = val - v22
+        out.append((T, x, q, printed, v22, val, d, m, L.agree_outcome(d, m)))
+    return out
 
 
 def main(root, ref_path=None):
@@ -115,12 +131,10 @@ def main(root, ref_path=None):
     if not ref_path:
         print("no v22 reference given: HV-3 not evaluated")
         return
-    ref = read_reference(ref_path)
-    for (T, x, q), v22 in sorted(ref.items()):
-        val, _, _, m = res[T, x, q]
-        d = val - v22
-        print("  %s %s %s: new %.5f, v22 %.5f, d = %.5f, m = %.5f -> %s" % (
-            T, x, dict((a, b) for a, b, _, _ in QUANT)[q], val, v22, d, m, L.agree_outcome(d, m)))
+    labels = {q: label for q, label, _, _ in QUANT}
+    for T, x, q, printed, v22, val, d, m, oc in hv3(res, read_reference(ref_path)):
+        print("  %s %-5s %s: new %.5f, v22 %s (as printed), d = %.5f, m = %.5f -> %s" % (
+            T, x, labels[q], val, printed, d, m, oc))
 
 
 if __name__ == "__main__":

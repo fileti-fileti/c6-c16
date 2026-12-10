@@ -1,0 +1,9 @@
+T,x,quantity,printed,unit
+298K,c_20,HE,+0.030,kJ/mol
+298K,c_40,HE,+0.089,kJ/mol
+298K,c_60,HE,+0.112,kJ/mol
+370K,c_40,HE,-0.23,kJ/mol
+370K,c_60,HE,-0.23,kJ/mol
+298K,most_negative,VE,-0.57,cm3/mol
+298K,least_negative,VE,-0.35,cm3/mol
+370K,c_40,VE,-2.4,cm3/mol

@@ -184,6 +184,26 @@ class TestExcessAndOutcomes(unittest.TestCase):
         self.assertAlmostEqual(m, 2 * sig + dP)
         self.assertEqual(res["298K", "c_40", "v"][2], 0.0)
 
+    def test_hv3_rows_and_extremes(self):
+        res = {("298K", x, "v"): (val, 0.01, 0.0, 0.02) for x, val in
+               (("c_20", -0.40), ("c_40", -0.50), ("c_60", -0.56), ("c_80", -0.30))}
+        res["298K", "c_60", "h"] = (0.100, 0.004, 0.0, 0.008)
+        path = write_tmp("T,x,quantity,printed,unit\n298K,c_60,HE,+0.112,kJ/mol\n"
+                         "298K,most_negative,VE,-0.57,cm3/mol\n"
+                         "298K,least_negative,VE,-0.35,cm3/mol\n"
+                         "298K,c_60,HE,112,J/mol\n")
+        out = R.hv3(res, R.read_reference(path))
+        self.assertEqual([(o[1], o[8]) for o in out], [("c_60", "differs"), ("c_60", "agrees"),
+                                                      ("c_80", "differs"), ("c_60", "differs")])
+        self.assertAlmostEqual(out[0][6], 0.100 - 0.112)
+        self.assertEqual(out[0][3], "+0.112")
+        self.assertAlmostEqual(out[3][4], 0.112)
+
+    def test_reference_file_parses(self):
+        rows = R.read_reference(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             "v22_reference.csv"))
+        self.assertEqual(len(rows), 8)
+
 
 if __name__ == "__main__":
     unittest.main()
