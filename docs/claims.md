@@ -176,7 +176,7 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Evidence: as HV-1 and HV-2.
 - Method: `docs/md-hv.md`. Jobs: as HV-1.
 
-### RDF-1. First-peak height and position of g(r) between hexane carbons and the C16 carbons C1, C2, C4, C6, C8, x_C16 = 0.2–0.8, 298 K and 370 K; is the first peak higher for C1 and C2 than for C4, C6, C8? (pending)
+### RDF-1. First-peak height and position of g(r) between hexane carbons and the C16 carbons C1, C2, C4, C6, C8, x_C16 = 0.2–0.8, 298 K and 370 K; is the first peak higher for C1 and C2 than for C4, C6, C8? (final)
 - Rule, fixed before the result: `docs/md-rdf.md`, Reading rule (owner's ok 2026-12-10):
   g_peak = the largest g over all bins (first bin on ties), r_peak its r; a file with a
   local maximum g > 1 at r < r_peak gets no value and is listed. Per (x, T): gap =
@@ -185,8 +185,19 @@ result and never changed afterwards; a changed rule makes a new claim.
   if 0 < gap ≤ δ_sym, "reversed" if gap ≤ 0. The v24 §4.3 statement ("at both
   temperatures and all compositions") holds only if all eight are resolved; otherwise the
   text is changed to what the table shows. No 298 K vs 370 K comparison is read.
-- Numbers: pending (`results/rdf/`).
-- Reading: pending.
+- Numbers (`results/rdf/report_rdf.txt`, commit `b4d9413`): 15 of the 64 files fail the
+  peak check and get no value: C1 in 7 of 8 systems (all but 370 K, x_C16 = 0.4), C2
+  (298 K, 0.2), C4 (298 K, 0.6; 370 K, 0.8), C6 (370 K, 0.4 and 0.8), C11 (370 K, 0.4, 0.6
+  and 0.8); Table S7 under this rule holds 28 of 40 values (`results/rdf/table_s7.csv`).
+  The check fires on local maxima at r = 0.415–0.510 nm for C1 (the shoulder the v22 text
+  places near 4.2 Å, and the rising flank) and 0.010–0.025 nm (one or two bins of the
+  0.005 nm grid) before the global maximum for C2, C4, C6, C11; the global maximum lies at
+  r = 0.510–0.545 nm in all 64 files (`results/rdf/checks.txt`, `peaks_all.csv`).
+- Reading: ordering undetermined in all eight (x, T), each lacks at least one needed
+  carbon; under this rule the v24 §4.3 statement is not supported (it needs eight
+  "resolved"). The outcome reflects the check, which was meant to catch a distinct earlier
+  peak and has no tolerance for bin noise (agent's design error), not the ordering itself.
+  Follow-up: RDF-3 (rule fixed after this output was seen).
 - Limits: one average per file, no σ (δ_sym is a noise indicator, not a σ); site–site
   g(r) (six hexane carbons – one C16 carbon), not hexane centre of mass; windows 10–20 ns
   at 298 K and 1–20 ns at 370 K; files made by the coauthors (`legacy-rdf`, ADR-0008); one
@@ -196,16 +207,40 @@ result and never changed afterwards; a changed rule makes a new claim.
   results/legacy-rdf runs/rdf`.
 - Method: `docs/md-rdf.md`. Jobs: none new. Cost: interactive on the headnode.
 
-### RDF-2. The RDF first-peak heights printed in manuscripts v14 and v22 for x_C16 = 0.60 agree with the files (pending)
+### RDF-2. The RDF first-peak heights printed in manuscripts v14 and v22 for x_C16 = 0.60 agree with the files (final)
 - Rule, fixed before the result: `docs/md-rdf.md`, Reading rule (owner's ok 2026-12-10):
   peak as RDF-1; a printed value agrees if the file value, rounded half up to the printed
   number of decimals, equals it or lies inside the printed range. Printed values: v14
   C1 1.25–1.30, C8 1.15–1.20 (read as 298 K); v22 298 K C2 1.42, C1 1.32, C4, C6, C8 1.2
   each; v22 370 K C2 1.33, C1 1.27, C4, C6, C8 within 1.13–1.16. Per version: yes if every
   value agrees, no otherwise, inconclusive if a needed file fails the peak check.
-- Numbers: pending (`results/rdf/`).
-- Reading: pending.
+- Numbers (`results/rdf/report_rdf.txt`), file value → rounded:
+  - v14 298 K: C8 1.200179 → 1.20, agrees; C1 no value.
+  - v22 298 K: C2 1.421347 → 1.42, C6 1.199801 → 1.2, C8 1.200179 → 1.2, all agree; C1,
+    C4 no value.
+  - v22 370 K: C2 1.332624 → 1.33, agrees; C4 1.159290 → 1.16, C6 1.130836 → 1.13,
+    C8 1.128932 → 1.13, all inside 1.13–1.16, agree; C1 no value.
+- Reading: inconclusive for v14 (1 of 2 values tested) and for v22 (7 of 10); no tested
+  value disagrees. Not retested under RDF-3.
 - Limits: as RDF-1; the v22 values were read by others from the same files; the v14
   temperature is inferred, not printed; the v22 shoulder (r ≈ 4.2 Å) is not tested.
 - Evidence: as RDF-1.
 - Method: `docs/md-rdf.md`. Jobs: none new. Cost: interactive on the headnode.
+
+### RDF-3. First-peak height and position as the global maximum of every segment RDF, and the ordering C1, C2 vs C4, C6, C8, x_C16 = 0.2–0.8, 298 K and 370 K (pending)
+- Rule, fixed **after** the output of RDF-1 was seen (owner's ok 2026-12-10;
+  `docs/md-rdf.md`, RDF-3): RDF-1 without the peak check. Every file gets g_peak = the
+  largest g over all bins (first bin on ties) and r_peak its r; Table S7 rounding, δ_sym,
+  gap and the verdicts resolved / not resolved / reversed as RDF-1; the v24 §4.3 statement
+  stays only if all eight are resolved, otherwise the text says what the table shows.
+  Local maxima before the global maximum (the C1 shoulder) are described in words, without
+  a value. No 298 K vs 370 K comparison.
+- Numbers: pending (`results/rdf3/`).
+- Reading: pending.
+- Status after the result: provisional at most; the rule is not blind (the 64 global
+  maxima were in the RDF-1 output, `results/rdf/peaks_all.csv`, most of them printed,
+  before it was fixed).
+- Limits: as RDF-1.
+- Evidence: `results/rdf3/`; table printed by `python3 src/rdf/rdf_peaks.py --rule rdf3
+  results/legacy-rdf runs/rdf3`.
+- Method: `docs/md-rdf.md` (RDF-3). Jobs: none new. Cost: interactive on the headnode.

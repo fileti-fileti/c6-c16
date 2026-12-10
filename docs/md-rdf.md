@@ -3,7 +3,8 @@
 Status: reading rule fixed 2026-12-10, before any g(r) value of the files below was read in
 this project. Owner's "ok" (2026-12-10) to Table S7 with the global-maximum peak rule and the
 v14 comparison, then (2026-12-10) to the additions (v22 values, δ_sym ordering test,
-`legacy-rdf` with 64 files) and to the pending claims RDF-1/RDF-2. Disclosure: manuscript v22 already prints
+`legacy-rdf` with 64 files) and to the pending claims RDF-1/RDF-2. RDF-1 and RDF-2 closed
+(final) 2026-12-10; RDF-3 fixed afterwards, see below. Disclosure: manuscript v22 already prints
 peak heights at x_C16 = 0.60 (values read by others; tested below as RDF-2); the curves of
 v22 Figure 3 (x_C16 = 0.60) have been seen as an image.
 
@@ -64,11 +65,29 @@ no comparison between 298 K and 370 K is read.
     not tested.
 - Claims: `docs/claims.md` RDF-1, RDF-2 (pending).
 
+## RDF-3: rule fixed after the RDF-1 output was seen (owner's ok 2026-12-10)
+- Why: under the rule above 15 of the 64 files fail the peak check (`results/rdf/`, claim
+  RDF-1): local maxima at r = 0.415–0.510 nm for C1 (shoulder and rising flank) and one or
+  two bins (0.010–0.025 nm) before the global maximum for C2, C4, C6, C11; the global
+  maximum lies at r = 0.510–0.545 nm in every file. The check was meant to catch a distinct
+  earlier peak and has no tolerance for bin noise (agent's design error). RDF-1 and RDF-2
+  are closed with that outcome.
+- Rule: the reading rule above without the peak check. Every file gets g_peak and r_peak
+  (global maximum, first bin on ties); Table S7 rounding, δ_sym, gap, the verdicts and the
+  treatment of the v24 §4.3 statement unchanged. Local maxima before the global maximum
+  are reported in words (C1 shoulder), without a value. RDF-2 is not retested.
+- Not blind: the 64 global maxima were in the RDF-1 output (`results/rdf/peaks_all.csv`),
+  most of them printed, before this rule was fixed; claim RDF-3 is provisional at most.
+- SI Table S7 and the manuscript take their peak values from RDF-3.
+
 ## How to run
 - `python3 src/rdf/rdf_peaks.py results/legacy-rdf runs/rdf` (stdlib): Table S7 csv, the
   RDF-1 and RDF-2 verdicts, `checks.txt`. Figure S1: `python src/rdf/plot_figS1.py
-  results/legacy-rdf runs/rdf` (env `analysis`). Clean tree, commit recorded; interactive
+  results/legacy-rdf runs/rdf-figS1` (env `analysis`). Clean tree, commit recorded; interactive
   on the headnode, no job.
+- RDF-3: `python3 src/rdf/rdf_peaks.py --rule rdf3 results/legacy-rdf runs/rdf3` (same
+  outputs without the peak check and without the RDF-2 section).
 
 ## Results
-- Registered in `results/rdf/`; printed by the command above.
+- RDF-1, RDF-2: `results/rdf/` (commit `b4d9413`); claims RDF-1, RDF-2 (final).
+- RDF-3: `results/rdf3/`; claim RDF-3.
