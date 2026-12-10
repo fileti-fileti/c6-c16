@@ -15,6 +15,71 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — RDF Table S9 (RDF-1/2 closed, RDF-3); v25 draft and separate MD SI
+- Goal: the RDF first-peak table under the fixed rule (claims RDF-1, RDF-2), Figure S1, then
+  `manuscript_v25_SI.docx` and `manuscript_v25_draft.docx` (Now tasks).
+- Done: no job. Commits: `33c6c4d` (claims RDF-1/RDF-2 pending, redrafted from
+  `docs/md-rdf.md`); `5303a4f` (`results/legacy-rdf`, 64 xvg + 8 ndx); `607d02c`
+  (`src/rdf/rdf_peaks.py` + tests), `b4d9413` (fix: each missing carbon listed once),
+  `4c23ce3` (`results/rdf`); `b9487e6` (`--rule rdf3`), `06987ce` (`plot_figS1.py` + smoke
+  test), `705301c` (`results/rdf-figs1`); `06a6b43` (RDF-1/RDF-2 final, RDF-3 pending),
+  `8a5a151` (`results/rdf3`), `e17a7c0` (RDF-3 provisional). Outside git (ADR-0101):
+  `data/manuscript/manuscript_v25_draft.docx` and `manuscript_v25_SI.docx`; builders,
+  verifiers and the Crossref records in `data/drafts/v25_build/`. Tests: `src/rdf` 17 with
+  `/usr/bin/python3` (1 skipped without matplotlib), 19 in env `analysis`. Ledger: 0 rows;
+  22 ended jobs outside the project skipped.
+- Results:
+  - RDF-1 (final): 15 of 64 files fail the peak check, so the ordering is undetermined in
+    all eight (x, T) and the v24 §4.3 statement is not supported under that rule. RDF-2
+    (final): inconclusive for v14 (1 of 2 values) and v22 (7 of 10); no tested value
+    disagrees. Global maximum at r = 0.510–0.545 nm in all 64 files.
+  - RDF-3 (provisional, rule fixed after the RDF-1 output): Table S9 complete; ordering
+    resolved in 8 of 8 (gap 0.091358–0.116323 against δ_sym ≤ 0.010164); C2 > C1 in all
+    eight. Figure S1 (x_C16 = 0.2, 0.4, 0.8, both T): `results/rdf-figs1`.
+  - v25 draft (from v22, tracked, author Claude), checks all OK: rejecting the new
+    revisions gives v22's text; accepting gives the specified text; parts other than
+    document and comments byte-identical to v22; comment anchors 1/1/1; 8 drawings and 11
+    equations unchanged; no "S-MD", hexane centre of mass or "≤ 0.017" left; accepted text
+    differs from v24 (before its appendix) only in elements 63, 76, 78, 80, 81, 84, 86, 93,
+    96, 102; v24 appendix gone.
+  - v25 SI, checks all OK: XML, content types and relationships; comments 0 and 1 anchored;
+    Tables S3–S9 shapes; Table S9 = `results/rdf3/table_s7.csv`; 187 number tokens in the
+    text all traced to claims, method docs or registered results; 13 references match
+    Crossref (year, volume, first page); versions = env `analysis` record (pyedr 0.8.0,
+    MDAnalysis 2.10.0, NumPy 2.4.6, Matplotlib 3.11.0); Eq. S1–S10. Neither docx rendered
+    (no LibreOffice on neumann), no XSD validation (no lxml).
+- Decisions (owner, 2026-12-10):
+  - "ok" to RDF-1/RDF-2 and to "carbon atoms of hexane" for "centre of mass of hexane".
+  - SI numbering: first "only the MD SI" (S1 ...); after the agent showed that v22 already
+    cites Tables S1 and S2 of the Supporting Information (elements 39, 110, 111), option 1:
+    MD tables S3–S9, Figure S1, Eq. S1–S10, MD headings without S numbers, a Word comment
+    asking the holder of the SI with Tables S1–S2 to merge.
+  - SI: the v22 PACKMOL sentence kept with a Word comment on the discrepancy.
+  - Close RDF-1/RDF-2 as final and open RDF-3 (global maximum, no peak check, post hoc,
+    provisional at most): "ok"; RDF-3 filled as provisional: "ok".
+  - "commit, push and /end-session".
+  - Agent's choices (stated, not answered): v25 draft rebuilt from v22 like v24; "2σ_c ≤
+    0.017" (false, A-1 maximum 0.01711) corrected to "< 0.018" in draft and SI; comment 901
+    on the PACKMOL sentence of the main text too (beyond the SI decision); Figure S1 in an
+    ordinal blue ramp with dash patterns (dataviz validator not run: no node on neumann);
+    Figure S1 written to `runs/rdf-figS1` (the doc pointed to `runs/rdf`, where it would
+    overwrite `checks.txt`).
+- Problems:
+  - The RDF-1 peak check (agent's design) had no tolerance for bin noise (0.005 nm bins):
+    it fired on the C1 shoulder (local maxima at r = 0.415–0.510 nm, 7 of 8 systems) and
+    on one or two bins 0.010–0.025 nm before the peak for C2, C4, C6, C11. RDF-1/RDF-2
+    closed undetermined/inconclusive; the replacement RDF-3 is not blind.
+  - The status block said the RDF-1/RDF-2 diff was in the journal; it was only in the
+    previous chat. Redrafted from `docs/md-rdf.md` and shown again.
+  - `rm` is `rm -i` in the login profile: a background command waited for input and was
+    stopped (task bjccu78v5; nothing removed).
+  - `register_result.py` refuses upper-case names: `rdf-figS1` registered as `rdf-figs1`.
+  - v24 printed "2σ_c ≤ 0.017 kJ mol⁻¹" (A-1 maximum 0.01711); fixed in v25 only.
+- Next: owner reviews both v25 docx in Word; keep or drop comment 901 in the main text; the
+  13 Crossref-checked references into `docs/references.bib` (diff first); text and package
+  to the coauthors (promised 2026-12-11); Figure 2 decision; find who holds the SI with
+  Tables S1–S2.
+
 ## 2026-12-10 — neumann — SI_MD checked; conventional SI planned; RDF reference is hexane carbons
 - Goal: check `data/manuscript/manuscript_v24_SI_MD.docx` (Now task); then, at the owner's
   request, plan a conventional SI (main text stays lean) that covers the four requests of

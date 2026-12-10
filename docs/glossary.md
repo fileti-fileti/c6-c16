@@ -22,6 +22,8 @@ One line per term.
   m = 1 the terminal dihedrals, m = 7 the central one.
 - **Energy group**: a GROMACS atom group whose pair energies mdrun reports separately; A
   uses s1..s8 and C6.
+- **First peak g_peak, r_peak**: the largest g(r) of a segment RDF (first bin on ties) and its
+  r; RDF-3 reads it without the peak check (`docs/md-rdf.md`); SI Table S9 in v25.
 - **h, v**: enthalpy (U_pot + p_ref·V) and volume per mole of molecules of one system, from
   its production `ener.edr`, t = 1–20 ns (`docs/md-hv.md`).
 - **H^E, V^E**: excess molar enthalpy and volume of mixing.
@@ -30,8 +32,14 @@ One line per term.
 - **L-OPLS-AA**: OPLS-AA reparameterized for long hydrocarbons (Siu, Pluhackova, Böckmann
   2012); the force field of every trajectory here.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
+- **MD SI numbering (v25)**: Tables S3–S9, Figure S1, Eq. S1–S10, after the coauthors' Tables
+  S1–S2 cited in the main text; MD SI headings carry no S number (owner, 2026-12-10).
 - **Mixed precision**: GROMACS build that computes and accumulates in single precision;
   its energy-group sums failed A's 1e-5 test (journal 2026-12-08).
+- **Ordering gap (RDF)**: min(g_peak C1, C2) − max(g_peak C4, C6, C8) in one system;
+  "resolved" if it exceeds δ_sym (`docs/md-rdf.md`).
+- **Peak check (RDF-1)**: a file with a local maximum g > 1 before its global maximum gets no
+  value; fired on 15 of 64 files (C1 shoulder, bin noise), so RDF-3 drops it.
 - **Precision margin δ**: in A-1, the largest |d(16 threads) − d(8 threads)| over the eight
   comparisons, added to 2σ_c (`docs/md-abc.md`, A, amendment 2).
 - **Pressure margin δ_P**: in HV-2 and HV-3 at 370 K, x_C6 times the first-order shift of
@@ -41,7 +49,8 @@ One line per term.
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.
 - **S-MD1 to S-MD4**: provisional labels of the MD Supporting Information sections drafted in
   the v23/v24 manuscript drafts (settings; box statistics, H^E and V^E; molecular-level
-  analyses; RDFs), kept as an appendix of the docx until they move to the SI file.
+  analyses; RDFs), kept as an appendix of the docx until they move to the SI file;
+  replaced in v25 by the separate SI (MD SI numbering).
 - **Segment group s**: C16 units k and 17 − k together, s = min(k, 17 − k); s = 1 the two
   CH3 ends, s = 8 C8 and C9.
 - **Site–site RDF (segment RDFs)**: the existing `gmx rdf` files of the manuscript; reference
@@ -49,6 +58,6 @@ One line per term.
   centre of mass (`docs/md-rdf.md`).
 - **Status block**: the part of `CLAUDE.md` between the STATUS markers; current state only.
 - **Symmetric-pair spread δ_sym**: largest |g_peak(C_k) − g_peak(C_17−k)| over k = 2, 4, 6
-  in one system; a noise indicator for RDFs without σ (`docs/md-rdf.md`, draft).
+  in one system; a noise indicator for RDFs without σ (`docs/md-rdf.md`).
 - **Teach-back**: the owner explains a research decision in their own words before it is
   adopted. Dropped by ADR-0017.
