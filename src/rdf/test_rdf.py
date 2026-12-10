@@ -95,7 +95,8 @@ class TestRules(unittest.TestCase):
     def test_missing_peak_undetermined(self):
         p = self.base()
         p["C13"] = None
-        self.assertTrue(R.ordering(p)[2].startswith("undetermined"))
+        p["C4"] = None
+        self.assertEqual(R.ordering(p)[2], "undetermined (no peak: C4, C13)")
 
     def test_agrees_single_and_range(self):
         self.assertEqual(R.agrees("1.249", "1.2", "1.2"), (D("1.2"), True))

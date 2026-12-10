@@ -117,7 +117,7 @@ def decimals_of(s):
 
 def ordering(peaks):
     """RDF-1 for one (x, T): (gap, delta_sym, verdict); None values if a file has no peak."""
-    need = TABLE_CARBONS + tuple(c for p in SYM_PAIRS for c in p)
+    need = TABLE_CARBONS + tuple(c for p in SYM_PAIRS for c in p if c not in TABLE_CARBONS)
     missing = [c for c in need if peaks.get(c) is None]
     if missing:
         return None, None, "undetermined (no peak: %s)" % ", ".join(missing)
