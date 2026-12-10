@@ -140,21 +140,23 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   registered (`results/hv`): HV-1 final, HV-2 and HV-3 provisional (block σ misses
   per-system offsets at 298 K; volume fluctuations group by barostat). v22 (.docx in
   `data/manuscript/`) asks for trajectories, P2 method, box statistics, uncertainties and a
-  shorter §4. Nothing sent yet (journal 2026-12-10).
-- Now: none.
-- Later: trim §4 of v22 (`data/manuscript/manuscript_v22_tracked.docx`), after the decisions below.
+  shorter §4. Data package built and verified (`runs/share-2026-12-10/`, record
+  `results/share-2026-12-10`), on the owner's laptop, not yet sent; corrected MD text
+  promised for 2026-12-11 (journal 2026-12-10).
+- Now: corrected v22 MD text for 2026-12-11 (§4 trim, uncertainties, K, real protocol incl.
+  barostat, τ_T, 370 K pure-C6 pressure), after the H^E/V^E decision below.
+- Later: none.
 - Waiting on owner:
+  - Upload the package to Drive and send the link and the message to the coauthor.
   - Decide: test the barostat as the cause of the 298 K offsets (e.g. rerun 298 K
     x_C16 = 0.4 with C-rescale; new MD, job) or keep HV-2/HV-3 provisional with limits.
   - Decide: what goes to the coauthors on H^E/V^E (v22 §4.2 differs at 298 K, claim HV-3);
-    gates sending the data.
-  - Decide: share the 12 production systems (~4.1 GB) + sha256 manifest + README of the
-    real protocol; owner uploads (neumann → laptop → Drive).
+    gates the corrected text.
   - Decide: P2 of C16 in the mixtures (asked by the coauthor): per-pair vs per-molecule
     metric, segment-resolved or not; reading rule first.
   - Decide: 370 K pressure (pure C6 at 6 bar, the rest at 1 bar): state in text or fix (job);
     HV covers it with δ_P, likely overestimated.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `01eb4ef`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `af22c1e`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

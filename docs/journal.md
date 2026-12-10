@@ -15,6 +15,60 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Data package for the coauthors (12 runs, RDF, analysis code)
+- Goal: build the package the corresponding author asked for (v22 email): trajectories and
+  inputs of the 12 production systems, RDF files, and the analysis code he suggested we
+  send; a download command for the owner; an informal message to him (owner's text).
+- Done: `src/share/make_package.py` (`af22c1e`): stages the 12 systems of
+  `src/hv/systems.txt` from `~/aveiro/murilo` (read-only) by symlinks, writes a README whose
+  tables are read from md.log, mdp files and job scripts, a `MANIFEST.sha256`, then
+  `tar | pigz`; `--verify` reads the archive as a stream against the manifest. Run
+  interactive (nohup) on the headnode: `runs/share-2026-12-10/c6c16_md_2026-12-10.tar.gz`,
+  4019928370 bytes, sha256
+  `deb4269fcf4d99a11f0b22c258431ce6eddc77a1eabb040e74c977b8c4660fb5`; 538 files + manifest;
+  verify OK (538 members, 0 missing, 0 extra, 0 mismatched); `sha256sum -c` OK; owner
+  downloaded it to the laptop, checksum OK. `results/share-2026-12-10` registered (README,
+  manifest, tarball checksum, build log; `--check` OK). Message to the coauthor drafted in
+  chat. No job. Ledger: 0 rows; 21 ended jobs outside the project skipped.
+- Results (checks, not claims):
+  - 298 K c_00 (3271): the production tpr is `#topol.tpr.1#` (2026-05-17 18:06; one energy
+    group; `gmx dump` parameters equal to the production `#md.log.1#`); `topol.tpr`
+    (2026-05-18 11:35, two energy groups) was written for the energy-group rerun. The
+    package ships the production files as `topol.tpr` and `md.log`. No analysis of this
+    project read the tpr of 3271.
+  - Job scripts `script-epyc*` (md.log hosts: n12 at 298 K, n09–n11 at 370 K): steep.mdp →
+    equil.mdp → grompp.mdp in all 12; `equil-npt.mdp` (298 K dirs) is called by none.
+  - τ_T (md.log): 0.1 ps in 3271, 3270, 3274, 3275, 3677, 3678, 3679; 0.5 ps in 3260, 3265,
+    3694, 3680, 3695. Version string 2024.1 at 298 K, 2024.1-spack at 370 K.
+  - RDF index group `HDX_C16_term` holds local atom 46 of each C16 (H46, on C15); C16 is
+    atom 47. Header of 298 K c_20 `rdf_C16_term.xvg`: `gmx rdf ... -ref COM_HEX
+    -sel HDX_C16_term -b 10000 -rmax 1.5 -bin 0.005`.
+  - `module load gromacs/2024.1-gcc-12.2.0-lalm24n` now gives `gmx` in the agent's shell
+    (the previous entry found none); used for `gmx dump`.
+- Decisions (owner's ok, 2026-12-10): send the package as proposed: per run `topol.tpr`,
+  `traj_comp.xtc`, `ener.edr`, `topol.top`, both `*_lopls.itp`, `oplsaa.ff/` (without `._*`),
+  `steep/equil/grompp.mdp`, `equil-npt.mdp` (298 K), `confout.gro`, `md.log`; RDF xvg + ndx
+  (x_C16 0.2–0.8, both T); `src/abc`, `src/hv`, `docs/md-abc.md`, `docs/md-hv.md` by
+  `git archive` at the commit; README from the files; sha256 manifest; registered results
+  (abc, hv) left out, to go with the corrected text; `.tar.gz` with pigz in
+  `runs/share-2026-12-10/`; register the record as `results/share-2026-12-10`. Message: the
+  corrected version by 2026-12-11, the link, and the offer to repeat their analyses as a
+  double check (parameters agreed first). The data went before the H^E/V^E content
+  decision, which now gates the corrected text only. Agent's choices: 3271 ships the
+  backups renamed; job scripts, checkpoints, trr and rerun files not shipped.
+- Problems:
+  - First launch of the build (background tool call) aborted before it started ("Tool
+    permission stream closed"); nothing was created; relaunched with nohup.
+  - md.log does not print `constraints`; the builder reads it from `grompp.mdp` (fixed
+    before `af22c1e`).
+  - Python 3.6 `tarfile` warns on extracting the git archive (CVE-2007-4559 filter); the
+    execute bits of the `.sh` files were checked in the archive and are kept.
+  - The coauthor's email is not in the repo; the request list is the one of the previous
+    entry. Per-segment energies go as code only until the corrected text.
+  - `runs/share-2026-12-10/stage/` (symlinks only) left in place.
+- Next: owner uploads to Drive and sends the link and the message; decide H^E/V^E (barostat
+  test or provisional with limits), then the corrected v22 MD text promised for 2026-12-11.
+
 ## 2026-12-10 — neumann — H^E/V^E recomputed from the production edr (HV-1 to HV-3)
 - Goal: recompute H^E and V^E from the production `ener.edr` with block σ, as the
   corresponding author asked (v22), with the reading rule fixed first.

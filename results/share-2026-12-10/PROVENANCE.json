@@ -1,0 +1,44 @@
+{
+  "name": "share-2026-12-10",
+  "registered_at": "2026-12-10T15:28:53+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "af22c1e552bb1c61d490e8b2986b233fdd29f74c",
+  "source_dir": "/home/eudes/c6-c16-store/runs/share-2026-12-10",
+  "patterns": [
+    "stage/c6c16_md_2026-12-10/README.md",
+    "stage/c6c16_md_2026-12-10/MANIFEST.sha256",
+    "*.tar.gz.sha256",
+    "build.log"
+  ],
+  "files": [
+    {
+      "path": "build.log",
+      "source": "/home/eudes/c6-c16-store/runs/share-2026-12-10/build.log",
+      "sha256": "e683d826a15cf2f1288e2b1dc80b46afd9ea51c1d9e9a502af4d310fb2e0485a",
+      "bytes": 596,
+      "source_mtime": "2026-12-10T15:21:29+00:00"
+    },
+    {
+      "path": "c6c16_md_2026-12-10.tar.gz.sha256",
+      "source": "/home/eudes/c6-c16-store/runs/share-2026-12-10/c6c16_md_2026-12-10.tar.gz.sha256",
+      "sha256": "f40afe300ce7bfcf4a536cf7a2f711721d05500de0f67aa2a2e16e581c07554c",
+      "bytes": 93,
+      "source_mtime": "2026-12-10T15:21:29+00:00"
+    },
+    {
+      "path": "stage/c6c16_md_2026-12-10/MANIFEST.sha256",
+      "source": "/home/eudes/c6-c16-store/runs/share-2026-12-10/stage/c6c16_md_2026-12-10/MANIFEST.sha256",
+      "sha256": "2634f5c84613a94c5bf565903cc9dd69643a8caab57ce40d92d940bc648fb7a4",
+      "bytes": 53842,
+      "source_mtime": "2026-12-10T15:20:52+00:00"
+    },
+    {
+      "path": "stage/c6c16_md_2026-12-10/README.md",
+      "source": "/home/eudes/c6-c16-store/runs/share-2026-12-10/stage/c6c16_md_2026-12-10/README.md",
+      "sha256": "8857820628f6d84068e74730515a630792da0408163adb039fee2707c0b1b54a",
+      "bytes": 8207,
+      "source_mtime": "2026-12-10T15:20:30+00:00"
+    }
+  ]
+}
