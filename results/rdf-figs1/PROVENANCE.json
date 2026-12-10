@@ -1,0 +1,28 @@
+{
+  "name": "rdf-figs1",
+  "registered_at": "2026-12-10T18:44:31+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "06987ce7ab61b250672d5cbcdc482d3473e7c2a6",
+  "source_dir": "/home/eudes/c6-c16-store/runs/rdf-figS1",
+  "patterns": [
+    "checks.txt",
+    "figS1.svg"
+  ],
+  "files": [
+    {
+      "path": "checks.txt",
+      "source": "/home/eudes/c6-c16-store/runs/rdf-figS1/checks.txt",
+      "sha256": "96c0de269f1424a5fa94962e97fa56a9468a5c76ca49df81c844b68be2e78303",
+      "bytes": 3105,
+      "source_mtime": "2026-12-10T18:44:14+00:00"
+    },
+    {
+      "path": "figS1.svg",
+      "source": "/home/eudes/c6-c16-store/runs/rdf-figS1/figS1.svg",
+      "sha256": "9b265a25b1da04c2c96462de8504a514f886919a43e9f212f5dd5bb88dae4c7b",
+      "bytes": 197397,
+      "source_mtime": "2026-12-10T18:44:16+00:00"
+    }
+  ]
+}
