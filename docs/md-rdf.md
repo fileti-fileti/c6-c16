@@ -1,9 +1,9 @@
 # MD analysis RDF (first-peak heights of the existing segment RDFs)
 
-Status: reading rule drafted 2026-12-10, before any g(r) value of the files below was read in
+Status: reading rule fixed 2026-12-10, before any g(r) value of the files below was read in
 this project. Owner's "ok" (2026-12-10) to Table S7 with the global-maximum peak rule and the
-v14 comparison; the additions (v22 values, δ_sym ordering test, `legacy-rdf` with 64 files)
-and the pending claims RDF-1/RDF-2 await the owner's ok. Disclosure: manuscript v22 already prints
+v14 comparison, then (2026-12-10) to the additions (v22 values, δ_sym ordering test,
+`legacy-rdf` with 64 files) and to the pending claims RDF-1/RDF-2. Disclosure: manuscript v22 already prints
 peak heights at x_C16 = 0.60 (values read by others; tested below as RDF-2); the curves of
 v22 Figure 3 (x_C16 = 0.60) have been seen as an image.
 

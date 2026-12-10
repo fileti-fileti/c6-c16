@@ -175,3 +175,37 @@ result and never changed afterwards; a changed rule makes a new claim.
   v22's statement that the 298 K maximum is at x_C16 = 0.6 is not a value and is not tested.
 - Evidence: as HV-1 and HV-2.
 - Method: `docs/md-hv.md`. Jobs: as HV-1.
+
+### RDF-1. First-peak height and position of g(r) between hexane carbons and the C16 carbons C1, C2, C4, C6, C8, x_C16 = 0.2–0.8, 298 K and 370 K; is the first peak higher for C1 and C2 than for C4, C6, C8? (pending)
+- Rule, fixed before the result: `docs/md-rdf.md`, Reading rule (owner's ok 2026-12-10):
+  g_peak = the largest g over all bins (first bin on ties), r_peak its r; a file with a
+  local maximum g > 1 at r < r_peak gets no value and is listed. Per (x, T): gap =
+  min(g_peak C1, C2) − max(g_peak C4, C6, C8), δ_sym = max over k = 2, 4, 6 of
+  |g_peak(C_k) − g_peak(C_(17−k))| (unrounded); "resolved" if gap > δ_sym, "not resolved"
+  if 0 < gap ≤ δ_sym, "reversed" if gap ≤ 0. The v24 §4.3 statement ("at both
+  temperatures and all compositions") holds only if all eight are resolved; otherwise the
+  text is changed to what the table shows. No 298 K vs 370 K comparison is read.
+- Numbers: pending (`results/rdf/`).
+- Reading: pending.
+- Limits: one average per file, no σ (δ_sym is a noise indicator, not a σ); site–site
+  g(r) (six hexane carbons – one C16 carbon), not hexane centre of mass; windows 10–20 ns
+  at 298 K and 1–20 ns at 370 K; files made by the coauthors (`legacy-rdf`, ADR-0008); one
+  trajectory per system; the curves of v22 Figure 3 (x_C16 = 0.60) were seen as an image
+  before the rule was fixed.
+- Evidence: `results/rdf/`; table printed by `python3 src/rdf/rdf_peaks.py
+  results/legacy-rdf runs/rdf`.
+- Method: `docs/md-rdf.md`. Jobs: none new. Cost: interactive on the headnode.
+
+### RDF-2. The RDF first-peak heights printed in manuscripts v14 and v22 for x_C16 = 0.60 agree with the files (pending)
+- Rule, fixed before the result: `docs/md-rdf.md`, Reading rule (owner's ok 2026-12-10):
+  peak as RDF-1; a printed value agrees if the file value, rounded half up to the printed
+  number of decimals, equals it or lies inside the printed range. Printed values: v14
+  C1 1.25–1.30, C8 1.15–1.20 (read as 298 K); v22 298 K C2 1.42, C1 1.32, C4, C6, C8 1.2
+  each; v22 370 K C2 1.33, C1 1.27, C4, C6, C8 within 1.13–1.16. Per version: yes if every
+  value agrees, no otherwise, inconclusive if a needed file fails the peak check.
+- Numbers: pending (`results/rdf/`).
+- Reading: pending.
+- Limits: as RDF-1; the v22 values were read by others from the same files; the v14
+  temperature is inferred, not printed; the v22 shoulder (r ≈ 4.2 Å) is not tested.
+- Evidence: as RDF-1.
+- Method: `docs/md-rdf.md`. Jobs: none new. Cost: interactive on the headnode.
