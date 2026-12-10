@@ -99,3 +99,26 @@ result and never changed afterwards; a changed rule makes a new claim.
   runs/abc/figs` (env `analysis`, commit `5849b55`).
 - Method: `docs/md-abc.md` (C; Figures and descriptive tables). Jobs: legacy 3260, 3270,
   3274, 3275, 3265, 3677–3680, 3695. Cost: interactive on the headnode, no new jobs.
+
+### HV-1. H^E, V^E and box statistics of the model, 298 K and 370 K, with block σ (pending)
+- Rule, fixed before the result: descriptive, no comparison (`docs/md-hv.md`, Claims;
+  owner's ok 2026-12-10). h = (U_pot + p_ref·V)/N and v from the production `ener.edr`,
+  t = 1–20 ns, σ from 5 blocks; H^E, V^E with σ² = σ_mix² + x_C6²σ_C6² + x_C16²σ_C16²;
+  δ_P at 370 K (pure C6 at 6 bar).
+- Numbers: none yet.
+- Method: `docs/md-hv.md`. Jobs: legacy 3260, 3265, 3270, 3271, 3274, 3275, 3677–3680,
+  3694, 3695. Cost: interactive on the headnode, no new jobs.
+
+### HV-2. Sign of H^E and V^E per mixture and temperature (pending)
+- Rule, fixed before the result: `docs/md-hv.md`, Claims: m = 2σ + δ_P; positive if the
+  value > m, negative if < −m, indistinguishable from zero otherwise; each (quantity, x, T)
+  read separately (owner's ok 2026-12-10).
+- Numbers: none yet.
+- Method: `docs/md-hv.md`. Jobs: as HV-1.
+
+### HV-3. The MD values of H^E and V^E printed in manuscript v22 agree with the recomputed ones (pending)
+- Rule, fixed before the result: `docs/md-hv.md`, Claims: d = new − v22; agrees if
+  |d| ≤ 2σ + δ_P, differs otherwise (owner's ok 2026-12-10). v22 values transcribed into
+  `docs/md-hv.md` before the run (TODO(owner): v22 file in `data/manuscript/`).
+- Numbers: none yet.
+- Method: `docs/md-hv.md`. Jobs: as HV-1.
