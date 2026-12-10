@@ -1,0 +1,17 @@
+# Peak heights printed in the manuscript for x_C16 = 0.60, tested by RDF-2 (docs/md-rdf.md).
+# v14 section 4.3: C1 "g ~ 1.25-1.30", C8 "g ~ 1.15-1.20", read as 298 K (v14 says 370 K is lower).
+# v22 section 4.3 (manuscript_v22_tracked.docx, accepted text): 298 K C2 1.42, C1 1.32, C4/C6/C8
+# 1.2; 370 K C2 1.33, C1 1.27, C4-C8 1.13-1.16. low = high for a single printed value.
+version,T,x,carbon,low,high
+v14,298K,0.6,C1,1.25,1.30
+v14,298K,0.6,C8,1.15,1.20
+v22,298K,0.6,C2,1.42,1.42
+v22,298K,0.6,C1,1.32,1.32
+v22,298K,0.6,C4,1.2,1.2
+v22,298K,0.6,C6,1.2,1.2
+v22,298K,0.6,C8,1.2,1.2
+v22,370K,0.6,C2,1.33,1.33
+v22,370K,0.6,C1,1.27,1.27
+v22,370K,0.6,C4,1.13,1.16
+v22,370K,0.6,C6,1.13,1.16
+v22,370K,0.6,C8,1.13,1.16
