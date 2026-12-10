@@ -134,18 +134,24 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-08 — neumann
+- Updated: 2026-12-10 — neumann
 - State: A, B and C done and registered (`results/abc-{a,b,c}`, figures `results/abc-figs`);
   claims A-1 final (yes at 298 and 370 K), B-1 final (yes), C-1 final (yes at 370 K,
-  inconclusive at 298 K), B-2 and C-2 final (descriptive). Reply to JC1:
-  `data/manuscript/manuscript_v15_draft.docx` (tracked changes and comments, outside git).
+  inconclusive at 298 K), B-2 and C-2 final (descriptive). v15 sent; the corresponding
+  author returned v22 (PDF only) asking for the trajectories, the P2 method, box statistics,
+  uncertainties of every MD number and a shorter §4. Nothing sent yet (journal 2026-12-10).
 - Now: none.
 - Later: none.
 - Waiting on owner:
-  - Review `data/manuscript/manuscript_v15_draft.docx` in Word (not rendered on neumann) and
-    send it to the coauthors.
+  - Decide: H^E/V^E recomputed from the edr with block σ (asked by the coauthor; reverses
+    the 2026-12-08 scope); reading rule first. Gates sending the data.
+  - Decide: share the 12 production systems (~4.1 GB) + sha256 manifest + README of the
+    real protocol; owner uploads (neumann → laptop → Drive).
+  - Decide: P2 of C16 in the mixtures (asked by the coauthor): per-pair vs per-molecule
+    metric, segment-resolved or not; reading rule first.
+  - Decide: 370 K pressure (pure C6 at 6 bar, the rest at 1 bar): state in text or fix (job).
+  - Put the v22 .docx in `data/manuscript/` (to trim §4, last step).
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; touches H^E, out of scope).
-  - Decide: P2(r) of C16 in the mixtures (new analysis, out of the A/B/C scope).
-- Last sync — neumann: 2026-12-08, end-of-session commit on top of `15e1fbb`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `277b4e5`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

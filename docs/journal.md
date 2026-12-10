@@ -15,6 +15,45 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Coauthor's v22 and data request: inventory, nothing sent
+- Goal: answer the corresponding author's email on manuscript v22 (tracked, received as a
+  PDF in chat): shorter §4, uncertainties of every MD number, and a request for the
+  trajectories, the P2 method, box statistics and the RDF/segment-energy data.
+- Done: read-only session; no commit before this one, no job. Measured the sharing package
+  and checked each production `md.log` and mdp against v22 §4.1 (`~/aveiro/murilo/`,
+  read-only). Ledger: 0 rows; 21 ended jobs outside the project skipped.
+- Results (checks, not claims):
+  - Package (xtc, tpr, edr, top/itp, mdp, confout.gro, md.log): 3491884190 bytes for the ten
+    systems x_C16 ≥ 0.2, 4128446248 bytes with pure C6 at both T; `oplsaa.ff` 387155 bytes.
+    nstxout-compressed 2500 (5 ps), nsteps 10000000; trr holds the last frame only.
+  - Molecules HDX/HEX: c_20 159/636, c_40 266/398, c_60 341/228, c_80 398/100, c_100 442/0,
+    c_00 0/989; 19780–22100 atoms; confout box 5.97279–5.99215 nm (298 K),
+    6.14486–6.27541 nm (370 K).
+  - md.log: ref-p 6 bar only in 370 K c_00 (3694), 1 bar elsewhere. Barostat: PR τ_P 2 ps
+    (3270, 3271, 3274, 3677, 3678), PR 5 ps (3694, 3695), C-rescale 5 ps (3260, 3265, 3275,
+    3679, 3680). equil.mdp NVT nsteps 150000, 500000 (c_60) or 1500000 (c_40);
+    equil-npt.mdp (PR, 1500000 steps) at 298 K only.
+- Decisions: none. Proposed to the owner, in order: H^E/V^E from the edr with block σ, rule
+  first; package of the 12 systems with sha256 manifest and README of the real protocol;
+  P2 of C16 in the mixtures by us, rule first (per-pair ⟨P2⟩ as the test, per-molecule sum
+  descriptive), sent before the coauthors' result is seen; 370 K pressure; trim §4 last.
+- Problems:
+  - v22 §4.1 still says 370 K / 6 bar, Parrinello–Rahman τ_P = 2 ps and NVT 10 ns; the files
+    above disagree (known since 2026-12-08 for v14).
+  - H^E/V^E were never recomputed from these edr; once shared, the coauthors can, and the
+    v22 values are untested against them.
+  - Email: the RDF values it quotes differ from v22 §4.3, and it calls the RDF figure
+    Figure 4 (it is Figure 3). RDF xvg exist (`rdf_segs*/`, c_20–c_80, both T): one
+    average, no σ, "C16_term" = H46.
+  - 298 K c_00 (3271): `md.log` overwritten by a failed `mdrun -rerun` ("the name of the
+    input trajectory file traj_comp.xtc cannot be identical to the name of an output
+    file"); the production log is `#md.log.1#` (Finished mdrun).
+  - `module load gromacs/2024.1-gcc-12.2.0-lalm24n` in the agent's shell gives no `gmx`;
+    parameters were read from md.log instead of `gmx dump`.
+  - `~/aveiro/murilo/c6-c16.tar` (19M, 2026-05-07) holds short test runs, not production.
+  - Only the v22 PDF is available; editing §4 needs the .docx.
+- Next: owner decides the order above and puts the v22 .docx in `data/manuscript/`.
+
 ## 2026-12-08 — neumann — A done, figures, v15 draft of the MD section for JC1
 - Goal: finish A (job 4580) and answer the coauthors' comment JC1 (manuscript v14) with
   figures and text.
