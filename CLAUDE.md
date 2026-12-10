@@ -138,25 +138,26 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - State: A, B and C done and registered (`results/abc-{a,b,c}`, figures `results/abc-figs`);
   claims A-1, B-1, B-2, C-1, C-2 final. H^E/V^E recomputed from the production edr and
   registered (`results/hv`): HV-1 final, HV-2 and HV-3 provisional (block σ misses
-  per-system offsets at 298 K; volume fluctuations group by barostat). v22 (.docx in
-  `data/manuscript/`) asks for trajectories, P2 method, box statistics, uncertainties and a
-  shorter §4. Data package built and verified (`runs/share-2026-12-10/`, record
-  `results/share-2026-12-10`), on the owner's laptop, not yet sent; corrected MD text
+  per-system offsets at 298 K; volume fluctuations group by barostat), stated as limits in
+  the text. Corrected MD text drafted as tracked changes on v22, not yet reviewed in Word
+  nor sent: `data/manuscript/manuscript_v24_draft.docx` (lean §4, 986 words, −60%; details
+  in an SI appendix) and v23 (−22%); D2 (V^E vs experiment wording) open, both state the
+  sign only. Data package built and verified (`runs/share-2026-12-10/`, record
+  `results/share-2026-12-10`), on the owner's laptop, not yet sent; text and package
   promised for 2026-12-11 (journal 2026-12-10).
-- Now: corrected v22 MD text for 2026-12-11 (§4 trim, uncertainties, K, real protocol incl.
-  barostat, τ_T, 370 K pure-C6 pressure), after the H^E/V^E decision below.
+- Now: none.
 - Later: none.
 - Waiting on owner:
-  - Upload the package to Drive and send the link and the message to the coauthor.
-  - Decide: test the barostat as the cause of the 298 K offsets (e.g. rerun 298 K
-    x_C16 = 0.4 with C-rescale; new MD, job) or keep HV-2/HV-3 provisional with limits.
-  - Decide: what goes to the coauthors on H^E/V^E (v22 §4.2 differs at 298 K, claim HV-3);
-    gates the corrected text.
+  - Review v24 (v23 as fallback) in Word; settle D2; who redraws Figure 2 (new MD values
+    ± σ); answer comments C11, C14; references and SI numbering (comments 901, 902).
+  - Send the text and the package (Drive link) with the message to the coauthor.
+  - Decide: replicate runs with a common barostat to resolve the 298 K offsets (new MD,
+    job); until then HV-2/HV-3 stay provisional.
   - Decide: P2 of C16 in the mixtures (asked by the coauthor): per-pair vs per-molecule
     metric, segment-resolved or not; reading rule first.
-  - Decide: 370 K pressure (pure C6 at 6 bar, the rest at 1 bar): state in text or fix (job);
-    HV covers it with δ_P, likely overestimated.
+  - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P, as the drafts
+    state it.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `af22c1e`
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `4097ff0`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

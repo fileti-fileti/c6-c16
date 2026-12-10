@@ -15,6 +15,65 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — Corrected MD text: v23 and lean v24 drafts (tracked against v22)
+- Goal: the corrected v22 MD text promised for 2026-12-11 (§4 trim, uncertainties, K, real
+  protocol incl. barostat, τ_T and the 370 K pure-C6 pressure), after the H^E/V^E decision.
+- Done: pushed `af22c1e` and `4097ff0` (left unpushed by the previous end-of-session).
+  Outside git (ADR-0101): `data/drafts/v22_md_text_corrected.md` (rewritten §4, SI sections,
+  MD sentences outside §4, owner's notes, number map);
+  `data/manuscript/manuscript_v23_draft.docx` (v22 + 875 tracked revisions and comments
+  900–902, author "Claude"); `data/manuscript/manuscript_v24_draft.docx` (lean §4, details
+  in an SI appendix, built again from v22: 805 revisions, comments 900–902); builders in
+  `data/drafts/v23_build/` (stdlib). Checks on both docx: XML parses, other parts
+  byte-identical; rejecting the new revisions gives v22's text in every paragraph; the
+  accepted text equals the intended text; no nested revisions; equation (6) and figures
+  untouched; comment anchors 1/1/1; the three SI tables equal, cell by cell, the tables
+  generated from `results/hv/report_hv.txt` and the registered README of
+  `results/share-2026-12-10`; every new number traces to `docs/claims.md` or those files,
+  except r_max = 1.5 nm (header of all 72 RDF xvg). Not rendered (no Word or LibreOffice on
+  neumann). No commit before this one, no job. Ledger: 0 rows; 22 ended jobs outside the
+  project skipped.
+- Results (checks, not claims):
+  - Words in §4, accepted docx text with captions, v22 / v23 / v24: 4.1 664/443/197, 4.2
+    427/564/321, 4.3 594/270/163, 4.4 753/630/305, total 2438/1907/986 (−22% and −60%);
+    SI appendix 811 (v23), 1526 (v24).
+  - RDF windows (xvg headers, 36 files each): `-b 10000` (10–20 ns) at 298 K, `-b 1000`
+    (1–20 ns) at 370 K; `-rmax 1.5 -bin 0.005` in all 72. The v22 comparison of RDF peak
+    heights between temperatures used different windows; removed from the text.
+  - V^E against experiment: the coauthors' file
+    (`data/uploads/2026-12-08/HexaneHexadecaneDataProfEudes.csv`, V^E at 293.14 and
+    303.14 K; it does not hold the Aucejo 1995 set cited in v22), read by eye at the MD
+    compositions: the MD values at 298 K are more negative than experiment at x_C16 = 0.2,
+    0.6 and 0.8 and less negative at 0.4. The note "MD 2–4 times the experimental
+    magnitude" (`data/manuscript/md_context_chat.md` §8.5) is not borne out by that file.
+  - Comment C7 (K, not °C): §4 and Figures 3–4 already use K; °C remains in the Abstract
+    and §3 (not MD text).
+- Decisions (owner, 2026-12-10): push the two commits ("ok"); H^E/V^E to the coauthors as
+  recomputed values with σ, HV-2/HV-3 kept provisional with their limits stated in the text
+  (offsets between runs at 298 K; barostat and slow C16 relaxation as candidates; replicate
+  runs as the test), no barostat run now ("ok" to the start-of-session proposal); draft
+  choices D3 (RDF peak heights without σ removed, no RDF recomputation) and D4 (MD tables to
+  the SI, main tables not renumbered) as drafted; a lean v24 with the details in the SI
+  (owner's request). D2: the owner chose "the simulated V^E magnitude is larger than
+  experiment"; not applied, because the check above contradicts it; both docx state the
+  sign agreement only; pending. Agent's choices: v24 built from v22, not v23 (one revision
+  layer against the coauthors' version); SI as an appendix of the docx, labels S-MD1–S-MD4
+  provisional; comments to the coauthors on Figure 2, the missing references (PME,
+  V-rescale, Parrinello–Rahman, C-rescale) and the SI numbering; the PACKMOL sentence kept
+  from v22, unverified.
+- Problems:
+  - The v23 reduction was first reported in chat as −29% (markdown count without the
+    Figure 3–4 captions); measured on the docx it is −22%.
+  - The D2 recommendation rested on the owner's notes, not on the data; caught by the check
+    before it was applied.
+  - Figure 2 still shows the v22 MD values; the script that made it is not in the repo.
+  - The v24 trim drops the future-work items "runs at intermediate temperatures" and
+    "branched C16 isomer" from §4 (their references stay cited elsewhere; no orphans).
+  - `/end-session` cannot be started by the agent (disabled for model invocation).
+- Next: owner reviews v24 (v23 as fallback) in Word, settles D2, decides who redraws
+  Figure 2, answers comments C11 and C14, then sends the text with the package link
+  (promised 2026-12-11); then the P2-in-mixtures decision.
+
 ## 2026-12-10 — neumann — Data package for the coauthors (12 runs, RDF, analysis code)
 - Goal: build the package the corresponding author asked for (v22 email): trajectories and
   inputs of the 12 production systems, RDF files, and the analysis code he suggested we

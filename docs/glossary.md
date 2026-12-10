@@ -39,6 +39,9 @@ One line per term.
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.
+- **S-MD1 to S-MD4**: provisional labels of the MD Supporting Information sections drafted in
+  the v23/v24 manuscript drafts (settings; box statistics, H^E and V^E; molecular-level
+  analyses; RDFs), kept as an appendix of the docx until they move to the SI file.
 - **Segment group s**: C16 units k and 17 − k together, s = min(k, 17 − k); s = 1 the two
   CH3 ends, s = 8 C8 and C9.
 - **Status block**: the part of `CLAUDE.md` between the STATUS markers; current state only.
