@@ -1,0 +1,37 @@
+# HV checks (docs/md-hv.md); commits: f4e43b9
+
+## Block means minus overall value, blocks 0..4 (h in J/mol, v in cm3/mol)
+298K c_00  h:   -13.7    +2.9   +11.2    +4.1    -4.4 | v:  +0.002  +0.032  -0.001  -0.001  -0.031
+298K c_20  h:   +32.1   -14.9   -12.6    -2.1    -2.5 | v:  +0.010  -0.011  +0.035  -0.020  -0.014
+298K c_40  h:   +20.8   -53.5   +35.3   +23.3   -25.8 | v:  -0.023  +0.001  +0.005  +0.011  +0.006
+298K c_60  h:   -54.2   +34.3   -12.2   +41.8    -9.7 | v:  -0.046  +0.116  -0.027  -0.023  -0.020
+298K c_80  h:   -11.3   -39.5   +74.7   +81.4  -105.2 | v:  -0.083  -0.079  +0.193  +0.044  -0.076
+298K c_100 h:    +6.3   -38.9   -97.7    -4.6  +134.9 | v:  +0.067  -0.034  -0.197  -0.032  +0.195
+370K c_00  h:    -9.5   +26.7   +11.0    -4.4   -23.8 | v:  +0.002  +0.083  -0.006  -0.005  -0.074
+370K c_20  h:   +50.6   +18.9   -45.4   -21.9    -2.1 | v:  +0.190  +0.101  -0.168  -0.068  -0.054
+370K c_40  h:   -38.4   +12.1    -3.4   +35.0    -5.4 | v:  -0.092  +0.036  -0.021  +0.112  -0.035
+370K c_60  h:   +39.3   +30.8   -73.9   +25.9   -22.2 | v:  +0.101  +0.151  -0.258  +0.070  -0.064
+370K c_80  h:   -22.4    +9.8   -28.1   +18.6   +22.0 | v:  -0.192  +0.073  -0.042  +0.072  +0.089
+370K c_100 h:   -74.9   +78.3  -100.2   -50.5  +147.3 | v:  -0.029  +0.112  -0.122  -0.247  +0.284
+
+## NPT fluctuations: kappa_T (1/bar), alpha_P (1/K), relative sd of V
+298K c_00  job 3271 Parrinello-Rahman 2 ps     kappa_T 3.133e-04  alpha_P 3.061e-03  rel. sd(V) 0.0077
+298K c_20  job 3270 Parrinello-Rahman 2 ps     kappa_T 2.508e-04  alpha_P 2.643e-03  rel. sd(V) 0.0069
+298K c_40  job 3274 Parrinello-Rahman 2 ps     kappa_T 3.078e-04  alpha_P 3.251e-03  rel. sd(V) 0.0077
+298K c_60  job 3275 C-rescale 5 ps             kappa_T 1.125e-04  alpha_P 1.376e-03  rel. sd(V) 0.0046
+298K c_80  job 3260 C-rescale 5 ps             kappa_T 1.002e-04  alpha_P 1.267e-03  rel. sd(V) 0.0044
+298K c_100 job 3265 C-rescale 5 ps             kappa_T 9.703e-05  alpha_P 1.287e-03  rel. sd(V) 0.0043
+370K c_00  job 3694 Parrinello-Rahman 5 ps     kappa_T 1.360e-03  alpha_P 7.041e-03  rel. sd(V) 0.0167
+370K c_20  job 3677 Parrinello-Rahman 2 ps     kappa_T 5.278e-04  alpha_P 3.397e-03  rel. sd(V) 0.0106
+370K c_40  job 3678 Parrinello-Rahman 2 ps     kappa_T 4.356e-04  alpha_P 3.168e-03  rel. sd(V) 0.0097
+370K c_60  job 3679 C-rescale 5 ps             kappa_T 2.217e-04  alpha_P 1.766e-03  rel. sd(V) 0.0070
+370K c_80  job 3680 C-rescale 5 ps             kappa_T 1.888e-04  alpha_P 1.506e-03  rel. sd(V) 0.0064
+370K c_100 job 3695 Parrinello-Rahman 5 ps     kappa_T 3.532e-04  alpha_P 2.643e-03  rel. sd(V) 0.0088
+
+## Finite-difference alpha = ln(v(370 K)/v(298 K)) / 72 K (1/K)
+c_00  1.933e-03
+c_20  1.545e-03
+c_40  1.326e-03
+c_60  1.230e-03
+c_80  1.158e-03
+c_100 1.116e-03

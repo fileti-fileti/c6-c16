@@ -100,25 +100,78 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: `docs/md-abc.md` (C; Figures and descriptive tables). Jobs: legacy 3260, 3270,
   3274, 3275, 3265, 3677–3680, 3695. Cost: interactive on the headnode, no new jobs.
 
-### HV-1. H^E, V^E and box statistics of the model, 298 K and 370 K, with block σ (pending)
+### HV-1. H^E, V^E and box statistics of the model, 298 K and 370 K, with block σ (final)
 - Rule, fixed before the result: descriptive, no comparison (`docs/md-hv.md`, Claims;
   owner's ok 2026-12-10). h = (U_pot + p_ref·V)/N and v from the production `ener.edr`,
   t = 1–20 ns, σ from 5 blocks; H^E, V^E with σ² = σ_mix² + x_C6²σ_C6² + x_C16²σ_C16²;
   δ_P at 370 K (pure C6 at 6 bar).
-- Numbers: none yet.
+- Numbers (`results/hv/report_hv.txt`), x_C16 = 0.2000 / 0.4006 / 0.5993 / 0.7992:
+  - H^E (kJ/mol), 298 K: 0.11008 ± 0.01188; 0.28579 ± 0.02300; 0.09036 ± 0.02889;
+    0.01901 ± 0.04674. 370 K: −0.15461 ± 0.02033; −0.15836 ± 0.02326; −0.20212 ± 0.03597;
+    −0.16746 ± 0.03979; δ_P 0.09709, 0.07274, 0.04863, 0.02437.
+  - V^E (cm³/mol), 298 K: −0.63346 ± 0.01816; −0.48526 ± 0.02723; −0.68132 ± 0.04873;
+    −0.43511 ± 0.07474. 370 K: −2.06456 ± 0.06965; −2.48519 ± 0.05280; −2.18146 ± 0.09270;
+    −1.36112 ± 0.09103; δ_P 0.82249, 0.61625, 0.41197, 0.20645.
+  - 370 K pure C6, 6 → 1 bar: κ_T = 1.3597e-03 1/bar, α_P = 7.0407e-03 1/K,
+    Δv = 1.02812 cm³/mol, Δh = 0.12136 kJ/mol.
+  - Per system ρ, ⟨L⟩, v and h ± σ: the HV-1 table of the same report.
+- Reading: descriptive only; the tested readings are HV-2 and HV-3.
+- Limits: one trajectory per system; σ covers the statistics of that trajectory only, and
+  at 298 K the profiles are not smooth in x at the level of several σ (see HV-2); L-OPLS-AA;
+  the 370 K pure-C6 reference is at 6 bar and δ_P is likely overestimated (see HV-3).
+- Evidence: `results/hv/` (per-system `hv.json`, `checks.txt`, `report_hv.txt`,
+  `diag_hv.txt`); table printed by `python src/hv/report_hv.py results/hv
+  src/hv/v22_reference.csv` (env `analysis`; `hv.json` written at `f4e43b9`, registered at
+  `01eb4ef`; regenerated from the registered files, identical).
 - Method: `docs/md-hv.md`. Jobs: legacy 3260, 3265, 3270, 3271, 3274, 3275, 3677–3680,
   3694, 3695. Cost: interactive on the headnode, no new jobs.
 
-### HV-2. Sign of H^E and V^E per mixture and temperature (pending)
+### HV-2. Sign of H^E and V^E per mixture and temperature (provisional)
 - Rule, fixed before the result: `docs/md-hv.md`, Claims: m = 2σ + δ_P; positive if the
   value > m, negative if < −m, indistinguishable from zero otherwise; each (quantity, x, T)
   read separately (owner's ok 2026-12-10).
-- Numbers: none yet.
+- Numbers (`results/hv/report_hv.txt`), m for x_C16 = 0.2 / 0.4 / 0.6 / 0.8 (values in HV-1):
+  - H^E 298 K: 0.02377 positive; 0.04601 positive; 0.05779 positive; 0.09349
+    indistinguishable from zero. H^E 370 K: 0.13775, 0.11926, 0.12058, 0.10395, all negative.
+  - V^E 298 K: 0.03632, 0.05446, 0.09746, 0.14948, all negative. V^E 370 K: 0.96179,
+    0.72184, 0.59737, 0.38850, all negative.
+- Reading: H^E positive at 298 K for x_C16 = 0.2, 0.4 and 0.6, indistinguishable from zero
+  at 0.8; H^E negative at 370 K in all four mixtures; V^E negative in all eight. The 370 K
+  readings hold for any δ_P between 0 and the computed one (|value| > 2σ in all eight).
+- Status provisional (owner, 2026-12-10): σ covers the statistics of one trajectory only,
+  and the checks in `results/hv/diag_hv.txt` (not claims) show offsets between systems
+  larger than σ: at 298 K H^E is 0.28579 at x = 0.4 against 0.09036 at x = 0.6, and V^E
+  alternates (−0.63346, −0.48526, −0.68132, −0.43511). The NPT volume fluctuations group
+  by barostat: at 298 K κ_T = 2.508e-04 to 3.133e-04 1/bar in the Parrinello–Rahman runs
+  (x_C16 = 0, 0.2, 0.4) against 9.703e-05 to 1.125e-04 1/bar in the C-rescale runs
+  (0.6, 0.8, 1.0); at 370 K pure C16 (Parrinello–Rahman, 3.532e-04) is above the
+  C-rescale mixtures 0.6 and 0.8 (2.217e-04, 1.888e-04). Cause not established (barostat
+  or slow C16 relaxation at 298 K are candidates); the 298 K readings are the ones at risk.
+- Limits: as HV-1.
+- Evidence: as HV-1; checks printed by `python src/hv/diag_hv.py runs/hv` (commit
+  `01eb4ef`; needs the `md.log` links of `runs/hv`).
 - Method: `docs/md-hv.md`. Jobs: as HV-1.
 
-### HV-3. The MD values of H^E and V^E printed in manuscript v22 agree with the recomputed ones (pending)
+### HV-3. The MD values of H^E and V^E printed in manuscript v22 agree with the recomputed ones (provisional)
 - Rule, fixed before the result: `docs/md-hv.md`, Claims: d = new − v22; agrees if
   |d| ≤ 2σ + δ_P, differs otherwise (owner's ok 2026-12-10). v22 values transcribed into
-  `docs/md-hv.md` before the run (TODO(owner): v22 file in `data/manuscript/`).
-- Numbers: none yet.
+  `docs/md-hv.md` and `src/hv/v22_reference.csv` before the run (`f4e43b9`).
+- Numbers (`results/hv/report_hv.txt`), new / v22 as printed / d / m:
+  - H^E 298 K: x = 0.2: 0.11008 / +0.030 / 0.08008 / 0.02377 differs; x = 0.4: 0.28579 /
+    +0.089 / 0.19679 / 0.04601 differs; x = 0.6: 0.09036 / +0.112 / −0.02164 / 0.05779 agrees.
+  - H^E 370 K: x = 0.4: −0.15836 / −0.23 / 0.07164 / 0.11926 agrees; x = 0.6: −0.20212 /
+    −0.23 / 0.02788 / 0.12058 agrees.
+  - V^E 298 K: most negative (x = 0.6): −0.68132 / −0.57 / −0.11132 / 0.09746 differs;
+    least negative (x = 0.8): −0.43511 / −0.35 / −0.08511 / 0.14948 agrees.
+  - V^E 370 K: x = 0.4: −2.48519 / −2.4 / −0.08519 / 0.72184 agrees.
+- Reading: 3 of the 8 v22 values differ (H^E at 298 K, x = 0.2 and 0.4; the most negative
+  V^E at 298 K); 5 agree.
+- Status provisional (owner, 2026-12-10): as HV-2. In addition, δ_P comes from the
+  fluctuations of the Parrinello–Rahman run 3694 and is likely overestimated (check:
+  α_P = 7.041e-03 1/K by fluctuation against 1.933e-03 1/K by finite difference between
+  298 and 370 K for pure C6); the 370 K x = 0.4 H^E "agrees" holds only through δ_P
+  (d = 0.07164 > 2σ = 0.04652).
+- Limits: as HV-1; v22 prints 2–3 significant digits and the rule has no rounding term;
+  v22's statement that the 298 K maximum is at x_C16 = 0.6 is not a value and is not tested.
+- Evidence: as HV-1 and HV-2.
 - Method: `docs/md-hv.md`. Jobs: as HV-1.

@@ -136,22 +136,25 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-10 — neumann
 - State: A, B and C done and registered (`results/abc-{a,b,c}`, figures `results/abc-figs`);
-  claims A-1 final (yes at 298 and 370 K), B-1 final (yes), C-1 final (yes at 370 K,
-  inconclusive at 298 K), B-2 and C-2 final (descriptive). v15 sent; the corresponding
-  author returned v22 (PDF only) asking for the trajectories, the P2 method, box statistics,
-  uncertainties of every MD number and a shorter §4. Nothing sent yet (journal 2026-12-10).
+  claims A-1, B-1, B-2, C-1, C-2 final. H^E/V^E recomputed from the production edr and
+  registered (`results/hv`): HV-1 final, HV-2 and HV-3 provisional (block σ misses
+  per-system offsets at 298 K; volume fluctuations group by barostat). v22 (.docx in
+  `data/manuscript/`) asks for trajectories, P2 method, box statistics, uncertainties and a
+  shorter §4. Nothing sent yet (journal 2026-12-10).
 - Now: none.
-- Later: none.
+- Later: trim §4 of v22 (`data/manuscript/manuscript_v22_tracked.docx`), after the decisions below.
 - Waiting on owner:
-  - Decide: H^E/V^E recomputed from the edr with block σ (asked by the coauthor; reverses
-    the 2026-12-08 scope); reading rule first. Gates sending the data.
+  - Decide: test the barostat as the cause of the 298 K offsets (e.g. rerun 298 K
+    x_C16 = 0.4 with C-rescale; new MD, job) or keep HV-2/HV-3 provisional with limits.
+  - Decide: what goes to the coauthors on H^E/V^E (v22 §4.2 differs at 298 K, claim HV-3);
+    gates sending the data.
   - Decide: share the 12 production systems (~4.1 GB) + sha256 manifest + README of the
     real protocol; owner uploads (neumann → laptop → Drive).
   - Decide: P2 of C16 in the mixtures (asked by the coauthor): per-pair vs per-molecule
     metric, segment-resolved or not; reading rule first.
-  - Decide: 370 K pressure (pure C6 at 6 bar, the rest at 1 bar): state in text or fix (job).
-  - Put the v22 .docx in `data/manuscript/` (to trim §4, last step).
-  - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; touches H^E, out of scope).
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `277b4e5`
+  - Decide: 370 K pressure (pure C6 at 6 bar, the rest at 1 bar): state in text or fix (job);
+    HV covers it with δ_P, likely overestimated.
+  - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
+- Last sync — neumann: 2026-12-10, end-of-session commit on top of `01eb4ef`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

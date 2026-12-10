@@ -127,4 +127,9 @@ are this project's MD numbers (ADR-0101). Machine-readable copy: `src/hv/v22_ref
   'test_*.py'` (synthetic cases; units checked against an independent SI route).
 
 ## Results
-- Registered in `results/hv/` (not yet).
+- Registered in `results/hv/` (15 files: per-system `hv.json`, `checks.txt`,
+  `report_hv.txt`, `diag_hv.txt`; registered at `01eb4ef`); table printed by
+  `python src/hv/report_hv.py results/hv src/hv/v22_reference.csv` (env `analysis`);
+  checks by `python src/hv/diag_hv.py runs/hv`. Claims HV-1 (final), HV-2 and HV-3
+  (provisional), `docs/claims.md`.
+- Jobs: none (interactive on the headnode).

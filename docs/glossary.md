@@ -5,6 +5,9 @@ One line per term.
 - **A, B, C**: the three post-processing analyses of `docs/md-abc.md`: per-segment
   intermolecular energy Δu_s, orientational correlation P2(r) and S, trans fraction f_trans.
 - **ADR**: Architecture Decision Record, `docs/decisions/NNNN-*.md`; never edited once accepted, only superseded.
+- **Barostat (PR, C-rescale)**: Parrinello–Rahman or C-rescale pressure coupling of a legacy
+  production job (per job: journal 2026-12-10); their NPT volume fluctuations differ
+  (`results/hv/diag_hv.txt`).
 - **Bare repo**: a git repo with no working tree; `origin` of the neumann repos created before ADR-0012.
 - **Block averaging**: σ = sample standard deviation (n − 1) of the means of 5 consecutive
   3.8 ns blocks, divided by √5 (`docs/md-abc.md`).
@@ -19,7 +22,11 @@ One line per term.
   m = 1 the terminal dihedrals, m = 7 the central one.
 - **Energy group**: a GROMACS atom group whose pair energies mdrun reports separately; A
   uses s1..s8 and C6.
+- **h, v**: enthalpy (U_pot + p_ref·V) and volume per mole of molecules of one system, from
+  its production `ener.edr`, t = 1–20 ns (`docs/md-hv.md`).
 - **H^E, V^E**: excess molar enthalpy and volume of mixing.
+- **HV**: the recomputation of H^E and V^E from the production energy files,
+  `docs/md-hv.md`, claims HV-1 to HV-3.
 - **L-OPLS-AA**: OPLS-AA reparameterized for long hydrocarbons (Siu, Pluhackova, Böckmann
   2012); the force field of every trajectory here.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
@@ -27,6 +34,8 @@ One line per term.
   its energy-group sums failed A's 1e-5 test (journal 2026-12-08).
 - **Precision margin δ**: in A-1, the largest |d(16 threads) − d(8 threads)| over the eight
   comparisons, added to 2σ_c (`docs/md-abc.md`, A, amendment 2).
+- **Pressure margin δ_P**: in HV-2 and HV-3 at 370 K, x_C6 times the first-order shift of
+  pure C6 from 6 to 1 bar (κ_T, α_P from its NPT fluctuations), added to 2σ (`docs/md-hv.md`).
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.

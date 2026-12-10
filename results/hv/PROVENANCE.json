@@ -1,0 +1,121 @@
+{
+  "name": "hv",
+  "registered_at": "2026-12-10T14:50:11+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "01eb4ef860151c803176e17bf071a3d46ddb6bc1",
+  "source_dir": "/home/eudes/c6-c16-store/runs/hv",
+  "patterns": [
+    "*/hv.json",
+    "checks.txt",
+    "report_hv.txt",
+    "diag_hv.txt"
+  ],
+  "files": [
+    {
+      "path": "298K_c_00/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/298K_c_00/hv.json",
+      "sha256": "ecabd61782aaa66c0176a9e81eadddd0987c3acbdd58b59d01dd3e647280a944",
+      "bytes": 1482,
+      "source_mtime": "2026-12-10T14:38:53+00:00"
+    },
+    {
+      "path": "298K_c_100/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/298K_c_100/hv.json",
+      "sha256": "0276fea5eb4447db1008033a6d113cf0c2c47083481daaecb878a47700b79406",
+      "bytes": 1483,
+      "source_mtime": "2026-12-10T14:39:18+00:00"
+    },
+    {
+      "path": "298K_c_20/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/298K_c_20/hv.json",
+      "sha256": "c0ada70e46d7cd5c37ebc1212bf0c2fd994b706a4be96bd18ff4e0148f14a519",
+      "bytes": 1478,
+      "source_mtime": "2026-12-10T14:38:58+00:00"
+    },
+    {
+      "path": "298K_c_40/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/298K_c_40/hv.json",
+      "sha256": "b3799c36a90b41ad982a0e5a816d50717cbc4fa9ed9e7a20d84a006b29c19758",
+      "bytes": 1481,
+      "source_mtime": "2026-12-10T14:39:04+00:00"
+    },
+    {
+      "path": "298K_c_60/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/298K_c_60/hv.json",
+      "sha256": "a2c0001218687f8553c1cb18e36dd21d6081fb8d81dbaafd64738f2f75bd6bb0",
+      "bytes": 1479,
+      "source_mtime": "2026-12-10T14:39:09+00:00"
+    },
+    {
+      "path": "298K_c_80/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/298K_c_80/hv.json",
+      "sha256": "93f7b84d6f2e9d20b9f08253e1676827b2702579b5ae140d79adeb5bcecaf55e",
+      "bytes": 1475,
+      "source_mtime": "2026-12-10T14:39:14+00:00"
+    },
+    {
+      "path": "370K_c_00/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/370K_c_00/hv.json",
+      "sha256": "9afc445399a4c358662f07b63424ebf3854017189041148fc8534c9f237000d1",
+      "bytes": 1473,
+      "source_mtime": "2026-12-10T14:39:23+00:00"
+    },
+    {
+      "path": "370K_c_100/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/370K_c_100/hv.json",
+      "sha256": "25b0c36219672f1c3205ae2f787d6787879e099fe4b4bb86ff50d03c4628f6b0",
+      "bytes": 1474,
+      "source_mtime": "2026-12-10T14:39:49+00:00"
+    },
+    {
+      "path": "370K_c_20/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/370K_c_20/hv.json",
+      "sha256": "b64984ace0db6aeedf442f238a9f218d9e059e3f46425e9b6833caad79134d59",
+      "bytes": 1479,
+      "source_mtime": "2026-12-10T14:39:29+00:00"
+    },
+    {
+      "path": "370K_c_40/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/370K_c_40/hv.json",
+      "sha256": "36a357c91b8bdb9591e94ad23e028bd2f241d6dbc36cbf9a7f9a7e39d19d5559",
+      "bytes": 1475,
+      "source_mtime": "2026-12-10T14:39:34+00:00"
+    },
+    {
+      "path": "370K_c_60/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/370K_c_60/hv.json",
+      "sha256": "e253301cffe348e5a8517a20c741221719a9449f9a5c9c6e680a09b183fac109",
+      "bytes": 1473,
+      "source_mtime": "2026-12-10T14:39:39+00:00"
+    },
+    {
+      "path": "370K_c_80/hv.json",
+      "source": "/home/eudes/c6-c16-store/runs/hv/370K_c_80/hv.json",
+      "sha256": "a4432147c8e37f4eab8c74e55a713cf37442b7bc0cd9ba31dee3fbe8428de3f4",
+      "bytes": 1474,
+      "source_mtime": "2026-12-10T14:39:44+00:00"
+    },
+    {
+      "path": "checks.txt",
+      "source": "/home/eudes/c6-c16-store/runs/hv/checks.txt",
+      "sha256": "fb00bdbaf54e334f2ef661aa6ef8be879f6a36ac1b4d2f52962ce8d22645b422",
+      "bytes": 1996,
+      "source_mtime": "2026-12-10T14:38:49+00:00"
+    },
+    {
+      "path": "diag_hv.txt",
+      "source": "/home/eudes/c6-c16-store/runs/hv/diag_hv.txt",
+      "sha256": "768dc95ab1a53e210ccdc19e1cdca40f6fca32b2242ea369f79cdbc156177135",
+      "bytes": 2778,
+      "source_mtime": "2026-12-10T14:50:06+00:00"
+    },
+    {
+      "path": "report_hv.txt",
+      "source": "/home/eudes/c6-c16-store/runs/hv/report_hv.txt",
+      "sha256": "0335b2df80436c23be9a08df4f97c0486c1bd7beb14196a7a33812f25309473d",
+      "bytes": 4410,
+      "source_mtime": "2026-12-10T14:39:49+00:00"
+    }
+  ]
+}

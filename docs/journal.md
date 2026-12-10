@@ -15,6 +15,51 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-10 — neumann — H^E/V^E recomputed from the production edr (HV-1 to HV-3)
+- Goal: recompute H^E and V^E from the production `ener.edr` with block σ, as the
+  corresponding author asked (v22), with the reading rule fixed first.
+- Done: reading rule `docs/md-hv.md` and pending claims HV-1..3 (`47a8a19`); code
+  `src/hv/` (check, extract, report, runner) with synthetic tests, units checked against an
+  independent SI route (`8f87c83`); v22 MD values transcribed before the run, from the
+  owner's `data/manuscript/manuscript_v22_tracked.docx` §4.2 (`f4e43b9`); run interactive
+  on the headnode (`src/hv/run_hv.sh ~/aveiro/murilo all src/hv/v22_reference.csv`, log
+  `logs/run_hv.log`): all checks passed in the 12 systems (edr 0–20 ns every 1 ps; 15
+  parameters equal within each T; ref-p 1 bar except 3694, 6 bar; molecule counts);
+  `src/hv/diag_hv.py` (`01eb4ef`); `results/hv` registered (15 files, `--check` OK; report
+  and checks regenerated from the registered files are identical); claims HV-1 final, HV-2
+  and HV-3 provisional. 17 tests pass. No job. Ledger: 0 rows; 21 ended jobs outside the
+  project skipped.
+- Results (`docs/claims.md`, HV-1 to HV-3): HV-2: H^E positive at 298 K for x_C16 = 0.2,
+  0.4, 0.6 and indistinguishable from zero at 0.8; negative at 370 K in all four mixtures;
+  V^E negative in all eight. HV-3: 3 of the 8 v22 values differ: H^E at 298 K, x = 0.2
+  (0.11008 against +0.030) and x = 0.4 (0.28579 against +0.089), and the most negative V^E
+  at 298 K (−0.68132 against −0.57).
+- Decisions (owner's ok, 2026-12-10): recompute H^E/V^E (reverses the 2026-12-08 scope for
+  H^E/V^E only; memory note updated); the reading rule as proposed (h = (U_pot + p_ref·V)/N,
+  kinetic energy left out, block σ as in A/B/C, δ_P from the NPT fluctuations of 3694,
+  claims HV-1 descriptive, HV-2 sign, HV-3 agreement with v22); v22 as the HV-3 reference;
+  register `results/hv` with HV-1 final and HV-2, HV-3 provisional. Agent's choices recorded
+  in `docs/md-hv.md` before the run: check field names (`vdw-type`; `constraints` from
+  `grompp.mdp`); transcription of v22 approximations (370 K "≈ −0.23 near x = 0.4–0.6"
+  compared at both x; the 298 K V^E range compared with the extremes of the new values).
+- Problems:
+  - 298 K: H^E and V^E are not smooth in x by several σ (H^E 0.28579 at x = 0.4 against
+    0.09036 at x = 0.6): per-system offsets larger than the block σ of one trajectory.
+    Cause not established.
+  - NPT volume fluctuations group by barostat (`results/hv/diag_hv.txt`): at 298 K
+    κ_T = 2.508e-04 to 3.133e-04 1/bar in the Parrinello–Rahman runs against 9.703e-05 to
+    1.125e-04 1/bar in the C-rescale runs. `docs/md-abc.md` states that both sample the NPT
+    ensemble; for fluctuations these runs do not show it. δ_P (from PR run 3694) is likely
+    overestimated: α_P = 7.041e-03 1/K by fluctuation against 1.933e-03 1/K by finite
+    difference between 298 and 370 K.
+  - The manuscript's H^E (ΔU_inter from energy-group sums, owner's notes
+    `data/manuscript/md_context_chat.md` §5) leaves out the PV, bonded, PME
+    reciprocal-space and dispersion-correction terms; HV uses the full potential.
+  - Permissions: `sed` on a file in `~/aveiro` and `rm -rf` of `src/hv/__pycache__` are
+    denied by the settings; grep was used instead, and `__pycache__/` is gitignored.
+- Next: owner decides the barostat test and what goes to the coauthors on H^E/V^E (status
+  block); then the data package and the §4 trim.
+
 ## 2026-12-10 — neumann — Coauthor's v22 and data request: inventory, nothing sent
 - Goal: answer the corresponding author's email on manuscript v22 (tracked, received as a
   PDF in chat): shorter §4, uncertainties of every MD number, and a request for the

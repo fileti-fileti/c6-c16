@@ -1,0 +1,45 @@
+commit f4e43b94828623e01041f0ee09e4023f85131781
+data_root /home/eudes/aveiro/murilo
+298K_c_00  job 3271 log #md.log.1#  edr frames 20001  ref-t 298  ref-p 1  OK
+298K_c_20  job 3270 log md.log      edr frames 20001  ref-t 298  ref-p 1  OK
+298K_c_40  job 3274 log md.log      edr frames 20001  ref-t 298  ref-p 1  OK
+298K_c_60  job 3275 log md.log      edr frames 20001  ref-t 298  ref-p 1  OK
+298K_c_80  job 3260 log md.log      edr frames 20001  ref-t 298  ref-p 1  OK
+298K_c_100 job 3265 log md.log      edr frames 20001  ref-t 298  ref-p 1  OK
+370K_c_00  job 3694 log md.log      edr frames 20001  ref-t 370  ref-p 6  OK
+370K_c_20  job 3677 log md.log      edr frames 20001  ref-t 370  ref-p 1  OK
+370K_c_40  job 3678 log md.log      edr frames 20001  ref-t 370  ref-p 1  OK
+370K_c_60  job 3679 log md.log      edr frames 20001  ref-t 370  ref-p 1  OK
+370K_c_80  job 3680 log md.log      edr frames 20001  ref-t 370  ref-p 1  OK
+370K_c_100 job 3695 log md.log      edr frames 20001  ref-t 370  ref-p 1  OK
+298K dt             same: 0.002
+298K nsteps         same: 10000000
+298K nstenergy      same: 500
+298K nstcalcenergy  same: 100
+298K coulombtype    same: PME
+298K rcoulomb       same: 1.7
+298K vdw-type       same: Cut-off
+298K vdw-modifier   same: Potential-shift
+298K rvdw           same: 1.7
+298K DispCorr       same: EnerPres
+298K fourierspacing same: 0.12
+298K pme-order      same: 4
+298K ewald-rtol     same: 1e-05
+298K ref-t          same: 298.0
+298K constraints    same: h-bonds
+370K dt             same: 0.002
+370K nsteps         same: 10000000
+370K nstenergy      same: 500
+370K nstcalcenergy  same: 100
+370K coulombtype    same: PME
+370K rcoulomb       same: 1.7
+370K vdw-type       same: Cut-off
+370K vdw-modifier   same: Potential-shift
+370K rvdw           same: 1.7
+370K DispCorr       same: EnerPres
+370K fourierspacing same: 0.12
+370K pme-order      same: 4
+370K ewald-rtol     same: 1e-05
+370K ref-t          same: 370.0
+370K constraints    same: h-bonds
+ALL CHECKS PASSED
