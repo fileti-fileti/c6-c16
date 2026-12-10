@@ -1,0 +1,73 @@
+# RDF first peaks (docs/md-rdf.md; claims RDF-1, RDF-2); commit b4d941305992b60f60b09c3dd74f7095fe14a4ea; input /home/eudes/c6-c16/results/legacy-rdf; reference src/rdf/printed_reference.csv
+298K c_20 rdf_segments.ndx: N_C6 = 636, N_C16 = 159; ok
+298K c_20 rdf_C1_term.xvg: -f c_20/3270/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.435000, 0.445000, 0.460000, 0.510000
+298K c_20 rdf_C2.xvg: -f c_20/3270/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.515000
+298K c_20 rdf_C4.xvg: -f c_20/3270/traj_comp.xtc; ok
+298K c_20 rdf_C6.xvg: -f c_20/3270/traj_comp.xtc; ok
+298K c_20 rdf_C8_center.xvg: -f c_20/3270/traj_comp.xtc; ok
+298K c_20 rdf_C11.xvg: -f c_20/3270/traj_comp.xtc; ok
+298K c_20 rdf_C13.xvg: -f c_20/3270/traj_comp.xtc; ok
+298K c_20 rdf_C15.xvg: -f c_20/3270/traj_comp.xtc; ok
+298K c_40 rdf_segments.ndx: N_C6 = 398, N_C16 = 266; ok
+298K c_40 rdf_C1_term.xvg: -f c_40/3274/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.425000, 0.435000, 0.450000
+298K c_40 rdf_C2.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_40 rdf_C4.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_40 rdf_C6.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_40 rdf_C8_center.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_40 rdf_C11.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_40 rdf_C13.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_40 rdf_C15.xvg: -f c_40/3274/traj_comp.xtc; ok
+298K c_60 rdf_segments.ndx: N_C6 = 228, N_C16 = 341; ok
+298K c_60 rdf_C1_term.xvg: -f c_60/3275/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.425000, 0.450000, 0.460000
+298K c_60 rdf_C2.xvg: -f c_60/3275/traj_comp.xtc; ok
+298K c_60 rdf_C4.xvg: -f c_60/3275/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.515000, 0.525000
+298K c_60 rdf_C6.xvg: -f c_60/3275/traj_comp.xtc; ok
+298K c_60 rdf_C8_center.xvg: -f c_60/3275/traj_comp.xtc; ok
+298K c_60 rdf_C11.xvg: -f c_60/3275/traj_comp.xtc; ok
+298K c_60 rdf_C13.xvg: -f c_60/3275/traj_comp.xtc; ok
+298K c_60 rdf_C15.xvg: -f c_60/3275/traj_comp.xtc; ok
+298K c_80 rdf_segments.ndx: N_C6 = 100, N_C16 = 398; ok
+298K c_80 rdf_C1_term.xvg: -f c_80/3260/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.415000, 0.430000, 0.460000, 0.505000
+298K c_80 rdf_C2.xvg: -f c_80/3260/traj_comp.xtc; ok
+298K c_80 rdf_C4.xvg: -f c_80/3260/traj_comp.xtc; ok
+298K c_80 rdf_C6.xvg: -f c_80/3260/traj_comp.xtc; ok
+298K c_80 rdf_C8_center.xvg: -f c_80/3260/traj_comp.xtc; ok
+298K c_80 rdf_C11.xvg: -f c_80/3260/traj_comp.xtc; ok
+298K c_80 rdf_C13.xvg: -f c_80/3260/traj_comp.xtc; ok
+298K c_80 rdf_C15.xvg: -f c_80/3260/traj_comp.xtc; ok
+370K c_20 rdf_segments_370K.ndx: N_C6 = 636, N_C16 = 159; ok
+370K c_20 rdf_C1_term.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.440000, 0.510000
+370K c_20 rdf_C2.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_20 rdf_C4.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_20 rdf_C6.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_20 rdf_C8_center.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_20 rdf_C11.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_20 rdf_C13.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_20 rdf_C15.xvg: -f /home/eudes/aveiro/murilo/370K/c_20/3677/traj_comp.xtc; ok
+370K c_40 rdf_segments_370K.ndx: N_C6 = 398, N_C16 = 266; ok
+370K c_40 rdf_C1_term.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; ok
+370K c_40 rdf_C2.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; ok
+370K c_40 rdf_C4.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; ok
+370K c_40 rdf_C6.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.525000
+370K c_40 rdf_C8_center.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; ok
+370K c_40 rdf_C11.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.530000
+370K c_40 rdf_C13.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; ok
+370K c_40 rdf_C15.xvg: -f /home/eudes/aveiro/murilo/370K/c_40/3678/traj_comp.xtc; ok
+370K c_60 rdf_segments_370K.ndx: N_C6 = 228, N_C16 = 341; ok
+370K c_60 rdf_C1_term.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.435000, 0.450000
+370K c_60 rdf_C2.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; ok
+370K c_60 rdf_C4.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; ok
+370K c_60 rdf_C6.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; ok
+370K c_60 rdf_C8_center.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; ok
+370K c_60 rdf_C11.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.530000
+370K c_60 rdf_C13.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; ok
+370K c_60 rdf_C15.xvg: -f /home/eudes/aveiro/murilo/370K/c_60/3679/traj_comp.xtc; ok
+370K c_80 rdf_segments_370K.ndx: N_C6 = 100, N_C16 = 398; ok
+370K c_80 rdf_C1_term.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.435000, 0.445000
+370K c_80 rdf_C2.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; ok
+370K c_80 rdf_C4.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.530000
+370K c_80 rdf_C6.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.530000
+370K c_80 rdf_C8_center.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; ok
+370K c_80 rdf_C11.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; local maxima with g > 1 before the global maximum at r = 0.520000, 0.530000
+370K c_80 rdf_C13.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; ok
+370K c_80 rdf_C15.xvg: -f /home/eudes/aveiro/murilo/370K/c_80/3680/traj_comp.xtc; ok

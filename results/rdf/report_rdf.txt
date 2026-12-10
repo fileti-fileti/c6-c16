@@ -1,0 +1,43 @@
+# RDF first peaks (docs/md-rdf.md; claims RDF-1, RDF-2); commit b4d941305992b60f60b09c3dd74f7095fe14a4ea; input /home/eudes/c6-c16/results/legacy-rdf; reference src/rdf/printed_reference.csv
+
+## Peak check: 49 of 64 files pass; no value for: 298K x=0.2 C1, 298K x=0.2 C2, 298K x=0.4 C1, 298K x=0.6 C1, 298K x=0.6 C4, 298K x=0.8 C1, 370K x=0.2 C1, 370K x=0.4 C11, 370K x=0.4 C6, 370K x=0.6 C1, 370K x=0.6 C11, 370K x=0.8 C1, 370K x=0.8 C11, 370K x=0.8 C4, 370K x=0.8 C6
+
+## Table S7: first peak g_peak (2 decimals) and r_peak (nm, 3 decimals)
+T     x_C16  C1            C2            C4            C6            C8          
+298K  0.2    no value      no value      1.17 @ 0.530  1.15 @ 0.525  1.15 @ 0.530
+298K  0.4    no value      1.38 @ 0.525  1.19 @ 0.535  1.17 @ 0.530  1.17 @ 0.530
+298K  0.6    no value      1.42 @ 0.520  no value      1.20 @ 0.520  1.20 @ 0.520
+298K  0.8    no value      1.44 @ 0.520  1.23 @ 0.530  1.20 @ 0.520  1.20 @ 0.525
+370K  0.2    no value      1.27 @ 0.530  1.11 @ 0.545  1.09 @ 0.540  1.09 @ 0.535
+370K  0.4    1.25 @ 0.515  1.31 @ 0.530  1.14 @ 0.535  no value      1.11 @ 0.535
+370K  0.6    no value      1.33 @ 0.525  1.16 @ 0.535  1.13 @ 0.535  1.13 @ 0.530
+370K  0.8    no value      1.37 @ 0.530  no value      no value      1.15 @ 0.525
+
+## RDF-1: gap = min(C1, C2) - max(C4, C6, C8); delta_sym = max |C_k - C_(17-k)|, k = 2, 4, 6 (unrounded)
+T     x_C16  gap        delta_sym  verdict
+298K  0.2    -          -          undetermined (no peak: C1, C2)
+298K  0.4    -          -          undetermined (no peak: C1)
+298K  0.6    -          -          undetermined (no peak: C1, C4)
+298K  0.8    -          -          undetermined (no peak: C1)
+370K  0.2    -          -          undetermined (no peak: C1)
+370K  0.4    -          -          undetermined (no peak: C6, C11)
+370K  0.6    -          -          undetermined (no peak: C1, C11)
+370K  0.8    -          -          undetermined (no peak: C1, C4, C6, C11)
+RDF-1, v24 section 4.3 statement ('at both temperatures and all compositions'): does not hold (0 of 8 resolved)
+
+## RDF-2: printed value vs file value rounded half up to the printed decimals
+version  T     x_C16  carbon  printed      file       rounded  agrees
+v14      298K  0.6    C1      1.25-1.30    no value
+v14      298K  0.6    C8      1.15-1.20    1.200179   1.20     yes
+v22      298K  0.6    C2      1.42         1.421347   1.42     yes
+v22      298K  0.6    C1      1.32         no value
+v22      298K  0.6    C4      1.2          no value
+v22      298K  0.6    C6      1.2          1.199801   1.2      yes
+v22      298K  0.6    C8      1.2          1.200179   1.2      yes
+v22      370K  0.6    C2      1.33         1.332624   1.33     yes
+v22      370K  0.6    C1      1.27         no value
+v22      370K  0.6    C4      1.13-1.16    1.159290   1.16     yes
+v22      370K  0.6    C6      1.13-1.16    1.130836   1.13     yes
+v22      370K  0.6    C8      1.13-1.16    1.128932   1.13     yes
+RDF-2 v14: inconclusive (1 of 2 agree)
+RDF-2 v22: inconclusive (7 of 10 agree)
