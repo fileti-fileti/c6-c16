@@ -160,6 +160,19 @@ class TestAnalyse(unittest.TestCase):
         self.assertIn("does not hold (7 of 8 resolved)", text)
         self.assertIn("RDF-2 v22: inconclusive", text)
 
+    def test_rdf3_keeps_value_and_lists_early_maximum(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_tree(tmp, self.heights, early=("370K", "c_60", "C1", 60, 1.1))
+            checks, peaks = R.analyse(tmp, peak_check=False)
+        p = peaks["370K", "0.6", "C1"]
+        self.assertEqual((p["g"], p["r"], p["ok"]), ("1.300000", "0.500000", True))
+        self.assertTrue(any(c.endswith("(listed only, RDF-3)") for c in checks))
+        text = "\n".join(R.report(peaks, None, "RDF-3"))
+        self.assertIn("## RDF-3: gap", text)
+        self.assertIn("RDF-3, v24 section 4.3 statement", text)
+        self.assertIn("holds (8 of 8 resolved)", text)
+        self.assertNotIn("RDF-2", text)
+
 
 if __name__ == "__main__":
     unittest.main()

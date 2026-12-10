@@ -2,7 +2,10 @@
 """First-peak heights of the legacy segment RDFs: Table S7 and the RDF-1/RDF-2 readings.
 
 Usage, from the repo root (stdlib only, Python >= 3.6; refuses a dirty work tree):
-  python3 src/rdf/rdf_peaks.py <legacy_rdf_dir> <out_dir> [<printed_reference.csv>]
+  python3 src/rdf/rdf_peaks.py [--rule rdf1|rdf3] <legacy_rdf_dir> <out_dir> [<printed_reference.csv>]
+  --rule rdf1 (default): claims RDF-1 and RDF-2, with the peak check below.
+  --rule rdf3: claim RDF-3, the same without the peak check (local maxima before the global
+  maximum are still listed in checks.txt) and without the RDF-2 section.
   <legacy_rdf_dir> = results/legacy-rdf (ADR-0008). The csv (default
   src/rdf/printed_reference.csv; columns version,T,x,carbon,low,high) holds the peak heights
   printed in v14 and v22, tested by RDF-2.
@@ -173,8 +176,9 @@ def check_ndx(groups):
     return probs, n_hex // 6, n_c16
 
 
-def analyse(root):
-    """Parse, check and peak-pick every file under root; returns (checks, peaks)."""
+def analyse(root, peak_check=True):
+    """Parse, check and peak-pick every file under root; returns (checks, peaks).
+    peak_check False (RDF-3): early local maxima are listed but do not remove the value."""
     checks = []
     peaks = {}  # (T, xlab, carbon) -> dict
     for T, sub, ndx, b in TEMPS:
@@ -192,10 +196,11 @@ def analyse(root):
                 traj = options(command or "").get("-f")
                 g = [Decimal(v) for _, v in rows]
                 ip, early = find_peak(g)
-                ok = not early and not probs
+                ok = not probs and not (early and peak_check)
                 if early:
-                    probs.append("local maxima with g > 1 before the global maximum at r = %s"
-                                 % ", ".join(rows[i][0] for i in early))
+                    probs.append("local maxima with g > 1 before the global maximum at r = %s%s"
+                                 % (", ".join(rows[i][0] for i in early),
+                                    "" if peak_check else " (listed only, RDF-3)"))
                 checks.append("%s %s %s: -f %s; %s" % (T, xdir, os.path.basename(path), traj,
                                                        "; ".join(probs) or "ok"))
                 peaks[T, xlab, carbon] = {"g": rows[ip][1], "r": rows[ip][0], "ok": ok,
@@ -203,12 +208,14 @@ def analyse(root):
     return checks, peaks
 
 
-def report(peaks, ref_rows):
+def report(peaks, ref_rows, claim="RDF-1"):
+    """Report lines; ref_rows None skips the RDF-2 section."""
     out = []
     w = out.append
     failed = sorted("%s x=%s %s" % k for k, p in peaks.items() if not p["ok"])
-    w("## Peak check: %d of %d files pass; no value for: %s"
-      % (len(peaks) - len(failed), len(peaks), ", ".join(failed) or "none"))
+    w("## %s: %d of %d files pass; no value for: %s"
+      % ("Peak check" if claim == "RDF-1" else "File checks (no peak check under RDF-3)",
+         len(peaks) - len(failed), len(peaks), ", ".join(failed) or "none"))
     w("")
     w("## Table S7: first peak g_peak (2 decimals) and r_peak (nm, 3 decimals)")
     w("T     x_C16  " + "  ".join("%-12s" % c for c in TABLE_CARBONS))
@@ -222,8 +229,8 @@ def report(peaks, ref_rows):
                                         if p["ok"] else "no value"))
             w("%s  %-5s  %s" % (T, x, "  ".join(cells)))
     w("")
-    w("## RDF-1: gap = min(C1, C2) - max(C4, C6, C8); delta_sym = max |C_k - C_(17-k)|, "
-      "k = 2, 4, 6 (unrounded)")
+    w("## %s: gap = min(C1, C2) - max(C4, C6, C8); delta_sym = max |C_k - C_(17-k)|, "
+      "k = 2, 4, 6 (unrounded)" % claim)
     w("T     x_C16  gap        delta_sym  verdict")
     verdicts = []
     for T, _, _, _ in TEMPS:
@@ -235,9 +242,11 @@ def report(peaks, ref_rows):
             w("%s  %-5s  %-9s  %-9s  %s" % (T, x, gap if gap is not None else "-",
                                            dsym if dsym is not None else "-", verdict))
     n_res = sum(v == "resolved" for v in verdicts)
-    w("RDF-1, v24 section 4.3 statement ('at both temperatures and all compositions'): %s "
+    w(claim + ", v24 section 4.3 statement ('at both temperatures and all compositions'): %s "
       "(%d of %d resolved)" % ("holds" if n_res == len(verdicts) else "does not hold",
                                n_res, len(verdicts)))
+    if ref_rows is None:
+        return out
     w("")
     w("## RDF-2: printed value vs file value rounded half up to the printed decimals")
     w("version  T     x_C16  carbon  printed      file       rounded  agrees")
@@ -273,17 +282,25 @@ def read_ref(path):
 
 
 def main(argv):
-    if len(argv) not in (3, 4):
+    args = argv[1:]
+    rule = "rdf1"
+    if args[:1] == ["--rule"] and len(args) > 1:
+        rule, args = args[1], args[2:]
+    if rule not in ("rdf1", "rdf3") or len(args) not in (2, 3) or (rule == "rdf3" and len(args) == 3):
         sys.exit(__doc__)
-    root, out_dir = argv[1], argv[2]
-    ref = argv[3] if len(argv) == 4 else DEFAULT_REF
+    root, out_dir = args[0], args[1]
+    ref = args[2] if len(args) == 3 else DEFAULT_REF
     commit = clean_head()
-    checks, peaks = analyse(root)
-    ref_rows = read_ref(ref)
+    checks, peaks = analyse(root, peak_check=(rule == "rdf1"))
+    ref_rows = read_ref(ref) if rule == "rdf1" else None
     if not os.path.isdir(out_dir):
         os.makedirs(out_dir)
-    head = ("# RDF first peaks (docs/md-rdf.md; claims RDF-1, RDF-2); commit %s; input %s; "
-            "reference %s" % (commit, os.path.abspath(root), os.path.relpath(ref, REPO)))
+    if rule == "rdf1":
+        head = ("# RDF first peaks (docs/md-rdf.md; claims RDF-1, RDF-2); commit %s; input %s; "
+                "reference %s" % (commit, os.path.abspath(root), os.path.relpath(ref, REPO)))
+    else:
+        head = ("# RDF first peaks, no peak check (docs/md-rdf.md, RDF-3; claim RDF-3); "
+                "commit %s; input %s" % (commit, os.path.abspath(root)))
     with open(os.path.join(out_dir, "checks.txt"), "w") as fh:
         fh.write("\n".join([head] + checks) + "\n")
     with open(os.path.join(out_dir, "peaks_all.csv"), "w") as fh:
@@ -303,7 +320,8 @@ def main(argv):
                     p = peaks[T, x, c]
                     wr.writerow([T, x, c] + ([round_half_up(p["g"], 2), round_half_up(p["r"], 3)]
                                              if p["ok"] else ["", ""]))
-    text = "\n".join([head, ""] + report(peaks, ref_rows)) + "\n"
+    text = "\n".join([head, ""] + report(peaks, ref_rows,
+                                          "RDF-1" if rule == "rdf1" else "RDF-3")) + "\n"
     with open(os.path.join(out_dir, "report_rdf.txt"), "w") as fh:
         fh.write(text)
     sys.stdout.write(text)
