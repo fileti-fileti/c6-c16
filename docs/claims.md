@@ -227,7 +227,7 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Evidence: as RDF-1.
 - Method: `docs/md-rdf.md`. Jobs: none new. Cost: interactive on the headnode.
 
-### RDF-3. First-peak height and position as the global maximum of every segment RDF, and the ordering C1, C2 vs C4, C6, C8, x_C16 = 0.2–0.8, 298 K and 370 K (pending)
+### RDF-3. First-peak height and position as the global maximum of every segment RDF, and the ordering C1, C2 vs C4, C6, C8, x_C16 = 0.2–0.8, 298 K and 370 K (provisional)
 - Rule, fixed **after** the output of RDF-1 was seen (owner's ok 2026-12-10;
   `docs/md-rdf.md`, RDF-3): RDF-1 without the peak check. Every file gets g_peak = the
   largest g over all bins (first bin on ties) and r_peak its r; Table S7 rounding, δ_sym,
@@ -235,11 +235,17 @@ result and never changed afterwards; a changed rule makes a new claim.
   stays only if all eight are resolved, otherwise the text says what the table shows.
   Local maxima before the global maximum (the C1 shoulder) are described in words, without
   a value. No 298 K vs 370 K comparison.
-- Numbers: pending (`results/rdf3/`).
-- Reading: pending.
-- Status after the result: provisional at most; the rule is not blind (the 64 global
-  maxima were in the RDF-1 output, `results/rdf/peaks_all.csv`, most of them printed,
-  before it was fixed).
+- Numbers (`results/rdf3/report_rdf.txt`, commit `06a6b43`): all 64 files get a value;
+  Table S7 complete (40 of 40, `results/rdf3/table_s7.csv`). gap / δ_sym:
+  298 K 0.2: 0.091358 / 0.002548; 0.4: 0.092194 / 0.005939; 0.6: 0.101532 / 0.009269;
+  0.8: 0.108079 / 0.010164; 370 K 0.2: 0.103098 / 0.004016; 0.4: 0.108793 / 0.002076;
+  0.6: 0.108314 / 0.006009; 0.8: 0.116323 / 0.006903. Local maxima before the global
+  maximum: C1 in 7 of 8 systems at r = 0.415–0.510 nm (`results/rdf3/checks.txt`).
+- Reading: resolved in all eight; the v24 §4.3 statement holds under this rule.
+  Descriptive (Table S7): g_peak(C2) > g_peak(C1) in all eight systems.
+- Status provisional (owner, 2026-12-10): the rule is not blind (the 64 global maxima were
+  in the RDF-1 output, `results/rdf/peaks_all.csv`, most of them printed, before it was
+  fixed).
 - Limits: as RDF-1.
 - Evidence: `results/rdf3/`; table printed by `python3 src/rdf/rdf_peaks.py --rule rdf3
   results/legacy-rdf runs/rdf3`.
