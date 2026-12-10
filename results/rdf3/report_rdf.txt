@@ -1,0 +1,26 @@
+# RDF first peaks, no peak check (docs/md-rdf.md, RDF-3; claim RDF-3); commit 06a6b4371efa61ddcff2fb64659bc9923cb7db41; input /home/eudes/c6-c16/results/legacy-rdf
+
+## File checks (no peak check under RDF-3): 64 of 64 files pass; no value for: none
+
+## Table S7: first peak g_peak (2 decimals) and r_peak (nm, 3 decimals)
+T     x_C16  C1            C2            C4            C6            C8          
+298K  0.2    1.26 @ 0.520  1.34 @ 0.530  1.17 @ 0.530  1.15 @ 0.525  1.15 @ 0.530
+298K  0.4    1.28 @ 0.515  1.38 @ 0.525  1.19 @ 0.535  1.17 @ 0.530  1.17 @ 0.530
+298K  0.6    1.32 @ 0.510  1.42 @ 0.520  1.22 @ 0.540  1.20 @ 0.520  1.20 @ 0.520
+298K  0.8    1.34 @ 0.520  1.44 @ 0.520  1.23 @ 0.530  1.20 @ 0.520  1.20 @ 0.525
+370K  0.2    1.21 @ 0.520  1.27 @ 0.530  1.11 @ 0.545  1.09 @ 0.540  1.09 @ 0.535
+370K  0.4    1.25 @ 0.515  1.31 @ 0.530  1.14 @ 0.535  1.11 @ 0.540  1.11 @ 0.535
+370K  0.6    1.27 @ 0.520  1.33 @ 0.525  1.16 @ 0.535  1.13 @ 0.535  1.13 @ 0.530
+370K  0.8    1.29 @ 0.515  1.37 @ 0.530  1.18 @ 0.540  1.14 @ 0.540  1.15 @ 0.525
+
+## RDF-3: gap = min(C1, C2) - max(C4, C6, C8); delta_sym = max |C_k - C_(17-k)|, k = 2, 4, 6 (unrounded)
+T     x_C16  gap        delta_sym  verdict
+298K  0.2    0.091358   0.002548   resolved
+298K  0.4    0.092194   0.005939   resolved
+298K  0.6    0.101532   0.009269   resolved
+298K  0.8    0.108079   0.010164   resolved
+370K  0.2    0.103098   0.004016   resolved
+370K  0.4    0.108793   0.002076   resolved
+370K  0.6    0.108314   0.006009   resolved
+370K  0.8    0.116323   0.006903   resolved
+RDF-3, v24 section 4.3 statement ('at both temperatures and all compositions'): holds (8 of 8 resolved)

@@ -1,0 +1,44 @@
+{
+  "name": "rdf3",
+  "registered_at": "2026-12-10T18:45:15+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "06a6b4371efa61ddcff2fb64659bc9923cb7db41",
+  "source_dir": "/home/eudes/c6-c16-store/runs/rdf3",
+  "patterns": [
+    "report_rdf.txt",
+    "checks.txt",
+    "table_s7.csv",
+    "peaks_all.csv"
+  ],
+  "files": [
+    {
+      "path": "checks.txt",
+      "source": "/home/eudes/c6-c16-store/runs/rdf3/checks.txt",
+      "sha256": "b62126a279f90e5075883f9d4080aa49a17bc5c5adc07d673325b043bea3d8f7",
+      "bytes": 6546,
+      "source_mtime": "2026-12-10T18:45:05+00:00"
+    },
+    {
+      "path": "peaks_all.csv",
+      "source": "/home/eudes/c6-c16-store/runs/rdf3/peaks_all.csv",
+      "sha256": "1b3bc00e111ec3f2d5f5d191e85309bf75c4b954350aac832204ddca94c4735f",
+      "bytes": 2625,
+      "source_mtime": "2026-12-10T18:45:05+00:00"
+    },
+    {
+      "path": "report_rdf.txt",
+      "source": "/home/eudes/c6-c16-store/runs/rdf3/report_rdf.txt",
+      "sha256": "843dcc6704eaf6f900c81db726abc4b4d68b351e125a177e3f76d22e9aaa7ce9",
+      "bytes": 1665,
+      "source_mtime": "2026-12-10T18:45:05+00:00"
+    },
+    {
+      "path": "table_s7.csv",
+      "source": "/home/eudes/c6-c16-store/runs/rdf3/table_s7.csv",
+      "sha256": "16d4dd8fd3c95532ec6bf52402e89c4382713314f0bef95a96add8030a0b3d83",
+      "bytes": 952,
+      "source_mtime": "2026-12-10T18:45:05+00:00"
+    }
+  ]
+}
