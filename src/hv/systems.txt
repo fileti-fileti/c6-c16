@@ -1,0 +1,13 @@
+# T x job production_log N_C16 N_C6 ref_p_bar   (docs/md-hv.md, Data table and checks)
+298K c_00 3271 #md.log.1# 0 989 1
+298K c_20 3270 md.log 159 636 1
+298K c_40 3274 md.log 266 398 1
+298K c_60 3275 md.log 341 228 1
+298K c_80 3260 md.log 398 100 1
+298K c_100 3265 md.log 442 0 1
+370K c_00 3694 md.log 0 989 6
+370K c_20 3677 md.log 159 636 1
+370K c_40 3678 md.log 266 398 1
+370K c_60 3679 md.log 341 228 1
+370K c_80 3680 md.log 398 100 1
+370K c_100 3695 md.log 442 0 1

@@ -77,7 +77,9 @@ Parrinello–Rahman and C-rescale sample the NPT ensemble), and the pure-C6 refe
   repeat; within each temperature the production `md.log` files agree on ref-t, dt,
   nsteps, nstenergy, nstcalcenergy, coulombtype, rcoulomb, vdwtype, vdw-modifier, rvdw,
   DispCorr, fourierspacing, pme-order, ewald-rtol and constraints; ref-p is 1 bar except
-  3694 (6 bar); N_C16 and N_C6 in `topol.top` match the table above.
+  3694 (6 bar); N_C16 and N_C6 in `topol.top` match the table above. Clarification before
+  any output (2026-12-10): GROMACS 2024 writes `vdw-type` in `md.log`, and `constraints` is
+  not written there, so it is read from the job's production `grompp.mdp`.
 
 ### Claims
 - HV-1 (descriptive): per system ρ (`Density`), ⟨L⟩ (`Box-X`), v and h ± σ; per mixture
@@ -99,6 +101,11 @@ Parrinello–Rahman and C-rescale sample the NPT ensemble), and the pure-C6 refe
   no job.
 - Run dirs `runs/hv/<T>_c_XX/`, inputs opened through symlinks; each output records
   `git rev-parse HEAD` and the run refuses a dirty tree.
+- `src/hv/run_hv.sh ~/aveiro/murilo check` runs the checks only (`runs/hv/checks.txt`, no
+  value computed); `src/hv/run_hv.sh ~/aveiro/murilo all [<v22 csv>]` adds the extraction
+  (`hv_extract.py`, one `hv.json` per system) and the report (`runs/hv/report_hv.txt`).
+- Tests: `/home/eudes/miniforge3/envs/analysis/bin/python -m unittest discover -s src/hv -p
+  'test_*.py'` (synthetic cases; units checked against an independent SI route).
 
 ## Results
 - Registered in `results/hv/` (not yet).
