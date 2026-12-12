@@ -135,31 +135,31 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 ## Status
 <!-- BEGIN STATUS -->
 - Updated: 2026-12-12 — neumann
-- State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; H^E/V^E
-  (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets). RDF:
-  RDF-1/RDF-2 final (undetermined/inconclusive), RDF-3 provisional (Table S9). v25 draft
-  and SI built, not reviewed nor sent. João's update in hand as PDF and docx
-  (`data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.{pdf,docx}`): his §4 edits are
-  accepted text; his Table 4 and Figure 2 MD values = HV-1; S/P₂ in the mixtures are his
-  team's numbers, to be checked by B-3/B-4 (pending, rule fixed, `ce5a26a`, not run). v26
-  decisions taken (journal 2026-12-12); v26 not built. D2 open.
+- State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; B-3
+  final (370 K yes, 298 K inconclusive at x_C16 = 0.8, larger at 298 K yes) and B-4 final
+  negative (only S(298 K, 0.8): 0.1015 printed, 0.101561 recomputed) (`results/abc-b3`).
+  H^E/V^E (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets). RDF:
+  RDF-1/RDF-2 final (undetermined/inconclusive), RDF-3 provisional. v26 main and SI MD built
+  on João's docx (`data/manuscript/manuscript_v26_{draft,SI_MD}.docx`, builders in
+  `data/drafts/v26_build/`, all checks OK), JC3 reply inside (thread C13); not reviewed nor
+  sent. D2 open.
 - Now:
-  - Run B-3/B-4 (`src/abc/run_b3.sh`, interactive), register `results/abc-b3`, apply the rule.
-  - Redraft the JC3 reply (C13 thread of v26) and show it to the owner.
-  - Build v26 on João's docx and the v26 SI MD per the decisions of 2026-12-12 (journal).
-- Later:
+  - Apply the owner's review of v26 (main and SI MD) and rebuild with `data/drafts/v26_build/`.
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
+- Later:
+  - Merge the v26 SI MD into João's SI file once received (check its Eq. S numbers).
 - Waiting on owner:
-  - João's SI file (Tables S1–S5, Figure S1); needed to merge the v26 SI.
-  - Keep or drop the H^E/V^E table in the v26 SI MD while Table 4 stays in the text.
+  - Review both v26 docx in Word (incl. the deletion nested in his assistant's insertion,
+    element 104); confirm the agent's defaults: SI MD without the H^E/V^E table, comment 901
+    only in the SI (switches in `data/drafts/v26_build/build_v26_spec.py`).
+  - João's SI file (Tables S1–S5, Figure S1); needed to merge the v26 SI MD.
   - Confirm what was sent to João and when (status said the package was not sent).
-  - Keep or drop comment 901 (PACKMOL) in the main text.
   - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it.
-  - Settle D2; comments C11, C14.
+  - Settle D2; comments C11, C14 of v22 (absent from João's docx: closed?).
   - Decide: replicate runs with a common barostat to resolve the 298 K offsets (new MD,
     job); until then HV-2/HV-3 stay provisional.
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-12, end-of-session commit on top of `ce5a26a`
+- Last sync — neumann: 2026-12-12, end-of-session commit on top of `0088ae7`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

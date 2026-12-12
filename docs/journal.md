@@ -15,6 +15,67 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-12 — neumann — B-3/B-4 run and read; JC3 reply; v26 main and SI MD built
+- Goal: the three Now tasks: run B-3/B-4 and apply the rule; redraft the JC3 reply; build v26
+  on João's docx and the v26 SI MD.
+- Done:
+  - B-3 run interactively on the headnode (owner: "sim, lança"): `setsid nohup
+    src/abc/run_b3.sh ~/aveiro/murilo`, PID 315943, log `logs/run_b3_20261212_113232.log`,
+    11:32:33–11:35:54, ten systems, no error; run commit `0088ae7`. Report
+    `runs/abc/report_b3.txt` from `python src/abc/report_b3.py runs/abc/B3 results/abc-b/B
+    src/abc/b4_jc_printed.csv` (env `analysis`). Registered `results/abc-b3` (11 files,
+    `--check` OK); claims B-3, B-4 and `docs/md-b3.md` Results updated (owner: "aplica o
+    diff"). No job; ledger 0 rows added, 42 ended jobs outside the project skipped.
+  - JC3 reply redrafted and approved ("ok, siga"), saved in `data/drafts/v26_build/jc3_reply.md`.
+  - v26 built (in `data/`, not in git): `data/manuscript/manuscript_v26_draft.docx` (sha256
+    975432e7c2557286…) and `manuscript_v26_SI_MD.docx` (sha256 5d2dfcddc23294cd…); builders
+    `data/drafts/v26_build/` (`build_v26_spec.py`, `build_v26_draft.py`, `verify_v26_draft.py`,
+    `build_v26_SI.py` derived from `build_v25_SI.py` by `make_si_builder.py`).
+  - Commit: this end-of-session commit (claims, md-b3, `results/abc-b3`, glossary, journal).
+- Results:
+  - B-3 (final): rerun of pure C16 equal to the registered B-1 data at both T. (a) 370 K yes
+    (d / 2σ_c: 0.01128 / 0.00334, 0.00894 / 0.00139, 0.00589 / 0.00216, 0.00237 / 0.00213);
+    298 K inconclusive (yes at x_C16 = 0.2, 0.4, 0.6; 0.8: 0.00623 / 0.01245). (b) D =
+    0.02051, 2σ_D = 0.00974: yes.
+  - B-4 (final, negative): 42 of 43 items agree; differs S(298 K, x_C16 = 0.8), printed
+    0.1015, recomputed 0.101561.
+  - v26 main, §4 on the v25 text with his Table 4, Figure 2 and S/P₂ paragraph kept: 4.1 lean
+    (m = 2σ + δ_P kept; kinetic-energy sentence out); 4.2 as v25 citing Table 4; 4.3 hexane
+    carbons, his peak comparison and "three levels" out, his Tancrède–Patterson paragraph
+    kept; 4.4 as v25 plus his mixture paragraph (0.1015 → 0.1016, "first coordination shell"
+    out, 298 vs 370 K difference with 2σ added); meta sentence deleted inside his assistant's
+    insertion. Comments 951–957 (Table 4 text vs SI open; Figure 3 image title "COM"; the
+    0.1016 fix; "form"; §5.3 "−2.0 to −2.5"; Discussion "not measured"; Conclusions "remains
+    to be demonstrated"); replies 958 (C10) and 959 (C13, JC3). `verify_v26_draft.py`: all
+    OK (accepted text = spec; rejecting our revisions restores his accepted text; 12 comments
+    anchored; 108 number tokens found in the sources, 3 checked roundings 0.1016, 0.021,
+    0.010; XML parses).
+  - v26 SI MD = v25 SI renumbered (Tables S6–S11, Figure S2, Eq. S1–S10) plus his title, two
+    references to Table 4 of the main text, a paragraph on P₂ in the mixtures (C16–C16 pairs,
+    pair counts as printed by him and agreed in B-4, curves in his Figure S1), H^E/V^E table
+    left out; checked by a diff against the renumbered v25 dump.
+- Decisions:
+  - Owner: launch B-3; apply the B-3/B-4 claims diff and register `abc-b3`; JC3 reply with
+    the agent's options (replicate sentence kept; legacy `excess_properties_final.csv` not
+    cited; no conformational sentence).
+  - Agent's defaults, not answered (the owner rejected the question dialog and said
+    "continuemos"): SI MD without the H^E/V^E table and comment 901 only in the SI; switch
+    `KEEP_SI_HV` in `build_v26_spec.py`.
+  - Agent's choices, stated in chat, not answered: McGlashan and Morcom (1961) "predicted",
+    Holleman (1965) "observed at 349 K"; V^E ranges at Table 4 precision; new comments in
+    English, replies to João in Portuguese; comment initials CME.
+- Problems:
+  - The Monitor on the B-3 log never ended: its `pgrep -f 'src/abc/run_b3.sh'` matched its
+    own command line; stopped by the agent (task b73sr6e7p). Test the PID (`kill -0`) instead.
+  - First SI build failed on a placeholder check (`'@'`) that matched the corresponding
+    author's e-mail in the title block; narrowed to the placeholders.
+  - Neither docx rendered (no LibreOffice on neumann); the deletion nested in another
+    author's pending insertion (element 104) is untested in Word.
+  - The agent said the JC3 reply could cite B-3/B-4; it does not (JC3 is about H^E); the
+    B-4 fix went to §4.4 with comment 953.
+- Next: owner reviews both v26 docx in Word and confirms the two defaults; João's SI file
+  to merge (check its Eq. S numbers); then send; references.bib.
+
 ## 2026-12-12 — neumann — João's docx; v26 decisions; B-3/B-4 rule fixed (not run)
 - Goal: build v26 on João's docx (owner: "Agora trabalhe na versão v26. E me pergunte se
   houver ainda alguma dúvida ou decisão").

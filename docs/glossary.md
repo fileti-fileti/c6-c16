@@ -14,6 +14,8 @@ One line per term.
 - **Claim**: a statement in `docs/claims.md` with a reading rule fixed before the result.
 - **CMO**: correlated molecular orientations, the short-range orientational order of pure
   long-chain n-alkanes that the manuscript invokes for H^E.
+- **Cn (Word comment)**: the Word comment with id n in a manuscript docx (e.g. C10, C13 of the
+  JC update); not a hexadecane carbon C_k.
 - **c_XX**: legacy system dir, XX = 100·x_C16 (c_00 pure C6, c_100 pure C16).
 - **Deploy key**: an ssh key with access to one GitHub repo only; one per (repo, machine) (ADR-0012).
 - **Descriptive claim**: a claim with a method fixed in advance and no comparison read
@@ -36,6 +38,8 @@ One line per term.
   PDF and then docx (`data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.{pdf,docx}`);
   his §4 edits are accepted text; its pending revisions authored "Claude" (2026-12-11) are
   his Claude's, not this project's (journal 2026-12-12, v26 decisions).
+- **JCn**: label of a request by the coauthor João Coutinho (JC1: v14 request for A/B/C;
+  JC3: his Word comment C13 in the JC update, on H^E at x_C16 = 0.4).
 - **L-OPLS-AA**: OPLS-AA reparameterized for long hydrocarbons (Siu, Pluhackova, Böckmann
   2012); the force field of every trajectory here.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
@@ -58,6 +62,8 @@ One line per term.
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.
+- **Revision author "Claude (MD, Eudes)"**: author of this project's tracked changes and
+  comments from v26 on (owner, 2026-12-12); "Claude" alone in v26 marks João's assistant.
 - **S-MD1 to S-MD4**: provisional labels of the MD Supporting Information sections drafted in
   the v23/v24 manuscript drafts (settings; box statistics, H^E and V^E; molecular-level
   analyses; RDFs), kept as an appendix of the docx until they move to the SI file;

@@ -70,24 +70,40 @@ result and never changed afterwards; a changed rule makes a new claim.
 - Method: `docs/md-abc.md` (B; Figures and descriptive tables). Jobs: legacy 3265, 3695.
   Cost: interactive on the headnode, no new jobs.
 
-### B-3. Mixing with C6 lowers the short-range orientational correlation S between C16 molecules, at 298 K and at 370 K; the lowering at x_C16 = 0.2 is larger at 298 K (pending)
+### B-3. Mixing with C6 lowers the short-range orientational correlation S between C16 molecules, at 298 K and at 370 K; the lowering at x_C16 = 0.2 is larger at 298 K (final)
 - Rule, fixed before the result: `docs/md-b3.md`, B-3 (2026-12-12): (a) d(x) = S(1.0) − S(x)
   over C16–C16 pairs with r_COM < 1.0 nm; yes if d > 2σ_c, no if d < −2σ_c, else
   inconclusive; per temperature yes if all four mixtures yes, no if any no, else
   inconclusive. (b) D = d_298K(0.2) − d_370K(0.2); yes if D > 2σ_D, no if D < −2σ_D, else
   inconclusive. P₂(r) of the mixtures descriptive only.
-- Numbers: pending (`results/abc-b3/report_b3.txt`).
+- Numbers (`results/abc-b3/report_b3.txt`): d / 2σ_c at x_C16 = 0.2, 0.4, 0.6, 0.8:
+  - 298 K: 0.03178 / 0.00915, 0.02579 / 0.00910, 0.01609 / 0.00773, 0.00623 / 0.01245.
+  - 370 K: 0.01128 / 0.00334, 0.00894 / 0.00139, 0.00589 / 0.00216, 0.00237 / 0.00213.
+  - (b) D = 0.02051, 2σ_D = 0.00974.
+  - Check: the rerun of pure C16 equals the registered B-1 data at both temperatures.
+- Reading: (a) 370 K yes (all four mixtures yes); 298 K inconclusive (yes at x_C16 = 0.2,
+  0.4, 0.6; inconclusive at 0.8). (b) yes.
+- Limits: one trajectory per (x, T); C16–C16 pairs only; end-to-end vector only; the
+  barostat difference between jobs as in `docs/md-abc.md`.
+- Evidence: `results/abc-b3/` (per-system `b_p2.json` and `report_b3.txt`); printed by
+  `python src/abc/report_b3.py runs/abc/B3 results/abc-b/B src/abc/b4_jc_printed.csv`
+  (env `analysis`, run commit `0088ae7`).
 - Method: `docs/md-b3.md`; code `src/abc/b_p2.py` as B-1. Jobs: legacy 3260, 3265, 3270,
   3274, 3275, 3677–3680, 3695. Cost: interactive on the headnode, no new jobs.
 
-### B-4. The S and P₂ values printed for the mixtures in João's update (§4.1, §4.4) agree with the recomputed ones (pending)
+### B-4. The S and P₂ values printed for the mixtures in João's update (§4.1, §4.4) agree with the recomputed ones (final, negative)
 - Rule, fixed before the result: `docs/md-b3.md`, B-4 (2026-12-12): printed values
   transcribed into `src/abc/b4_jc_printed.csv` before the run; a number agrees if the
   recomputed value rounded half up to the printed decimals equals it; "about N" by its
   significant digits; P₂ maximum = global maximum bin; the statements (monotonic S, 2σ_c
   pattern, |P₂| < 0.01 beyond 1.2 nm, larger at 298 K) as listed there. Yes if every item
   agrees, no otherwise, with the items that differ listed.
-- Numbers: pending (`results/abc-b3/report_b3.txt`).
+- Numbers (`results/abc-b3/report_b3.txt`): 42 of 43 items agree; differs: S(298 K,
+  x_C16 = 0.8) printed 0.1015, recomputed 0.101561 (its σ, printed 0.0052, agrees).
+- Reading: no (differs: S_298_0.8).
+- Limits: only the values and statements transcribed in `src/abc/b4_jc_printed.csv` are
+  tested, not his wording elsewhere in the text.
+- Evidence: `results/abc-b3/`, printed as B-3.
 - Method: `docs/md-b3.md`. Jobs and cost: as B-3.
 
 ### C-1. Mixing with C6 lowers the trans fraction of the C16 backbone (final)

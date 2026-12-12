@@ -1,0 +1,91 @@
+{
+  "name": "abc-b3",
+  "registered_at": "2026-12-12T14:48:14+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "0088ae76e6a673443ded5124b66431a54872bb33",
+  "source_dir": "/home/eudes/c6-c16-store/runs/abc",
+  "patterns": [
+    "B3/*/b_p2.json",
+    "report_b3.txt"
+  ],
+  "files": [
+    {
+      "path": "B3/298K_c_100/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/298K_c_100/b_p2.json",
+      "sha256": "03395c08caff02ae0cec8435034ccfba34fe3e035382424902f58bd3dc59eef1",
+      "bytes": 9263,
+      "source_mtime": "2026-12-12T14:34:14+00:00"
+    },
+    {
+      "path": "B3/298K_c_20/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/298K_c_20/b_p2.json",
+      "sha256": "f3b5ed3fc71f793417b852ffa640487195cf32d1f2b4ef1c2f723a026bc2eb31",
+      "bytes": 8991,
+      "source_mtime": "2026-12-12T14:32:43+00:00"
+    },
+    {
+      "path": "B3/298K_c_40/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/298K_c_40/b_p2.json",
+      "sha256": "840e7410f57a22ab9b44f5f4586b322960c932b6449ff42b52d4550081715674",
+      "bytes": 9115,
+      "source_mtime": "2026-12-12T14:32:59+00:00"
+    },
+    {
+      "path": "B3/298K_c_60/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/298K_c_60/b_p2.json",
+      "sha256": "82541aa66f8c654e6d1425f697bb66716d2d2865f8f225ec13c5929611f2a862",
+      "bytes": 9245,
+      "source_mtime": "2026-12-12T14:33:20+00:00"
+    },
+    {
+      "path": "B3/298K_c_80/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/298K_c_80/b_p2.json",
+      "sha256": "9baad7ad17ad6dcc1e7a1557504302a96ade86dc1a8de3e88b421a36ec39c717",
+      "bytes": 9252,
+      "source_mtime": "2026-12-12T14:33:45+00:00"
+    },
+    {
+      "path": "B3/370K_c_100/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/370K_c_100/b_p2.json",
+      "sha256": "c1f0a273ab0a12c1aca9c6443d53e524db2b65033189b283cfa4d95dad446648",
+      "bytes": 9305,
+      "source_mtime": "2026-12-12T14:35:53+00:00"
+    },
+    {
+      "path": "B3/370K_c_20/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/370K_c_20/b_p2.json",
+      "sha256": "31a995a2dcb731e2553014818727c0023a78fe14adc30193ad83132af0afef79",
+      "bytes": 9001,
+      "source_mtime": "2026-12-12T14:34:24+00:00"
+    },
+    {
+      "path": "B3/370K_c_40/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/370K_c_40/b_p2.json",
+      "sha256": "6b6c899bdfefda5a359e3a58c92e56cac6956accd172e14caaafec95a46ce777",
+      "bytes": 9149,
+      "source_mtime": "2026-12-12T14:34:40+00:00"
+    },
+    {
+      "path": "B3/370K_c_60/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/370K_c_60/b_p2.json",
+      "sha256": "99f5fb71db7b338ae1c230853fe0f43d9788cc3a4eca18e5d3fe1b0c4ded453a",
+      "bytes": 9221,
+      "source_mtime": "2026-12-12T14:35:00+00:00"
+    },
+    {
+      "path": "B3/370K_c_80/b_p2.json",
+      "source": "/home/eudes/c6-c16-store/runs/abc/B3/370K_c_80/b_p2.json",
+      "sha256": "e2b644636760a92f57b784a78d19a76e40847ff4d5b904f5e1cb560b17bf0d20",
+      "bytes": 9284,
+      "source_mtime": "2026-12-12T14:35:25+00:00"
+    },
+    {
+      "path": "report_b3.txt",
+      "source": "/home/eudes/c6-c16-store/runs/abc/report_b3.txt",
+      "sha256": "6aff6632cae59118ce332481b2e7f4f8165d42e667304fd2cd313c79c17ae8ad",
+      "bytes": 24494,
+      "source_mtime": "2026-12-12T14:48:14+00:00"
+    }
+  ]
+}

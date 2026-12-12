@@ -72,4 +72,4 @@ Printed values transcribed into `src/abc/b4_jc_printed.csv` before the run.
   `python src/abc/report_b3.py runs/abc/B3 results/abc-b/B src/abc/b4_jc_printed.csv`.
 
 ## Results
-- Registered in `results/abc-b3/` (to be filled after the run).
+- Registered in `results/abc-b3/` (2026-12-12); readings in `docs/claims.md` B-3, B-4.
