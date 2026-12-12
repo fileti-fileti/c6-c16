@@ -1,0 +1,43 @@
+# Values printed in data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.docx (sha256 d1c5306f00ab149a...),
+# accepted text, element 74 (pairs per frame, section 4.1) and element 101 (section 4.4); transcribed
+# 2026-12-12 before the B-3 run (docs/md-b3.md). rule: round = decimals rule; about = significant digits;
+# bin_centre = centre of the bin of the global maximum of P2(r).
+id,T,x_C16,quantity,printed,rule
+S_298_1.0,298K,1.0,S,0.1078,round
+sS_298_1.0,298K,1.0,sigma_S,0.0034,round
+S_298_0.8,298K,0.8,S,0.1015,round
+sS_298_0.8,298K,0.8,sigma_S,0.0052,round
+S_298_0.6,298K,0.6,S,0.0917,round
+sS_298_0.6,298K,0.6,sigma_S,0.0019,round
+S_298_0.4,298K,0.4,S,0.0820,round
+sS_298_0.4,298K,0.4,sigma_S,0.0031,round
+S_298_0.2,298K,0.2,S,0.0760,round
+sS_298_0.2,298K,0.2,sigma_S,0.0031,round
+S_370_1.0,370K,1.0,S,0.0706,round
+sS_370_1.0,370K,1.0,sigma_S,0.0006,round
+S_370_0.8,370K,0.8,S,0.0682,round
+sS_370_0.8,370K,0.8,sigma_S,0.0009,round
+S_370_0.6,370K,0.6,S,0.0647,round
+sS_370_0.6,370K,0.6,sigma_S,0.0009,round
+S_370_0.4,370K,0.4,S,0.0617,round
+sS_370_0.4,370K,0.4,sigma_S,0.0004,round
+S_370_0.2,370K,0.2,S,0.0593,round
+sS_370_0.2,370K,0.2,sigma_S,0.0016,round
+dS_298,298K,0.2,dS_0.2_minus_1.0,-0.032,round
+dS_370,370K,0.2,dS_0.2_minus_1.0,-0.011,round
+P2max_298_1.0,298K,1.0,P2max,0.273,round
+sP2max_298_1.0,298K,1.0,sigma_P2max,0.010,round
+rP2max_298_1.0,298K,1.0,r_P2max_nm,0.525,bin_centre
+P2max_298_0.2,298K,0.2,P2max,0.199,round
+sP2max_298_0.2,298K,0.2,sigma_P2max,0.010,round
+rP2max_298_0.2,298K,0.2,r_P2max_nm,0.525,bin_centre
+P2max_370_1.0,370K,1.0,P2max,0.175,round
+sP2max_370_1.0,370K,1.0,sigma_P2max,0.002,round
+rP2max_370_1.0,370K,1.0,r_P2max_nm,0.575,bin_centre
+P2max_370_0.2,370K,0.2,P2max,0.148,round
+sP2max_370_0.2,370K,0.2,sigma_P2max,0.007,round
+rP2max_370_0.2,370K,0.2,r_P2max_nm,0.575,bin_centre
+pairs_298_1.0,298K,1.0,pairs_per_frame_r_lt_1nm,1600,about
+pairs_298_0.2,298K,0.2,pairs_per_frame_r_lt_1nm,200,about
+pairs_370_1.0,370K,1.0,pairs_per_frame_r_lt_1nm,1500,about
+pairs_370_0.2,370K,0.2,pairs_per_frame_r_lt_1nm,180,about
