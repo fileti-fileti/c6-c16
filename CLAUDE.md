@@ -134,35 +134,34 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-10 — neumann
+- Updated: 2026-12-12 — neumann
 - State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; H^E/V^E
-  (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets), stated as
-  limits. RDF (`results/legacy-rdf`, `rdf`, `rdf3`, `rdf-figs1`): RDF-1/RDF-2 final
-  (undetermined/inconclusive, peak check too strict); RDF-3 provisional (Table S9 complete,
-  ordering resolved 8 of 8; rule fixed after the RDF-1 output). v25 built from v22, not
-  reviewed nor sent: `data/manuscript/manuscript_v25_draft.docx` (lean §4, tracked) and
-  `manuscript_v25_SI.docx` (MD SI: Tables S3–S9, Figure S1, Eq. S1–S10, 13 references
-  checked on Crossref); builders and verifiers in `data/drafts/v25_build/`. Figure 2 redrawn
-  from HV-1 (`results/fig2`), not in the draft. Package (`results/share-2026-12-10`) on the
-  laptop, not sent; text and package promised for 2026-12-11. D2 open.
+  (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets). RDF:
+  RDF-1/RDF-2 final (undetermined/inconclusive), RDF-3 provisional (Table S9). v25 draft
+  and SI built (`data/manuscript/manuscript_v25_{draft,SI}.docx`), not reviewed nor sent.
+  João's update (v22 + his PC-SAFT and §4 edits, PDF only,
+  `data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.pdf`) compared with v25
+  (journal 2026-12-12): his Table 4 and Figure 2 MD values = HV-1; S/P₂ in the mixtures
+  are his team's numbers, not verified by us; JC3 (H^E at x = 0.4) explained by the
+  legacy files. v26 not built. D2 open.
 - Now:
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
-- Later: none.
+- Later:
+  - v26 on João's docx (our §4 = v25 text + the answered proposals, tracked) and v26 SI.
 - Waiting on owner:
-  - Review `manuscript_v25_draft.docx` and `manuscript_v25_SI.docx` in Word (not rendered
-    on neumann); keep or drop comment 901 (PACKMOL) in the main text.
-  - Who holds the SI file with Tables S1–S2 (literature H^E, dH^E/dT)? The MD SI merges into it.
-  - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it (v25 SI replaces it).
-  - Ok to put the new Figure 2 into the draft (caption without PC-SAFT, δ_P stated; §4.2
-    drops "and PC-SAFT predictions"; comment 900).
+  - João's docx of his update and his SI file (Tables S1–S5, Figure S1); needed for v26.
+  - Answer the proposals of 2026-12-12 (journal): verify S/P₂ in the mixtures (rule first,
+    B-3); his Table 4 in the text, SI Table S6 dropped; redraw Figure 3; future-work
+    paragraph; SI numbering by citation order; his Figure 2 in place of ours.
+  - Send the JC3 reply (drafted in chat 2026-12-12) to João.
+  - Confirm what was sent to João and when (status said the package was not sent).
+  - Keep or drop comment 901 (PACKMOL) in the main text.
+  - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it.
   - Settle D2; comments C11, C14.
-  - Ask Edgar which PC-SAFT curve v22 Figure 2 shows (it matches g^E vs x₁, not h^E).
-  - Send the text and the package (Drive link) with the message to the coauthor.
   - Decide: replicate runs with a common barostat to resolve the 298 K offsets (new MD,
     job); until then HV-2/HV-3 stay provisional.
-  - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P, as the drafts
-    state it.
+  - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-10, end-of-session commit on top of `e17a7c0`
+- Last sync — neumann: 2026-12-12, end-of-session commit on top of `b788a38`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

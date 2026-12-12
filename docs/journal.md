@@ -15,6 +15,64 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-12 — neumann — João's PC-SAFT update vs v25; the x = 0.4 H^E point explained
+- Goal: compare João's new version (v22 with his tracked PC-SAFT and §4 edits, PDF) with
+  v25, propose how to resolve divergences, answer his comment JC3 (H^E at x_C16 = 0.4
+  differs from his), build v26 (+ SI) if the changes were simple.
+- Done: no job, no commit before this one. PDF copied to
+  `data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.pdf` (sha256 05fe534bbeb44424…).
+  Accepted text of v22, v24, v25 and v25 SI dumped with the v23_build helpers (scratchpad,
+  not kept). Read-only look at `~/aveiro/murilo/298K/excess_properties*.csv` and
+  `~/aveiro/murilo/MD_excess_properties.csv`. Ledger: 0 rows added, 42 ended jobs outside
+  the project skipped. v26 not built; the Now task (references.bib) not started.
+- Results:
+  - João's version is v22 + his tracked changes; he had not seen v25. His §4 = v22 MD text
+    plus barostat/τ_T/NVT/δ_P details, Table 4 (H^E, V^E ± σ, δ_P) in the main text, a new
+    Figure 2 (MD from HV-1; PC-SAFT k_ij = 0 at 298, 313, 349, 370 K; bars σ and
+    m = 2σ + δ_P) and S/P₂ in the mixtures computed by his team with our `b_p2.py`
+    (journal 2026-12-10: "P2 in the mixtures left to the coauthors' team").
+  - Every number of his §4 that comes from this project matches: Table 4 (16 values, 8 δ_P)
+    = HV-1 rounded; A (d ranges, 2σ_c < 0.018, u₁ − u₈); B pure C16 (S; P₂ maximum
+    0.273358 ± 0.009553 in the 0.50–0.55 nm bin and 0.175155 ± 0.002388 in 0.55–0.60 nm,
+    `results/abc-figs/figs/table_b.csv`; 1641.6 and 1489.2 pairs per frame with r ≤ 1.0 nm
+    from its n_pairs / 951); C (f_trans). The mixture S values are not ours; checked only
+    for internal consistency (monotonic in x; his 2σ_c statements and the changes −0.032 and
+    −0.011 recomputed from his printed values).
+  - JC3: `298K/excess_properties_final.csv` (2026-05-18, gmx Enthalpy) gives H^E 0.2812 at
+    x = 0.4 (0.1015 at 0.2, 1.8211 at 0.6, 0.0270 at 0.8), close to HV-1; the v22 values
+    (0.0303, 0.0889, 0.1116, 0.0808) are `MD_excess_properties.csv` (2026-07-18), the
+    inter-energy estimate (`data/manuscript/md_context_chat.md` §5); a third set is in
+    `excess_properties_inter.csv` (0.0172, 0.1083, 0.0223, 0.0008). Legacy files, not
+    registered; not claims. Remaining question (why 0.4 ≫ 0.6) = HV-2 barostat offsets.
+  - Errors listed in his §4: kinetic-energy argument ("same number of degrees of freedom
+    per molecule"); V^E at 370 K "about five times more negative" (ratio 3.1–5.1 from HV-1);
+    "resolved to about ±0.1 kJ mol⁻¹" and "maximum … at x_C16 = 0.4" (no claim); "crossover
+    temperature is shifted" (two temperatures); RDF reference "centre of mass" (also in the
+    Figure 3 image title, v25 included); 298 vs 370 K peak comparison (windows differ);
+    "three distinct levels" listing two; "first coordination shell" for the 1 nm cut-off;
+    meta sentence "proposed in an earlier version"; Discussion and Conclusions ("not
+    measured", "remains to be demonstrated") contradict his abstract, introduction and
+    §4.4; "form" for "from" (introduction); §5.3 MD V^E "−2.0 to −2.5" (HV-1: −1.36 to
+    −2.49). SI clash: he cites Tables S4 (PC-SAFT parameters), S5 (472 K) and Figure S1
+    (P₂ in the mixtures); v25 SI uses Tables S3–S9 and Figure S1 (RDF).
+  - His PC-SAFT curve at 298 K is positive (maximum about +0.10 kJ mol⁻¹), so h^E: the
+    v22 g^E question to Edgar is moot if his Figure 2 is used.
+- Decisions: none from the owner. Proposed (chat labels D1–D6, unrelated to the open D2):
+  (1) verify S/P₂ in the mixtures with `src/abc/b_p2.py` on the 8 mixtures, rule first,
+  claim B-3 pending; (2) keep his Table 4, drop SI Table S6; (3) answer JC3 with the
+  drafted reply, no new analysis; (4) redraw Figure 3 from `results/legacy-rdf` (no
+  "COM", r in nm); (5) keep the two future-work items, drop the meta sentence; (6) number
+  the SI by order of citation once his SI file is in hand. §4 base for v26 = v25 text.
+- Problems:
+  - Only a PDF of his version: v26 cannot be built on his docx; no PDF tool on neumann
+    (no pdftotext, pypdf, fitz), so the comparison used the PDF text as read by the agent.
+  - Status said the package was not sent; his message says he used "a informação que me
+    enviou": what was sent, and when, is unrecorded.
+  - v25 Figure 2 is still the v22 image with the old MD values; v25 Figure 3 image title
+    reads "COM(hexane)".
+- Next: owner sends his docx (and SI) and answers (1)–(6); then v26 on his docx with our
+  §4 as tracked revisions, v26 SI, the JC3 reply; references.bib.
+
 ## 2026-12-10 — neumann — RDF Table S9 (RDF-1/2 closed, RDF-3); v25 draft and separate MD SI
 - Goal: the RDF first-peak table under the fixed rule (claims RDF-1, RDF-2), Figure S1, then
   `manuscript_v25_SI.docx` and `manuscript_v25_draft.docx` (Now tasks).

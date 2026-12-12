@@ -29,6 +29,11 @@ One line per term.
 - **H^E, V^E**: excess molar enthalpy and volume of mixing.
 - **HV**: the recomputation of H^E and V^E from the production energy files,
   `docs/md-hv.md`, claims HV-1 to HV-3.
+- **Inter-energy H^E (legacy)**: the MD H^E printed in v22, ΔU of the non-bonded group
+  energies from reruns with PV neglected (`~/aveiro/murilo/MD_excess_properties.csv`); not
+  the same quantity as h in HV (journal 2026-12-12).
+- **JC update**: João's version of v22 with his tracked PC-SAFT and §4 edits, received
+  2026-12-12 as PDF only (`data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.pdf`).
 - **L-OPLS-AA**: OPLS-AA reparameterized for long hydrocarbons (Siu, Pluhackova, Böckmann
   2012); the force field of every trajectory here.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
