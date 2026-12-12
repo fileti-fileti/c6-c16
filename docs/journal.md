@@ -15,6 +15,55 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-12 — neumann — João's docx; v26 decisions; B-3/B-4 rule fixed (not run)
+- Goal: build v26 on João's docx (owner: "Agora trabalhe na versão v26. E me pergunte se
+  houver ainda alguma dúvida ou decisão").
+- Done: the owner copied his docx from the laptop (scp, command given by the agent) to
+  `data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.docx` (sha256
+  d1c5306f00ab149a…). Accepted and marked text of it, v22, v25 and v25 SI dumped with the
+  v23_build helpers (scratchpad, not kept) and compared. `ce5a26a`: pending claims B-3/B-4,
+  `docs/md-b3.md` (rule), `src/abc/{b4_jc_printed.csv,run_b3.sh,report_b3.py,test_b3.py}`;
+  pushed. Tests: `src/abc` 22 OK (env `analysis`). Transcription check: all 38 CSV values
+  occur in elements 74 and 101 of his accepted text. No job; B-3 not run (owner: next
+  session). Ledger: 0 rows added, 42 ended jobs outside the project skipped. v26 not built.
+- Results:
+  - His docx carries no revision of his: the §4 edits are accepted text, matching the PDF
+    read earlier today (every error listed in the previous entry is present). 23 pending
+    revisions authored "Claude", dated 2026-12-11 (1 at 15:00, 22 at 17:00), are his
+    Claude's: Figure 2 image (element 78, anchor of his comment C13), the future-work
+    paragraph with the meta sentence (104), §5.2–5.4 text and Figures 5–6 captions
+    (116–129). Comments: C6 (temperatures in K, not °C), C10 (simplify §4.1), C13 (JC3).
+    v25 comments 900/901 are not in his file (he worked on v22).
+  - SI citations in his text: Tables S1, S2, S4, S5, Figure S1 (P₂ in the mixtures). v25 SI
+    Table S6 has the content of his Table 4.
+  - `src/abc/b_p2.py` selects the C16 residues only, so in the mixtures it averages C16–C16
+    pairs as his text says; about 25 s per pure-C16 system (`logs/run_bc.log`).
+- Decisions (owner, 2026-12-12, chat dialog):
+  - S/P₂ in the mixtures: verify before v26 states them (B-3/B-4, rule first). On the
+    claims diff: "aplica o diff, commita e pusha. deixa pra rodar na próxima sessão".
+  - SI numbering: ours after his (his S1–S5 and Figure S1 untouched; MD tables from S6,
+    MD RDF figure as S2); the v26 SI MD is built with it now.
+  - §4 lean on the v25 text: barostat, τ and method details to the SI (answers C10); meta
+    sentence dropped, both future-work items kept; the §4 errors of his text corrected.
+  - Author of our v26 revisions: "Claude (MD, Eudes)".
+  - Table 4 and Figure 2: left as in his file, with a comment that text vs SI is open
+    (proposal "Table 4 e Figura 2 dele" not ticked).
+  - Figure 3: image kept, with a comment that its internal title reads "COM" (redraw not
+    ticked).
+  - Outside §4: comments only, no tracked edits (Discussion and Conclusions "not
+    measured" / "remains to be demonstrated", §5.3 MD V^E "−2.0 to −2.5", "form").
+  - JC3: reply as a comment in the C13 thread of v26; the agent redrafts it from this
+    journal and shows it first.
+- Problems:
+  - The JC3 reply drafted in the previous chat was never recorded; it has to be redrafted.
+  - With Table 4 left in the text, the v26 SI MD would repeat it as a table of H^E/V^E;
+    whether to keep that SI table is not decided.
+  - Unticked proposals were read as "leave as is + comment" only after a second question;
+    the answers above are the owner's, not the agent's reading.
+- Next: run B-3 (`setsid nohup src/abc/run_b3.sh ~/aveiro/murilo >
+  logs/run_b3_<stamp>.log 2>&1 < /dev/null &`), report, register `abc-b3`, apply the rule
+  to B-3/B-4; JC3 reply draft; then v26 main on his docx and v26 SI MD; references.bib.
+
 ## 2026-12-12 — neumann — João's PC-SAFT update vs v25; the x = 0.4 H^E point explained
 - Goal: compare João's new version (v22 with his tracked PC-SAFT and §4 edits, PDF) with
   v25, propose how to resolve divergences, answer his comment JC3 (H^E at x_C16 = 0.4

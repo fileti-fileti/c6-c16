@@ -32,13 +32,17 @@ One line per term.
 - **Inter-energy H^E (legacy)**: the MD H^E printed in v22, ΔU of the non-bonded group
   energies from reruns with PV neglected (`~/aveiro/murilo/MD_excess_properties.csv`); not
   the same quantity as h in HV (journal 2026-12-12).
-- **JC update**: João's version of v22 with his tracked PC-SAFT and §4 edits, received
-  2026-12-12 as PDF only (`data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.pdf`).
+- **JC update**: João's version of v22 with his PC-SAFT and §4 edits, received 2026-12-12 as
+  PDF and then docx (`data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.{pdf,docx}`);
+  his §4 edits are accepted text; its pending revisions authored "Claude" (2026-12-11) are
+  his Claude's, not this project's (journal 2026-12-12, v26 decisions).
 - **L-OPLS-AA**: OPLS-AA reparameterized for long hydrocarbons (Siu, Pluhackova, Böckmann
   2012); the force field of every trajectory here.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
 - **MD SI numbering (v25)**: Tables S3–S9, Figure S1, Eq. S1–S10, after the coauthors' Tables
   S1–S2 cited in the main text; MD SI headings carry no S number (owner, 2026-12-10).
+- **MD SI numbering (v26)**: MD tables numbered after João's Tables S1–S5 (from S6), the MD RDF
+  figure as Figure S2; his numbers untouched (owner, 2026-12-12).
 - **Mixed precision**: GROMACS build that computes and accumulates in single precision;
   its energy-group sums failed A's 1e-5 test (journal 2026-12-08).
 - **Ordering gap (RDF)**: min(g_peak C1, C2) − max(g_peak C4, C6, C8) in one system;
@@ -49,6 +53,8 @@ One line per term.
   comparisons, added to 2σ_c (`docs/md-abc.md`, A, amendment 2).
 - **Pressure margin δ_P**: in HV-2 and HV-3 at 370 K, x_C6 times the first-order shift of
   pure C6 from 6 to 1 bar (κ_T, α_P from its NPT fluctuations), added to 2σ (`docs/md-hv.md`).
+- **Printed-value agreement (B-4)**: a printed number agrees if the recomputed value rounded
+  half up to its decimals equals it; "about N" by the significant digits of N (`docs/md-b3.md`).
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.

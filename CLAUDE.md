@@ -138,22 +138,20 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; H^E/V^E
   (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets). RDF:
   RDF-1/RDF-2 final (undetermined/inconclusive), RDF-3 provisional (Table S9). v25 draft
-  and SI built (`data/manuscript/manuscript_v25_{draft,SI}.docx`), not reviewed nor sent.
-  João's update (v22 + his PC-SAFT and §4 edits, PDF only,
-  `data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.pdf`) compared with v25
-  (journal 2026-12-12): his Table 4 and Figure 2 MD values = HV-1; S/P₂ in the mixtures
-  are his team's numbers, not verified by us; JC3 (H^E at x = 0.4) explained by the
-  legacy files. v26 not built. D2 open.
+  and SI built, not reviewed nor sent. João's update in hand as PDF and docx
+  (`data/manuscript/manuscript_v22_tracked_PCSAFT_update_JC.{pdf,docx}`): his §4 edits are
+  accepted text; his Table 4 and Figure 2 MD values = HV-1; S/P₂ in the mixtures are his
+  team's numbers, to be checked by B-3/B-4 (pending, rule fixed, `ce5a26a`, not run). v26
+  decisions taken (journal 2026-12-12); v26 not built. D2 open.
 - Now:
-  - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
+  - Run B-3/B-4 (`src/abc/run_b3.sh`, interactive), register `results/abc-b3`, apply the rule.
+  - Redraft the JC3 reply (C13 thread of v26) and show it to the owner.
+  - Build v26 on João's docx and the v26 SI MD per the decisions of 2026-12-12 (journal).
 - Later:
-  - v26 on João's docx (our §4 = v25 text + the answered proposals, tracked) and v26 SI.
+  - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
 - Waiting on owner:
-  - João's docx of his update and his SI file (Tables S1–S5, Figure S1); needed for v26.
-  - Answer the proposals of 2026-12-12 (journal): verify S/P₂ in the mixtures (rule first,
-    B-3); his Table 4 in the text, SI Table S6 dropped; redraw Figure 3; future-work
-    paragraph; SI numbering by citation order; his Figure 2 in place of ours.
-  - Send the JC3 reply (drafted in chat 2026-12-12) to João.
+  - João's SI file (Tables S1–S5, Figure S1); needed to merge the v26 SI.
+  - Keep or drop the H^E/V^E table in the v26 SI MD while Table 4 stays in the text.
   - Confirm what was sent to João and when (status said the package was not sent).
   - Keep or drop comment 901 (PACKMOL) in the main text.
   - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it.
@@ -162,6 +160,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     job); until then HV-2/HV-3 stay provisional.
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-12, end-of-session commit on top of `b788a38`
+- Last sync — neumann: 2026-12-12, end-of-session commit on top of `ce5a26a`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->
