@@ -142,7 +142,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   RDF-1/RDF-2 final (undetermined/inconclusive), RDF-3 provisional. v26 main and SI MD built
   on João's docx (`data/manuscript/manuscript_v26_{draft,SI_MD}.docx`, builders in
   `data/drafts/v26_build/`, all checks OK), JC3 reply inside (thread C13); not reviewed nor
-  sent. D2 open.
+  sent. Cover e-mail to João drafted (pt-BR, `data/drafts/v26_build/email_joao_v26.md`),
+  not sent. D2 open.
 - Now:
   - Apply the owner's review of v26 (main and SI MD) and rebuild with `data/drafts/v26_build/`.
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
@@ -151,7 +152,8 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Waiting on owner:
   - Review both v26 docx in Word (incl. the deletion nested in his assistant's insertion,
     element 104); confirm the agent's defaults: SI MD without the H^E/V^E table, comment 901
-    only in the SI (switches in `data/drafts/v26_build/build_v26_spec.py`).
+    only in the SI (switches in `data/drafts/v26_build/build_v26_spec.py`); then send v26
+    with the e-mail draft (adjust it if the review changes v26).
   - João's SI file (Tables S1–S5, Figure S1); needed to merge the v26 SI MD.
   - Confirm what was sent to João and when (status said the package was not sent).
   - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it.
@@ -160,6 +162,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     job); until then HV-2/HV-3 stay provisional.
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-12, end-of-session commit on top of `0088ae7`
+- Last sync — neumann: 2026-12-12, end-of-session commit on top of `7300b8e`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

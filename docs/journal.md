@@ -14,6 +14,33 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+## 2026-12-12 — neumann — v26 copy to the laptop; cover e-mail to João drafted
+- Goal: the owner asked for a download link for v26, how v26 was built, and the message to
+  send João with it.
+- Done:
+  - `/start-session`: clone in sync with `origin/main` at `7300b8e`, no pull; 12 results
+    checksums OK; no project job in the queue.
+  - No web link (ADR-0101): `scp 'eudes@172.20.22.62:c6-c16/data/manuscript/manuscript_v26_*.docx' .`
+    and the full sha256 of both docx given to the owner (they match the previous entry).
+  - Cover e-mail to João drafted and saved (agent-created, not in git):
+    `data/drafts/v26_build/email_joao_v26.md`. No commit before this one; no job.
+  - Ledger: 0 rows added, 42 ended jobs outside the project skipped.
+- Results: how v26 was built, as told to the owner (from `build_v26_spec.py`,
+  `build_v26_draft.py`): base = João's docx; only §4 rewritten, from the v25 text, keeping
+  his Table 4, Figure 2, Tancrède–Patterson and S/P₂ paragraphs; tracked revisions by
+  "Claude (MD, Eudes)"; outside §4 comments only; his assistant's 23 pending revisions left
+  as they were except the nested deletion in element 104; SI MD separate, numbered after his.
+- Decisions: owner on the e-mail: "escreva em português brasileiro e seja ainda mais
+  sucinto" (applied to this e-mail).
+- Problems:
+  - The first e-mail draft used "tu" forms (not Brazilian Portuguese); rewritten with "você".
+  - Idle-node hook (n12 224/448 CPUs free): no job in Now/Later; the only job candidates
+    (replicates with a common barostat; pure C6 at 370 K and 1 bar) are owner decisions and
+    new MD; agent recommended not filling n12; owner did not answer.
+  - The e-mail describes v26 as built; the owner has not reviewed it yet.
+- Next: owner reviews both v26 docx and the two defaults; adjust the e-mail if v26 changes;
+  send; João's SI file to merge; references.bib (diff first).
+
 
 ## 2026-12-12 — neumann — B-3/B-4 run and read; JC3 reply; v26 main and SI MD built
 - Goal: the three Now tasks: run B-3/B-4 and apply the rule; redraft the JC3 reply; build v26
