@@ -89,7 +89,26 @@ already computed from the production `ener.edr`), so new runs are needed.
    `manifest.json` with the commit.
 
 ## Benchmark (exempt; filled before the 18 jobs are submitted)
-- Pending.
+- Job 4626 (`runs/hv_rep/bench`, commit `025a283`), n12, 64 cores: production mdp on the
+  equilibrated c_100 box of job 3265 (22100 atoms; the replica boxes have 19780–22100),
+  30000 steps, `-resethway`, one run per layout. `grompp_checks.txt`: 36 OK, 0 FAILED.
+- ns/day (`bench_summary.txt`; ranks × OpenMP threads, cores per rank in brackets):
+  - 56 cores: 1×56 106.042; 4×14 84.160; 8×7 121.349; 8×14 [7] 117.459; 14×4 `-npme -1`
+    FAILED (large prime factor 7, journal 2026-12-13); 14×4 `-npme 2` 102.134; 28×2
+    `-npme -1` 132.333 (mdrun chose 4 PME ranks, DD grid 4×6×1).
+  - 64 cores: 1×64 112.954; 4×16 76.602; 8×8 70.261; 8×16 [8] 85.559; 16×4 `-npme -1`
+    90.446; 16×4 `-npme 4` 112.494; 32×2 `-npme -1` 132.473; 32×2 `-npme 5` 150.369.
+- Chosen (owner's ok, 2026-12-13): 28 ranks × 2 OpenMP threads, 2 cores per rank (56
+  cores), `-npme 4` (mdrun's choice above, fixed so that all 18 runs use the same one):
+  `jobs runs/hv_rep --ranks 28 --cores-per-rank 2 --omp 2 --npme 4 --time 10:00:00`.
+  Same ns/day per core as 32×2 `-npme 5` (2.36 vs 2.35); 56-core jobs fit 4 on n12
+  (224 cores), 64-core jobs fit 3.
+- Time limit 10:00:00 per job. Estimate, not a measurement: 30 ns at 132.333 ns/day is
+  ~5.4 h of mdrun; the margin covers 4 concurrent runs and the EM of the Packmol boxes. A job
+  that hits the limit is resubmitted by hand; `run_one.sh` continues from the checkpoint.
+- Check (headnode, Open MPI 5.0.3 of the module, 2026-12-13): `mpirun --host localhost:4
+  -np 4 --map-by slot:PE=2 --bind-to core` runs, so PE does not consume slots: the job's
+  `--ntasks=28 --cpus-per-task=4` covers 28 ranks × 2 cores.
 
 ## Results
 - Pending. Jobs, cost (`scripts/cost_ledger.py`) and the registered result go here.
