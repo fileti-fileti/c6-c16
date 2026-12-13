@@ -15,6 +15,51 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-13 — neumann — Replica boxes packed and checked; benchmark job 4626 submitted
+- Goal: finish the replica setup (Packmol, `check`), submit the benchmark, then the 18 runs.
+- Done:
+  - `/start-session`: clone in sync with `origin/main` at `025a283`, no pull; 12 results
+    checksums OK; no project job in the queue; n12 224/448 CPUs free (job 4625, outside the
+    project, holds the other 224).
+  - Packmol of the 18 boxes ended 09:38:13 (started 09:26:53): 18/18 `start.gro`, every
+    `pack.log` with "Success!". It was "running" in the status block only because the
+    end-of-session commit `025a283` (09:32) came minutes after the launch.
+  - `setup_hv_rep.py check ~/aveiro/murilo runs/hv_rep`: 18 run dirs, 0 failure(s).
+  - `runs/hv_rep/bench` regenerated at `025a283`: `submit` refuses a job script whose commit
+    is not HEAD, and it had been generated at `19c1121`. `git diff 19c1121 025a283 -- src/
+    configs/` empty; `diff -r` old vs new: only the commit line of `bench.sh` and
+    `manifest.json`. Old dir kept as `runs/hv_rep/.bench_19c1121`.
+  - Job 4626 (`hvr-bench`, `EPYC_9734`, n12, 64 cores / 128 CPUs, limit 1:30:00) submitted
+    with the owner's ok by `setup_hv_rep.py submit runs/hv_rep --bench`; started 09:39:39;
+    job ID and `submit_commit` in `runs/hv_rep/bench/manifest.json`. Running at this entry.
+  - Ledger: 0 rows added, 43 ended jobs outside the project skipped.
+- Results (benchmark, exempt; partial, job 4626 still running):
+  - `grompp_checks.txt`: 36 OK, 0 FAILED (`em` and `npt_eq` of the 18 run dirs, `-maxwarn 0`).
+  - `bench_summary.txt` so far, ns/day, c_100 box of job 3265, 30000 steps: 1×56 106.042;
+    4×14 84.160; 8×7 121.349; 14×4 `-npme -1` FAILED; 14×4 `-npme 2` 102.134.
+  - Estimate, not a measurement: at 121.349 ns/day a replica (30 ns) takes ~5.9 h of mdrun;
+    2 at a time on the 112 free cores → 9 rounds, ~2.2 days, if n12 stays as it is.
+- Decisions:
+  - Owner: keep the new Packmol boxes, not the production final frames. Agent's reasons
+    (chat): replicas started from the production boxes inherit their C16 structure (slow
+    relaxation is a candidate cause of the HV-2 offsets), so HV-5 would tend to agree by
+    construction and the spread between the 3 runs would be underestimated; Packmol costs
+    ~11 min on the headnode, the real cost is the 10 ns NPT equilibration (1/3 of each run).
+    `docs/md-hv-rep.md` unchanged.
+  - Owner: v27 (Table 4 to the SI) waits for the replica results.
+- Problems:
+  - Job 4626, layout 14×4 `-npme -1`: GROMACS "Fatal error: The number of ranks selected
+    for particle-particle work (14) contains a large prime factor 7 ... set the decomposition
+    (option -dd) manually." Root cause: the layout list of the benchmark (mdrun chose no PME
+    ranks, 14 PP ranks). The next layouts ran.
+  - In chat the agent said 56-core runs would likely be slower than production (86–90
+    ns/day) and gave ≥ ~3 days for the 18 runs; the partial benchmark contradicts it
+    (8×7: 121.349 ns/day); corrected above.
+- Next: when job 4626 ends, read `runs/hv_rep/bench/bench_summary.txt`, propose the layout
+  (2 runs at a time on 112 cores) and the time limit → `docs/md-hv-rep.md` (diff, commit) →
+  `jobs` → `check` → submit the 18 (owner's ok). Owner: ok on the HV-4/HV-5 rule before any
+  replica output is analysed.
+
 ## 2026-12-13 — neumann — João on v26: 298 K H^E; 18 replica runs prepared, not submitted
 - Goal: answer João's reply to v26 (Table 4 to the SI; what to do with the 298 K H^E points);
   after the owner chose option C, prepare and submit 18 replica runs at 298 K on n12.

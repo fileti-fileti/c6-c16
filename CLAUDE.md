@@ -141,16 +141,19 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   provisional. v26 sent to João by the owner (date unknown); João: Table 4 to the SI; asks
   what to do with the 298 K H^E points. Owner chose new runs (option C): 18 replica runs at
   298 K, one protocol (`docs/md-hv-rep.md`, `src/hv_rep/`, `19c1121`); 18 run dirs in
-  `runs/hv_rep/`, Packmol running detached (log `logs/hv_rep_pack_20261213_092653.log`),
-  benchmark dir ready; no job submitted. D2 open.
+  `runs/hv_rep/` packed and checked (0 failures); benchmark job 4626 on n12 running
+  (partial: 8×7 on 56 cores 121.349 ns/day); the 18 not submitted. v27 waits for the
+  replica results (owner). D2 open.
 - Now:
-  - Replicas: `setup_hv_rep.py check` → submit benchmark → layout into `docs/md-hv-rep.md`
-    (commit) → `jobs` → `check` → submit the 18 on n12 (owner approved 2026-12-13).
-  - v27: Table 4 to the SI (Table S6, switch `KEEP_SI_HV`), main-text pointers to Fig. 2/S6.
+  - Replicas: job 4626 ends → `bench_summary.txt` → layout into `docs/md-hv-rep.md` (diff,
+    commit) → `jobs` → `check` → submit the 18 on n12 (owner's ok on the layout).
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
 - Later:
   - When the 18 runs end: HV-4/HV-5 analysis by the fixed rule, register `results/hv-rep`.
+  - v27 after the replica results: Table 4 to the SI (Table S6, switch `KEEP_SI_HV`),
+    main-text pointers to Fig. 2/S6.
   - Merge the v26 SI MD into João's SI file once received (check its Eq. S numbers).
+  - Remove `runs/hv_rep/.bench_19c1121` (superseded benchmark dir) after job 4626 is read.
 - Waiting on owner:
   - Ok on the HV-4/HV-5 reading rule of `docs/md-hv-rep.md` (2σ with 3 runs per system),
     before any replica output is analysed; then the pending claims (diff first).
@@ -161,6 +164,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Settle D2; comments C11, C14 of v22 (absent from João's docx: closed?).
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-13, end-of-session commit on top of `19c1121`
+- Last sync — neumann: 2026-12-13, end-of-session commit on top of `025a283`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->
