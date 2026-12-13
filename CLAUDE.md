@@ -134,34 +134,33 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-12 — neumann
+- Updated: 2026-12-13 — neumann
 - State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; B-3
-  final (370 K yes, 298 K inconclusive at x_C16 = 0.8, larger at 298 K yes) and B-4 final
-  negative (only S(298 K, 0.8): 0.1015 printed, 0.101561 recomputed) (`results/abc-b3`).
-  H^E/V^E (`results/hv`): HV-1 final, HV-2/HV-3 provisional (298 K run-to-run offsets). RDF:
-  RDF-1/RDF-2 final (undetermined/inconclusive), RDF-3 provisional. v26 main and SI MD built
-  on João's docx (`data/manuscript/manuscript_v26_{draft,SI_MD}.docx`, builders in
-  `data/drafts/v26_build/`, all checks OK), JC3 reply inside (thread C13); not reviewed nor
-  sent. Cover e-mail to João drafted (pt-BR, `data/drafts/v26_build/email_joao_v26.md`),
-  not sent. D2 open.
+  final, B-4 final negative (`results/abc-b3`). H^E/V^E (`results/hv`): HV-1 final,
+  HV-2/HV-3 provisional (298 K run-to-run offsets). RDF: RDF-1/RDF-2 final, RDF-3
+  provisional. v26 sent to João by the owner (date unknown); João: Table 4 to the SI; asks
+  what to do with the 298 K H^E points. Owner chose new runs (option C): 18 replica runs at
+  298 K, one protocol (`docs/md-hv-rep.md`, `src/hv_rep/`, `19c1121`); 18 run dirs in
+  `runs/hv_rep/`, Packmol running detached (log `logs/hv_rep_pack_20261213_092653.log`),
+  benchmark dir ready; no job submitted. D2 open.
 - Now:
-  - Apply the owner's review of v26 (main and SI MD) and rebuild with `data/drafts/v26_build/`.
+  - Replicas: `setup_hv_rep.py check` → submit benchmark → layout into `docs/md-hv-rep.md`
+    (commit) → `jobs` → `check` → submit the 18 on n12 (owner approved 2026-12-13).
+  - v27: Table 4 to the SI (Table S6, switch `KEEP_SI_HV`), main-text pointers to Fig. 2/S6.
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
 - Later:
+  - When the 18 runs end: HV-4/HV-5 analysis by the fixed rule, register `results/hv-rep`.
   - Merge the v26 SI MD into João's SI file once received (check its Eq. S numbers).
 - Waiting on owner:
-  - Review both v26 docx in Word (incl. the deletion nested in his assistant's insertion,
-    element 104); confirm the agent's defaults: SI MD without the H^E/V^E table, comment 901
-    only in the SI (switches in `data/drafts/v26_build/build_v26_spec.py`); then send v26
-    with the e-mail draft (adjust it if the review changes v26).
+  - Ok on the HV-4/HV-5 reading rule of `docs/md-hv-rep.md` (2σ with 3 runs per system),
+    before any replica output is analysed; then the pending claims (diff first).
+  - Reply to João (drafted in chat 2026-12-13): save to `data/drafts/` and send?
+  - Date v26 was sent, and whether with the e-mail draft as written.
   - João's SI file (Tables S1–S5, Figure S1); needed to merge the v26 SI MD.
-  - Confirm what was sent to João and when (status said the package was not sent).
   - Who built `manuscript_v24_SI_MD.docx`; agent recommends not sending it.
   - Settle D2; comments C11, C14 of v22 (absent from João's docx: closed?).
-  - Decide: replicate runs with a common barostat to resolve the 298 K offsets (new MD,
-    job); until then HV-2/HV-3 stay provisional.
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-12, end-of-session commit on top of `7300b8e`
+- Last sync — neumann: 2026-12-13, end-of-session commit on top of `19c1121`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

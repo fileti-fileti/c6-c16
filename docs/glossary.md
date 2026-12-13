@@ -62,6 +62,7 @@ One line per term.
 - **Reading rule**: method (quantity, analysis parameters, error) and, for a comparison, when
   a difference counts (yes/no/inconclusive), fixed before the output is analysed (ADR-0017).
 - **Registered result**: verbatim copy under `results/<name>/` with `PROVENANCE.json` checksums.
+- **Replica (hv_rep)**: one of three independent 298 K runs of a system, own Packmol box and seed, one protocol for all 18 (`docs/md-hv-rep.md`).
 - **Revision author "Claude (MD, Eudes)"**: author of this project's tracked changes and
   comments from v26 on (owner, 2026-12-12); "Claude" alone in v26 marks João's assistant.
 - **S-MD1 to S-MD4**: provisional labels of the MD Supporting Information sections drafted in

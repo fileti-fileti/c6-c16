@@ -14,6 +14,62 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 ```
 
 <!-- NEW ENTRIES BELOW -->
+
+## 2026-12-13 — neumann — João on v26: 298 K H^E; 18 replica runs prepared, not submitted
+- Goal: answer João's reply to v26 (Table 4 to the SI; what to do with the 298 K H^E points);
+  after the owner chose option C, prepare and submit 18 replica runs at 298 K on n12.
+- Done:
+  - `/start-session`: clone in sync with `origin/main` at `7e3a68a`, no pull; 12 results
+    checksums OK; v26 docx sha256 match the previous entry; no project job in the queue.
+  - Diagnosis for João from HV-1/HV-2, `results/hv/diag_hv.txt` and the production mdp:
+    options A (keep, sign only), B (re-analysis: changes nothing), C (new runs). Reply to
+    João drafted in chat (pt-BR); not saved, not sent.
+  - Timing facts: production jobs 3265, 3274, 3275 ran on n12 with 224 CPUs, 05:40:17 to
+    06:06:26 elapsed (sacct); 20 ns production at 86.114–90.109 ns/day (md.log, 1 MPI rank ×
+    128 OpenMP threads). 370 K jobs 3677 and 3694 on n09: 1-08:49:36 and 1-05:55:57.
+  - n12: `CR_CORE`, 2 threads per core; job 4625 (outside the project) holds CPU_IDs
+    224–447, 112 cores free; 8 jobs of another user on `EPYC_9734` held (JobHeldUser).
+  - `19c1121`: `configs/machines/neumann.yaml` (`modules.gromacs` =
+    `openmpi/5.0.3-gcc-12.2.0-q4l6toi gromacs/2024.1-epyc-avx512-parallel`, env `packmol`;
+    diff shown before the edit), `docs/md-hv-rep.md`, `src/hv_rep/` (`setup_hv_rep.py`,
+    `run_one.sh`, `mdp/{em,npt_eq,prod}.mdp`, `test_hv_rep.py`). Tests: `src/hv_rep` 8 OK
+    and repo 52 OK with `/usr/bin/python3` 3.6.8.
+  - `runs/hv_rep/`: 18 run dirs prepared at `19c1121` (seeds 29900–29905, 30000–30005,
+    30100–30105); `runs/hv_rep/bench` ready (15 layouts on 64 cores, grompp `-maxwarn 0`
+    checks of every run dir), not submitted.
+  - Packmol of the 18 boxes running detached (`setsid nohup`, xargs PID 391746, started
+    09:26:53, log `logs/hv_rep_pack_20261213_092653.log`); 4 of 18 `start.gro` written when
+    this entry was made.
+  - Ledger: 0 rows added, 43 ended jobs outside the project skipped. No job submitted.
+- Results: no run output. Packmol tests in the scratchpad, c_100 (442 C16), tolerance 2.0 Å:
+  periodic 6.3 nm box 692 s, 7.0 nm box 218 s, both "Success!"; 7.0 nm chosen.
+- Decisions:
+  - Owner, "vamos de C!": the six 298 K systems × 3 independent runs, one barostat, submit
+    on n12; protocol details left to the agent; efficient MPI × OpenMP layout (owner: usually
+    ~64 cores for small boxes).
+  - Agent, in `docs/md-hv-rep.md`: new Packmol box per run (7.0 nm); EM → NPT 10 ns
+    (discarded) → NPT 20 ns; C-rescale τ_P = 5 ps, V-rescale τ_T = 0.1 ps; physics of the
+    production mdp of job 3275 without `energygrps`, explicit `ld-seed`; layout from the
+    benchmark, including 56-core layouts (two runs per 112-core socket).
+  - Reading rule HV-4 (sign, 2σ, σ between the 3 runs) and HV-5 (HV-1 vs replicas, 2σ_d)
+    proposed; owner's ok pending; not yet in `docs/claims.md`.
+  - Table 4 to the SI (João): agent agreed in chat, owner did not object; not applied.
+- Problems:
+  - The headnode (AMD Opteron 6344) lacks AVX-512: every grompp/mdrun runs on n12, so the
+    grompp checks went into the benchmark job.
+  - Slurm 22.05.2 lists no pmix plugin and `gmx_mpi` links Open MPI 5.0.3: multi-rank runs
+    need that module's `mpirun`; not yet tested on n12 (the benchmark tests it).
+  - The production 298 K runs were not one protocol beyond the barostat: NVT 1 ns (c_60) or
+    3 ns (c_40); τ_T 0.5 ps (c_80, c_100) or 0.1 ps; `energygrps` differ; grompp
+    `-maxwarn 10`; `HDX.pdb` atom names differ from `HDX_lopls.itp` (same element order).
+    The `pack.inp` files in the data dirs do not match the production systems (c_40: 118 HEX
+    + 79 HDX in 4 nm against 398 + 266); how the production boxes were built is unknown.
+  - The owner asked to submit; the session ended before packing finished, so neither the
+    benchmark nor the 18 jobs were submitted.
+- Next: after packing, `setup_hv_rep.py check` → submit the benchmark → choose the layout
+  (record it in `docs/md-hv-rep.md`, commit) → `jobs` → `check` → submit the 18 (approved
+  2026-12-13). Owner: ok on the HV-4/HV-5 rule (then pending claims, diff first); reply to
+  João; v27 with Table 4 in the SI; references.bib.
 ## 2026-12-12 — neumann — v26 copy to the laptop; cover e-mail to João drafted
 - Goal: the owner asked for a download link for v26, how v26 was built, and the message to
   send João with it.
