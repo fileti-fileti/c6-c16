@@ -20,7 +20,10 @@ toy_job_partition: batch
 modules:
   cp2k: cp2k/2024.1-gcc-12.2.0-iy4ur5k   # production (owner); SLURM reference:
                                          # ~/prussian-blue/cubo/dataset/cubo222/submit_FM_test.sh
-  gromacs: unknown    # TODO(owner): production GROMACS module
+  gromacs: "openmpi/5.0.3-gcc-12.2.0-q4l6toi gromacs/2024.1-epyc-avx512-parallel"
+                      # n12 only (AVX-512 build; headnode lacks AVX-512). Module of the production
+                      # jobs 3260-3275 (their script-epyc); gmx_mpi links Open MPI 5.0.3, whose
+                      # mpirun is needed for >1 rank (Slurm has no pmix plugin). Verified 2026-12-13
   lammps: unknown     # TODO(owner): production LAMMPS module
 python:
   conda_sh: /home/eudes/miniforge3/etc/profile.d/conda.sh
@@ -29,3 +32,4 @@ python:
     - analysis
     - deepmd_intel    # auto-activated in interactive shells only (~/.bashrc)
     - /home/eudes/deepmd-v3
+    - packmol         # Packmol 21.2.1 binary (envs/packmol/bin/packmol), used by src/hv_rep
