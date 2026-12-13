@@ -140,23 +140,26 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   HV-2/HV-3 provisional (298 K run-to-run offsets). RDF: RDF-1/RDF-2 final, RDF-3
   provisional. v26 sent to João by the owner (date unknown); João: Table 4 to the SI; asks
   what to do with the 298 K H^E points. Owner chose new runs (option C): 18 replica runs at
-  298 K, one protocol (`docs/md-hv-rep.md`, `src/hv_rep/`, `19c1121`); 18 run dirs in
-  `runs/hv_rep/` packed and checked (0 failures); benchmark job 4626 on n12 running
-  (partial: 8×7 on 56 cores 121.349 ns/day); the 18 not submitted. v27 waits for the
-  replica results (owner). D2 open.
+  298 K, one protocol (`docs/md-hv-rep.md`, `src/hv_rep/`, `19c1121`). Layout 28×2 on 56
+  cores, npme 4, limit 10 h, from benchmark job 4626 (`063b0db`); jobs 4627–4644 submitted
+  on n12 (2026-12-13 11:15): 4627–4630 running, 14 pending; estimated end 2026-12-14
+  ~08:35–14:41 (estimate). v27 waits for the replica results (owner). D2 open.
 - Now:
-  - Replicas: job 4626 ends → `bench_summary.txt` → layout into `docs/md-hv-rep.md` (diff,
-    commit) → `jobs` → `check` → submit the 18 on n12 (owner's ok on the layout).
+  - Replicas: watch jobs 4627–4644 (`squeue`; each `run.log` ends with "all stages done");
+    resubmit by hand any job that hits 10 h (`run_one.sh` resumes from the checkpoint).
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
 - Later:
   - When the 18 runs end: HV-4/HV-5 analysis by the fixed rule, register `results/hv-rep`.
   - v27 after the replica results: Table 4 to the SI (Table S6, switch `KEEP_SI_HV`),
     main-text pointers to Fig. 2/S6.
   - Merge the v26 SI MD into João's SI file once received (check its Eq. S numbers).
-  - Remove `runs/hv_rep/.bench_19c1121` (superseded benchmark dir) after job 4626 is read.
+  - Remove `runs/hv_rep/.bench_19c1121` (superseded benchmark dir; job 4626 read).
 - Waiting on owner:
   - Ok on the HV-4/HV-5 reading rule of `docs/md-hv-rep.md` (2σ with 3 runs per system),
-    before any replica output is analysed; then the pending claims (diff first).
+    before any replica output is analysed (runs end ~2026-12-14); then the pending claims
+    (diff first).
+  - Register benchmark 4626 (`runs/hv_rep/bench`: `bench_summary.txt`,
+    `grompp_checks.txt`) as a result, or keep it in `docs/md-hv-rep.md` only?
   - Reply to João (drafted in chat 2026-12-13): save to `data/drafts/` and send?
   - Date v26 was sent, and whether with the e-mail draft as written.
   - João's SI file (Tables S1–S5, Figure S1); needed to merge the v26 SI MD.
@@ -164,6 +167,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Settle D2; comments C11, C14 of v22 (absent from João's docx: closed?).
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-13, end-of-session commit on top of `025a283`
+- Last sync — neumann: 2026-12-13, end-of-session commit on top of `063b0db`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

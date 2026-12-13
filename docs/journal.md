@@ -15,6 +15,52 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-13 — neumann — Replica layout 28×2 from benchmark 4626; 18 replica jobs submitted
+- Goal: read benchmark job 4626, choose the layout, submit the 18 replica runs on n12.
+- Done:
+  - `/start-session`: clone in sync with `origin/main` at `6215637`, no pull; 12 results
+    checksums OK; job 4626 COMPLETED (exit 0:0, end 09:51:58); n12 448/448 CPUs free (job
+    4625, outside the project, ended).
+  - `063b0db`: `docs/md-hv-rep.md`, Benchmark section (results of 4626, chosen layout, time
+    limit, `mpirun` slot check); diff shown, owner's ok.
+  - `setup_hv_rep.py jobs runs/hv_rep --ranks 28 --cores-per-rank 2 --omp 2 --npme 4 --time
+    10:00:00` at `063b0db`; `setup_hv_rep.py check`: 18 run dirs, 0 failure(s).
+  - Jobs 4627–4644 submitted with the owner's ok by `setup_hv_rep.py submit runs/hv_rep`:
+    c_00 r1–r3 4627–4629, c_20 4630–4632, c_40 4633–4635, c_60 4636–4638, c_80 4639–4641,
+    c_100 4642–4644; job ID and `submit_commit` in each `manifest.json`. 4627–4630 running
+    on n12 since 11:15:08, 14 pending (Priority); n12 CPUAlloc=448/448.
+  - Ledger: 1 row added (4626, 26.2756 core-hours), 44 ended jobs outside the project skipped.
+- Results (exempt: benchmark and run monitoring):
+  - Benchmark 4626: best on 56 cores 28×2 `-npme -1` 132.333 ns/day (mdrun chose 4 PME
+    ranks); best on 64 cores 32×2 `-npme 5` 150.369 ns/day; all layouts in `docs/md-hv-rep.md`.
+  - Job 4627 startup: 28 MPI processes, DD grid 4×6×1, 4 separate PME ranks. EM took
+    1.5–2 min in 4627–4630 (`run.log`: npt_eq started 11:16:41–11:17:26).
+  - npt_eq speed with 4 concurrent runs, 300 s window ending 11:29:05, after the density
+    settled (LJ(SR) of c_00_r1 flat from ~500 ps): c_00 r1/r2/r3 182.6/168.2/165.9, c_20_r1
+    169.3 ns/day. A first window ending 11:23:14 (still densifying) gave 160.7–180.9.
+  - Estimate, not a measurement (4 at a time, start 11:15): the 18 runs end on 2026-12-14
+    between 08:35 (all at 170 ns/day) and 14:41 (all at 132, the benchmark); 11:13 if the
+    speed falls linearly from 172 (c_00) to 132 (c_100). Speeds of c_40–c_100 are assumed.
+- Decisions:
+  - Owner: layout 28 ranks × 2 OpenMP threads, 2 cores per rank (56 cores), `-npme 4`, time
+    limit 10:00:00. Agent's reasons: same ns/day per core as 32×2 on 64 cores (2.36 vs 2.35),
+    4 jobs fit n12 instead of 3; `-npme 4` is mdrun's choice, fixed for all 18 runs.
+  - Time limit kept after the owner asked why: `EPYC_9734` has `DefaultTime=NONE`,
+    `MaxTime=UNLIMITED`; the limit guards against a hung job holding 56 cores with 14 jobs
+    queued behind it and lets Slurm plan the queue; the ledger charges elapsed time, not the
+    limit; `run_one.sh` resumes from the checkpoint after a resubmission. Only an admin can
+    raise the limit of a submitted job (`scontrol update JobId=<id> TimeLimit=...`).
+- Problems:
+  - Headnode: Lmod does not know `openmpi/5.0.3-gcc-12.2.0-q4l6toi` (MODULEPATH
+    `/opt/ohpc/pub/modulefiles`); the slot check ran the spack install
+    `/opt/spack/opt/spack/linux-oracle8-x86_64/gcc-12.2.0/openmpi-5.0.3-q4l6toiozfsspf4jfnpy3wyhxttkohqs`
+    directly: `--host localhost:4 -np 4 --map-by slot:PE=2` runs with 4 slots.
+  - Job 4627 npt_eq log at step 2999: "DD load balancing is limited by minimum cell size in
+    dimension Y", load imbalance 19.7% (Packmol box shrinking from 7.0 nm); not a failure.
+- Next: on 2026-12-14 check jobs 4627–4644 (`squeue`; each `run.log` ends with "all stages
+  done"); resubmit by hand any job that hits 10 h. Owner: ok on the HV-4/HV-5 rule before
+  any replica output is analysed; then pending claims (diff first), analysis, `results/hv-rep`.
+
 ## 2026-12-13 — neumann — Replica boxes packed and checked; benchmark job 4626 submitted
 - Goal: finish the replica setup (Packmol, `check`), submit the benchmark, then the 18 runs.
 - Done:

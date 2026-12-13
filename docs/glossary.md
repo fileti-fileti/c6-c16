@@ -42,6 +42,8 @@ One line per term.
   JC3: his Word comment C13 in the JC update, on H^E at x_C16 = 0.4).
 - **L-OPLS-AA**: OPLS-AA reparameterized for long hydrocarbons (Siu, Pluhackova, Böckmann
   2012); the force field of every trajectory here.
+- **Layout R×T, PE, npme (hv_rep)**: R MPI ranks × T OpenMP threads, PE cores per rank
+  (`mpirun --map-by slot:PE`), npme separate PME ranks; the 18 replicas use 28×2, PE 2, npme 4.
 - **Ledger**: `results/cost_ledger_<machine>.csv`, one row per ended job.
 - **MD SI numbering (v25)**: Tables S3–S9, Figure S1, Eq. S1–S10, after the coauthors' Tables
   S1–S2 cited in the main text; MD SI headings carry no S number (owner, 2026-12-10).
