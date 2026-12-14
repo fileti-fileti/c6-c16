@@ -134,19 +134,20 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-13 — neumann
+- Updated: 2026-12-14 — neumann
 - State: A/B/C registered (`results/abc-*`), claims A-1, B-1, B-2, C-1, C-2 final; B-3
   final, B-4 final negative (`results/abc-b3`). H^E/V^E (`results/hv`): HV-1 final,
   HV-2/HV-3 provisional (298 K run-to-run offsets). RDF: RDF-1/RDF-2 final, RDF-3
   provisional. v26 sent to João by the owner (date unknown); João: Table 4 to the SI; asks
   what to do with the 298 K H^E points. Owner chose new runs (option C): 18 replica runs at
   298 K, one protocol (`docs/md-hv-rep.md`, `src/hv_rep/`, `19c1121`). Layout 28×2 on 56
-  cores, npme 4, limit 10 h, from benchmark job 4626 (`063b0db`); jobs 4627–4644 submitted
-  on n12 (2026-12-13 11:15): 4627–4630 running, 14 pending; estimated end 2026-12-14
-  ~08:35–14:41 (estimate). v27 waits for the replica results (owner). D2 open.
+  cores, npme 4, limit 10 h, from benchmark job 4626 (`063b0db`); jobs 4627–4642 COMPLETED
+  (all stages done, in ledger); 4643/4644 (c_100 r2/r3) running on n12 since 06:06/06:30,
+  end ~11:20/~11:45 on 2026-12-14 (estimate). No replica output read yet. v27 waits for the
+  replica results (owner). D2 open.
 - Now:
-  - Replicas: watch jobs 4627–4644 (`squeue`; each `run.log` ends with "all stages done");
-    resubmit by hand any job that hits 10 h (`run_one.sh` resumes from the checkpoint).
+  - Replicas: watch jobs 4643, 4644 (`squeue`; each `run.log` ends with "all stages done");
+    resubmit by hand if one hits 10 h (`run_one.sh` resumes from the checkpoint).
   - Add the 13 Crossref-checked SI references to `docs/references.bib` (diff first).
 - Later:
   - When the 18 runs end: HV-4/HV-5 analysis by the fixed rule, register `results/hv-rep`.
@@ -155,9 +156,9 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Merge the v26 SI MD into João's SI file once received (check its Eq. S numbers).
   - Remove `runs/hv_rep/.bench_19c1121` (superseded benchmark dir; job 4626 read).
 - Waiting on owner:
-  - Ok on the HV-4/HV-5 reading rule of `docs/md-hv-rep.md` (2σ with 3 runs per system),
-    before any replica output is analysed (runs end ~2026-12-14); then the pending claims
-    (diff first).
+  - Ok on the HV-4/HV-5 reading rule of `docs/md-hv-rep.md` before any replica output is
+    read: 2σ as written (~82% with 2 dof) or 4.30σ (t, 97.5%); then pending claims (diff).
+  - Ledger "core-hours" count logical CPUs (n12 SMT: 112 per 56-core job): keep or halve?
   - Register benchmark 4626 (`runs/hv_rep/bench`: `bench_summary.txt`,
     `grompp_checks.txt`) as a result, or keep it in `docs/md-hv-rep.md` only?
   - Reply to João (drafted in chat 2026-12-13): save to `data/drafts/` and send?
@@ -167,6 +168,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   - Settle D2; comments C11, C14 of v22 (absent from João's docx: closed?).
   - Decide: rerun pure C6 at 370 K and 1 bar (job) or keep 6 bar with δ_P.
   - Decide: ΔU_mix split by pair type (needs a pure-C6 rerun; out of scope).
-- Last sync — neumann: 2026-12-13, end-of-session commit on top of `063b0db`
+- Last sync — neumann: 2026-12-14, end-of-session commit on top of `90f96bc`
 - Last sync — sdumont: not used (ADR-0101)
 <!-- END STATUS -->

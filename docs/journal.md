@@ -15,6 +15,33 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-14 — neumann — Replica check: 16 of 18 runs done; ledger updated
+- Goal: check replica jobs 4627–4644.
+- Done:
+  - `/start-session`: clone in sync with `origin/main` at `90f96bc`, no pull; 12 results
+    checksums OK; no purge.
+  - Jobs 4627–4642 COMPLETED (exit 0:0, ends 2026-12-13 15:33:14 to 2026-12-14 06:59:12);
+    each `run.log` ends with "all stages done". Elapsed 15486 s (4629) to 18819 s (4642),
+    none near the 10 h limit; no resubmission.
+  - Jobs 4643 (c_100_r2, start 06:06:27) and 4644 (c_100_r3, start 06:30:05) running on n12
+    at 07:29; last `run.log` line "npt_eq: start".
+  - Ledger: 16 rows added (4627–4642, 8644.0978 core-hours in total); 5 ended jobs outside
+    the project skipped (4618–4620 `seed-1-*`, 4624 `pB-T2`, 4625 `pB-T2b`).
+- Results (exempt: run monitoring): no replica output read; the HV-4/HV-5 rule is not yet
+  approved.
+- Decisions: none.
+- Problems:
+  - Ledger unit: n12 has ThreadsPerCore=2 (`scontrol show node n12`), so each 56-core
+    replica job has AllocCPUS=112 and the ledger's "core-hours" (ElapsedRaw × AllocCPUS,
+    `configs/machines/neumann.yaml`) are logical-CPU-hours, 2× physical core-hours. Rule
+    not changed; question to the owner.
+  - HV-4/HV-5 rule (`docs/md-hv-rep.md`): agent noted that with 3 runs (2 degrees of
+    freedom) a 2σ margin covers ~82% (P(|t₂| < 2) = 2/√6), and proposed 4.30σ (Student t,
+    97.5%) as the alternative. Owner's answer pending.
+- Next: when 4643/4644 end (estimate ~11:20/~11:45, from the 5:13:39 elapsed of 4642),
+  check each `run.log` ends with "all stages done"; owner's ok on the HV-4/HV-5 margin before
+  any replica output is read; then pending claims (diff first), analysis, `results/hv-rep`.
+
 ## 2026-12-13 — neumann — Replica layout 28×2 from benchmark 4626; 18 replica jobs submitted
 - Goal: read benchmark job 4626, choose the layout, submit the 18 replica runs on n12.
 - Done:
